@@ -166,13 +166,13 @@ header .hero .m{font-size:22px;line-height:1.15;letter-spacing:-.5px;margin-top:
 header .hero .ctx{padding-bottom:0}
 
 /* Store Metrics title + What's Next */
-.ipad:not(.fm) .mcol{background-color:#ece4fd;background-image:radial-gradient(rgba(31,31,33,.16) 1px,transparent 1.3px),linear-gradient(120deg,#e3d8ff 0%,#efe2fa 55%,#fbdcea 100%);background-size:16px 16px,auto;padding:14px 14px 14px 32px;margin-left:-32px;height:725px;box-sizing:border-box;display:flex;flex-direction:column}
+.ipad:not(.fm) .mcol{background-color:#ece4fd;background-image:radial-gradient(rgba(31,31,33,.16) 1px,transparent 1.3px),linear-gradient(120deg,#e3d8ff 0%,#efe2fa 55%,#fbdcea 100%);background-size:16px 16px,auto;padding:14px 14px 14px 32px;margin-left:-32px;height:739px;box-sizing:border-box;display:flex;flex-direction:column}
 .ipad:not(.fm) .grid{background:none!important;padding:0!important;margin:0!important;width:100%!important;flex:1;height:auto!important;min-height:0}
 .smh{display:flex;justify-content:space-between;align-items:flex-end;padding:2px 2px 12px}
 .smh h2{font:400 24px/1.1 TN,Inter;letter-spacing:-.4px;color:#1f1d24}
 .smh p{font:400 13px Inter;color:#5c5866;margin-top:4px}
 .lg25{display:flex;align-items:center;gap:6px;font:500 13px Inter;color:#1f1d24;padding-bottom:2px}
-.ipad:not(.fm) .team{height:725px!important}
+.ipad:not(.fm) .team{height:739px!important}
 .wn{margin:14px 32px 0;padding:0}
 .wnh{display:flex;justify-content:space-between;align-items:center;padding:0 0 10px}
 .wnh h2{font:400 24px/1.1 TN,Inter;letter-spacing:-.4px;color:#1f1d24;display:flex;align-items:center;gap:8px}
@@ -203,7 +203,7 @@ header .hero .ctx{padding-bottom:0}
 header .hero .hl{font-size:14px!important}
 header .hero .m{font-size:20px!important;margin-top:0!important}
 .ipad.fm header{height:62px!important}
-.ipad.fm .grid{height:860px!important}
+.ipad.fm .grid{height:880px!important}
 /* Team row: metric line sits on the score box's bottom edge */
 #team .mem{align-items:stretch!important}
 #team .mem .who{display:flex;flex-direction:column;min-width:0}
@@ -240,7 +240,6 @@ header .hero .m{font-size:20px!important;margin-top:0!important}
 <main><div class="mcol"><div class="smh"><div><h2>Store Metrics</h2><p>Yesterday and month to date</p></div><div class="lg25"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1v14" stroke="#e20074" stroke-width="1.8" stroke-linecap="round"/><path d="M2 1.5h10l-2.2 3.2L12 8H2z" fill="#e20074"/></svg>Top 25%</div></div><div class="grid" id="grid"></div></div>
 <div class="team" style="view-transition-name:team"><div class="th"><h2>Team <span>5</span></h2><div>2 of 5 connected</div></div><div class="cap">Lowest score first</div><div id="team"></div></div></main>
 <section class="wn nx"><div class="wnh"><h2>What’s Next <span>4</span></h2><button class="cal" aria-label="Calendar"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true"><rect x="1" y="3" width="24" height="20" rx="2" stroke="#1f1d24" stroke-width="1.6"/><path d="M1 8h24M7 1v4M19 1v4" stroke="#1f1d24" stroke-width="1.6" stroke-linecap="round"/><path d="M6 12h3v3H6zM11.5 12h3v3h-3zM17 12h3v3h-3zM6 17h3v3H6zM11.5 17h3v3h-3z" fill="#1f1d24"/></svg></button></div><div class="wnr"><div class="wc now"><i>01/</i><b>Accessory Bundle Offer</b><span>Starts today · Runs till Nov 10</span></div><div class="wc"><i>02/</i><b>T-Mix plan</b><span>Started yesterday · Runs till Nov 10</span></div><div class="wc"><i>03/</i><b>Home Internet promo</b><span>Starts Dec 4 · Runs till Dec 31</span></div><div class="wc"><i>04/</i><b>Holiday trade-in event</b><span>Starts Dec 8 · Runs till Dec 24</span></div></div></section>
-<div class="note">Sample data. Tap a tile to expand it; tap again or press Esc to close. Tap a bar to pick a day.</div>
 </div></div>
 <script>{
 const M=[["New Accounts",92,108,4,"",0],["Net Phone Activations",86,114,7,"",0],["Net BTS Activations",127,118,3,"",0],["Net Broadband Activations",101,110,2,"",0],["Premium Rate Plan",97,104,60,"%",0],["P360 Phone Attach",87,106,40,"%",0],["Accessory Rev per Phone",66,102,15,"$",1],["Visa PA Rate",76,95,30,"%",0],["Customer Satisfaction",101,105,80,"%",0]];
@@ -278,7 +277,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202213746';
+window.BUILD='20261202213818';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.replace(location.pathname+'?v='+m[1]+(/[?&]crisp/.test(location.search)?'&crisp':''))}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script></body></html>
