@@ -193,6 +193,9 @@ header .hero .ctx{padding-bottom:0}
 .focus .spd{box-shadow:0 0 0 2px #d62828!important}
 .focus .flag svg path{fill:#d62828!important;stroke:#d62828!important}
 .ey{display:flex;align-items:center;gap:6px}
+.smh>div:first-child{display:flex;align-items:baseline;gap:12px}
+.smh p{margin-top:0!important}
+.smh{align-items:center!important}
 </style></head><body><div id="fit"><div class="ipad">
 <header><div class="brand" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer" title="Tap to reload"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg><span class="bt">Daily Briefing</span><span class="crumb" id="crumb"></span></div><div class="hero" style="view-transition-name:hero"><div class="hl">Good morning, Jenna.<br><span class="m"><span style="color:#1f1f21">3 of 9</span> goals on target. Start with accessories.</span></div><div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></div></header>
 
@@ -237,7 +240,7 @@ const fit=document.getElementById('fit');const fitNow=()=>{const s=Math.min(inne
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202203748';
+window.BUILD='20261202204427';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.replace(location.pathname+'?v='+m[1])}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script></body></html>
