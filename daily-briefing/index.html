@@ -388,8 +388,31 @@ html.fluid .tlr{grid-template-columns:none!important;grid-auto-columns:minmax(20
 }
 .tlr .rn{white-space:nowrap}
 .tlg{white-space:nowrap}
-</style></head><body><div id="fit"><div class="ipad">
-<header><div class="brand" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer" title="Tap to reload"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg><span class="bt">Daily Briefing</span><span class="crumb" id="crumb"></span></div><div class="hero" style="view-transition-name:hero"><div class="hl">Good morning, Jenna.<br><span class="m"><span style="color:#1f1f21">3 of 9</span> goals on target. Start with accessories.</span></div><div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></div></header>
+/* Update toast */
+.dbt{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;background:#1f1d24;color:#fff;font:500 14px Inter,sans-serif;box-shadow:0 10px 30px rgba(20,20,40,.25);transition:opacity .22s,transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none;white-space:nowrap}
+.dbt.on{opacity:1;transform:translate(-50%,0)}
+.dbt .sp{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:dbspin .8s linear infinite}
+.dbt .ck{width:18px;height:18px;border-radius:50%;background:#2f8a14;display:grid;place-items:center;font-size:11px}
+@keyframes dbspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.dbt{transition:opacity .12s;transform:translate(-50%,0)}.dbt .sp{animation-duration:2.4s}}
+</style></head><body><script>
+(function(){
+let el,tm;
+window.dbToast=function(kind,msg,ms){
+  if(!el){el=document.createElement('div');el.className='dbt';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
+  clearTimeout(tm);el.innerHTML=(kind==='load'?'<span class="sp"></span>':'<span class="ck">\u2713</span>')+'<span>'+msg+'</span>';
+  requestAnimationFrame(()=>el.classList.add('on'));
+  if(ms)tm=setTimeout(()=>el.classList.remove('on'),ms);
+};
+const q=location.search,keep=/[?&]crisp/.test(q)?'?crisp':'';
+if(/[?&](updated|refreshed)=1/.test(q)){
+  const up=/[?&]updated=1/.test(q);
+  try{history.replaceState(null,'',location.pathname+keep)}catch(e){}
+  addEventListener('load',()=>setTimeout(()=>dbToast('ok',up?'Updated \u00b7 latest changes applied':'You\u2019re on the latest version',3200),250));
+}
+})();
+</script><div id="fit"><div class="ipad">
+<header><div class="brand" onclick="window.dbToast&&dbToast('load','Refreshing\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()+'&refreshed=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),700)" style="cursor:pointer" title="Tap to reload"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg><span class="bt">Daily Briefing</span><span class="crumb" id="crumb"></span></div><div class="hero" style="view-transition-name:hero"><div class="hl">Good morning, Jenna.<br><span class="m"><span style="color:#1f1f21">3 of 9</span> goals on target. Start with accessories.</span></div><div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></div></header>
 
 <main><div class="mcol"><div class="smh"><div><h2>Store Metrics</h2><p>Yesterday and month to date</p></div><div class="lg25"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1v14" stroke="#e20074" stroke-width="1.8" stroke-linecap="round"/><path d="M2 1.5h10l-2.2 3.2L12 8H2z" fill="#e20074"/></svg>Top 25%</div></div><div class="grid" id="grid"></div></div>
 <div class="team" style="view-transition-name:team"><div class="th"><h2>Team <span>5</span></h2><div>2 of 5 connected</div></div><div class="cap">Lowest score first</div><div id="team"></div></div></main>
@@ -432,8 +455,8 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202222203';
-(function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.replace(location.pathname+'?v='+m[1]+(/[?&]crisp/.test(location.search)?'&crisp':''))}).catch(()=>{});
+window.BUILD='20261202222432';
+(function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
 /* Coaching sheet — follows the action-confirmation choreography skill */
