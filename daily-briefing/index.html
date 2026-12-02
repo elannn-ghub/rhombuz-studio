@@ -254,11 +254,66 @@ header .hero .m{font-size:20px!important;margin-top:0!important}
 .tlg.lv{color:#2f8a14;background:rgba(47,138,20,.1)}
 .tlg.td{color:#d62828;background:rgba(214,40,40,.1)}
 .ipad.fm .wn.tl{display:none}
+
+/* ===== Coaching sheet: action-confirmation choreography ===== */
+#team .mem{cursor:pointer;border-radius:6px;transition:background .15s}
+#team .mem:active{background:#f6f5f8}
+#team .mem.coached{box-shadow:inset 0 0 0 1.5px #1f6f8b;background:#f3f9fb}
+.cpill{display:inline-flex;align-items:center;gap:5px;font:500 11px Inter;color:#1f6f8b;margin-left:8px}
+.cpill:before{content:"";width:6px;height:6px;border-radius:50%;background:#1f6f8b}
+.ipad>header,.ipad>main,.ipad>.wn{transition:transform .3s cubic-bezier(.2,.8,.2,1);transform-origin:50% 40%}
+.ipad.sheeted>header,.ipad.sheeted>main,.ipad.sheeted>.wn{transform:scale(.985)}
+.scrim{position:absolute;inset:0;background:rgba(20,20,30,.28);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.ipad.sheeted .scrim{opacity:1;pointer-events:auto}
+.sheet{position:absolute;top:12px;right:12px;bottom:12px;width:520px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(20,20,40,.22);z-index:21;transform:translateX(calc(100% + 24px));transition:transform .36s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.ipad.sheeted .sheet{transform:none}
+.sh-body{flex:1;overflow:auto;padding:26px 28px 12px}
+[data-build]{opacity:0;transform:translateY(6px);transition:opacity .22s,transform .22s cubic-bezier(.2,.8,.2,1)}
+[data-build].in{opacity:1;transform:none}
+.sk{position:relative}
+.sk:not(.in):after{content:"";position:absolute;left:0;top:4px;height:12px;width:60%;border-radius:4px;background:linear-gradient(90deg,#efeef2,#f7f6f9,#efeef2);background-size:200% 100%;animation:shim 1s linear infinite;opacity:1}
+@keyframes shim{to{background-position:-200% 0}}
+.sh-hd{display:flex;align-items:center;gap:14px}
+.sh-av{width:44px;height:44px;border-radius:50%;background:#ece9f3;display:grid;place-items:center;font:500 15px Inter;color:#4b4658;flex:none}
+.sh-hd h3{font:400 22px/1.15 TN,Inter;letter-spacing:-.3px;color:#1f1d24}
+.sh-hd p{font:400 13px Inter;color:#6b6875;margin-top:3px}
+.sh-x{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:#f3f2f5;cursor:pointer;display:grid;place-items:center}
+.sh-card{margin-top:20px;border:1px solid #ececef;border-radius:12px;padding:16px;display:flex;gap:16px;align-items:center;background:#fbfbfc}
+.sh-tile{width:64px;height:64px;border-radius:10px;display:grid;place-items:center;text-align:center;color:#fff;flex:none}
+.sh-tile.r{background:#d62828}.sh-tile.g{background:#2f8a14}
+.sh-tile b{font:400 24px/1 TN,Inter;display:block}.sh-tile small{font:500 10px Inter;opacity:.85;text-transform:uppercase;letter-spacing:.05em}
+.sh-rows{flex:1;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:400 13px Inter}
+.sh-rows dt{color:#8b8795}.sh-rows dd{color:#1f1d24;margin:0}
+.sh-sec{font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:#8b8795;margin:22px 0 10px}
+.sh-focus{border:1.5px dashed #c9c6d1;border-radius:10px;padding:14px 16px;font:400 14px Inter;color:#1f1d24;position:relative;overflow:hidden}
+.sh-focus small{display:block;color:#6b6875;font-size:12px;margin-top:3px}
+.sh-focus.fill{border-style:solid;border-color:#1f6f8b;color:#fff}
+.sh-focus.fill small{color:rgba(255,255,255,.8)}
+.sh-focus.fill:before{content:"";position:absolute;inset:0;background:#1f6f8b;clip-path:inset(0 100% 0 0);animation:wipe .4s cubic-bezier(.65,0,.35,1) forwards;z-index:0}
+.sh-focus>*{position:relative;z-index:1}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.sh-task{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0eff2}
+.sh-task:last-child{border-bottom:0}
+.sh-ic{width:26px;height:26px;border-radius:50%;background:#f1f0f4;display:grid;place-items:center;flex:none;font:600 13px Inter;color:#8b8795}
+.sh-task.ok .sh-ic{background:rgba(47,138,20,.12);color:#2f8a14}
+.sh-task b{display:block;font:500 14px Inter;color:#1f1d24}.sh-task span{display:block;font:400 12px Inter;color:#6b6875;margin-top:2px}
+.sh-pill{margin-left:auto;font:500 12px Inter;display:inline-flex;align-items:center;gap:6px;opacity:0;transition:opacity .2s}
+.sh-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.sh-pill.dn{color:#2f8a14}.sh-pill.sc{color:#2563c4}
+.sh-task.ok .sh-pill{opacity:1}
+.sh-ft{display:flex;gap:12px;padding:16px 28px 22px;border-top:1px solid #f0eff2}
+.sh-ft button{flex:1;height:46px;border-radius:10px;font:500 15px Inter;cursor:pointer;transition:transform .09s,background .16s,opacity .16s}
+.sh-ft button:active{transform:scale(.98)}
+.btn2{background:#fff;border:1px solid #dcdbe2;color:#1f1d24}
+.btn1{background:#1f6f8b;border:0;color:#fff}
+.btn1[disabled]{opacity:.4}
+@media (prefers-reduced-motion:reduce){.sheet{transition:opacity .12s;transform:none;opacity:0}.ipad.sheeted .sheet{opacity:1}.ipad.sheeted>*{transform:none!important}[data-build]{transition:none}.sh-focus.fill:before{animation:none;clip-path:none}.sk:after{display:none}}
 </style></head><body><div id="fit"><div class="ipad">
 <header><div class="brand" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer" title="Tap to reload"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg><span class="bt">Daily Briefing</span><span class="crumb" id="crumb"></span></div><div class="hero" style="view-transition-name:hero"><div class="hl">Good morning, Jenna.<br><span class="m"><span style="color:#1f1f21">3 of 9</span> goals on target. Start with accessories.</span></div><div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></div></header>
 
 <main><div class="mcol"><div class="smh"><div><h2>Store Metrics</h2><p>Yesterday and month to date</p></div><div class="lg25"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1v14" stroke="#e20074" stroke-width="1.8" stroke-linecap="round"/><path d="M2 1.5h10l-2.2 3.2L12 8H2z" fill="#e20074"/></svg>Top 25%</div></div><div class="grid" id="grid"></div></div>
 <div class="team" style="view-transition-name:team"><div class="th"><h2>Team <span>5</span></h2><div>2 of 5 connected</div></div><div class="cap">Lowest score first</div><div id="team"></div></div></main>
+<div class="scrim" id="scrim"></div><aside class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-label="Team member"></aside>
 <section class="wn tl"><div class="tlh"><h2>What’s Next</h2><p>4 promotions · in start order</p><button class="cal" aria-label="Calendar"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true"><rect x="1" y="3" width="24" height="20" rx="2" stroke="#1f1d24" stroke-width="1.6"/><path d="M1 8h24M7 1v4M19 1v4" stroke="#1f1d24" stroke-width="1.6" stroke-linecap="round"/><path d="M6 12h3v3H6zM11.5 12h3v3h-3zM17 12h3v3h-3zM6 17h3v3H6zM11.5 17h3v3h-3z" fill="#1f1d24"/></svg></button></div><ol class="tlr"><li class="live"><span class="dt">Yesterday</span><i class="nd"></i><b>T-Mix plan</b><span class="rn">Runs till Nov 10<em class="tlg lv">Live</em></span></li><li class="today"><span class="dt">Today</span><i class="nd"></i><b>Accessory Bundle Offer</b><span class="rn">Runs till Nov 10<em class="tlg td">Starts today</em></span></li><li class=""><span class="dt">Dec 4</span><i class="nd"></i><b>Home Internet promo</b><span class="rn">Runs till Dec 31</span></li><li class=""><span class="dt">Dec 8</span><i class="nd"></i><b>Holiday trade-in event</b><span class="rn">Runs till Dec 24</span></li></ol></section>
 </div></div>
 <script>{
@@ -292,12 +347,62 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.bc');if(b){sel=+b.d
 grid.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(!t)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();const k=+t.dataset.k;go(k===open?-1:k)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)go(-1)});
 const T=[["Casey Brandt",92,"r","Mobile Expert","Break: 2:00-2:30","Net Phone Activation","-2"],["Avery Santos",113,"r","Mobile Expert","No break . Under 6 hrs","Net Phone Activation","+4"],["Drew Nakamura",138,"n","Mobile Expert","Starts at 1:45pm","Net Phone Activation","+2"],["Taylor Reyes",94,"g","Mobile Expert","Break: 2:00-2:30","Net Phone Activation","-1"],["Morgan Ellis",33,"g","Mobile Expert","Break: 2:00-2:30","Net BTS Activation","-10"]];
-document.getElementById('team').innerHTML=[...T].sort((a,b)=>a[1]-b[1]).map((t,i)=>{const pos=t[6][0]==="+",ok=t[1]>=100,d=t[6].replace('-','\u2212');return `<div class="mem"><div class="num">0${i+1}</div><div class="who"><div class="nm">${t[0]}<i class="d ${t[2]}"></i></div><div class="meta">${t[3]} \u00b7 ${t[4].replace('Break: ','Break ').replace(' . ',' \u00b7 ')}</div><div class="mt">${t[5]} <span class="dl ${pos?'g':'r'}">${pos?'\u25b2':'\u25bc'} ${d.replace('+','')}</span></div></div><div class="sbox ${ok?'g':'r'}"><b>${t[1]}%</b><small>Score</small></div><div class="nav"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#c4c2ca" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></div></div>`}).join('');
+window.TEAM=T;document.getElementById('team').innerHTML=[...T].sort((a,b)=>a[1]-b[1]).map((t,i)=>{const pos=t[6][0]==="+",ok=t[1]>=100,d=t[6].replace('-','\u2212');return `<div class="mem" role="button" tabindex="0" data-n="${t[0]}" aria-label="Open ${t[0]}"><div class="num">0${i+1}</div><div class="who"><div class="nm">${t[0]}<i class="d ${t[2]}"></i></div><div class="meta">${t[3]} \u00b7 ${t[4].replace('Break: ','Break ').replace(' . ',' \u00b7 ')}</div><div class="mt">${t[5]} <span class="dl ${pos?'g':'r'}">${pos?'\u25b2':'\u25bc'} ${d.replace('+','')}</span></div></div><div class="sbox ${ok?'g':'r'}"><b>${t[1]}%</b><small>Score</small></div><div class="nav"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#c4c2ca" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></div></div>`}).join('');
 const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.search);if(CRISP){document.documentElement.style.overflow='auto';document.body.style.overflow='auto'}const fitNow=()=>{const s=CRISP?1:Math.min(innerWidth/1366,innerHeight/962);const ip=fit.firstElementChild;ip.style.width=Math.max(1366,innerWidth/s)+'px';ip.style.height=Math.max(962,innerHeight/s)+'px';fit.style.left='0';fit.style.top='0';fit.style.transform='none';ip.style.zoom=s};const ro=new ResizeObserver(fitNow);ro.observe(document.body);fitNow();
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202214219';
+window.BUILD='20261202220013';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.replace(location.pathname+'?v='+m[1]+(/[?&]crisp/.test(location.search)?'&crisp':''))}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
+</script><script>
+/* Coaching sheet — follows the action-confirmation choreography skill */
+(function(){
+const ipad=document.querySelector('.ipad'),sh=document.getElementById('sheet'),scrim=document.getElementById('scrim');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,RM?0:ms));
+const stat={g:'Connected',r:'Not connected',n:'Not started'};
+const ini=n=>n.split(' ').map(w=>w[0]).join('');
+function open(name){
+  const t=(window.TEAM||[]).find(x=>x[0]===name);if(!t)return;timers.forEach(clearTimeout);timers=[];
+  const ok=t[1]>=100,pos=t[6][0]==='+',d=t[6].replace('-','−').replace('+','');
+  const first=name.split(' ')[0];
+  sh.innerHTML=`<div class="sh-body">
+   <div class="sh-hd sk" data-build><div class="sh-av">${ini(name)}</div><div><h3>${name}</h3><p>${t[3]} · ${stat[t[2]]}</p></div><button class="sh-x" aria-label="Close">✕</button></div>
+   <div class="sh-card sk" data-build><div class="sh-tile ${ok?'g':'r'}"><div><b>${t[1]}%</b><small>Score</small></div></div>
+     <dl class="sh-rows"><dt>Today</dt><dd>${t[4].replace('Break: ','Break ')}</dd><dt>Weakest</dt><dd>${t[5]} <span style="color:${pos?'#2f8a14':'#d62828'}">${pos?'▲':'▼'} ${d}</span></dd><dt>Store goal</dt><dd>Accessory Rev per Phone, 34 pts to go</dd></dl></div>
+   <div class="sh-sec sk" data-build>Today’s focus</div>
+   <div class="sh-focus sk" data-build id="shFocus"><span>${t[5]}</span><small>Held for ${first} · not set yet</small></div>
+   <div class="sh-sec" id="shSent" style="display:none">Sent to ${first}</div>
+   <div id="shTasks"></div>
+  </div>
+  <div class="sh-ft sk" data-build><button class="btn2" id="shMsg">Message</button><button class="btn1" id="shGo">Set as today’s focus</button></div>`;
+  sh.querySelector('.sh-x').onclick=close;
+  sh.querySelector('#shGo').onclick=()=>commit(t,first);
+  sh.querySelector('#shMsg').onclick=close;
+  ipad.classList.add('sheeted');sh.setAttribute('aria-hidden','false');
+  [...sh.querySelectorAll('[data-build]')].forEach((el,i)=>later(()=>el.classList.add('in'),380+i*120));
+  later(()=>sh.querySelector('#shGo').focus({preventScroll:true}),380+5*120);
+}
+function commit(t,first){
+  const go=sh.querySelector('#shGo');go.disabled=true;
+  const f=sh.querySelector('#shFocus');
+  later(()=>{f.classList.add('fill');f.querySelector('small').textContent='Set just now'},90);
+  const tasks=[['Focus pinned on '+first+'’s device','Shows on the lock screen','dn','Done'],['Coaching tip sent','Bundle accessories with every '+t[5].replace(' Activation','')+' sale','dn','Done'],['Check-in reminder',t[4].indexOf('Break')===0?'Before '+t[4].replace('Break: ','').split('-')[0]+' break':'At 2:00 PM','sc','Scheduled']];
+  later(()=>{sh.querySelector('#shSent').style.display='block'},640);
+  const box=sh.querySelector('#shTasks');
+  tasks.forEach((k,i)=>later(()=>{
+    const r=document.createElement('div');r.className='sh-task';r.setAttribute('data-build','');
+    r.innerHTML=`<div class="sh-ic">${k[2]==='sc'?'◷':'✓'}</div><div><b>${k[0]}</b><span>${k[1]}</span></div><span class="sh-pill ${k[2]}">${k[3]}</span>`;
+    box.appendChild(r);requestAnimationFrame(()=>r.classList.add('in'));later(()=>r.classList.add('ok'),180);
+  },640+i*150));
+  later(()=>{const row=document.querySelector(`#team .mem[data-n="${t[0]}"]`);if(row){row.classList.add('coached');const m=row.querySelector('.nm');if(!m.querySelector('.cpill'))m.insertAdjacentHTML('beforeend','<span class="cpill">Focus set</span>')}},640+3*150);
+  later(()=>{const ft=sh.querySelector('.sh-ft');ft.innerHTML='<button class="btn2" id="shUndo">Undo</button><button class="btn1" id="shDone">Done</button>';ft.querySelector('#shDone').onclick=close;ft.querySelector('#shUndo').onclick=()=>{const row=document.querySelector(`#team .mem[data-n="${t[0]}"]`);if(row){row.classList.remove('coached');row.querySelector('.cpill')?.remove()}close()}},640+3*150+200);
+}
+function close(){timers.forEach(clearTimeout);timers=[];ipad.classList.remove('sheeted');sh.setAttribute('aria-hidden','true')}
+document.getElementById('team').addEventListener('click',e=>{const m=e.target.closest('.mem');if(m)open(m.dataset.n)});
+document.getElementById('team').addEventListener('keydown',e=>{const m=e.target.closest('.mem');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(m.dataset.n)}});
+scrim.addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('sheeted'))close()});
+})();
 </script></body></html>
