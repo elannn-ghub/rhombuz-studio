@@ -439,6 +439,8 @@ html:not(.fluid) .ipad.fm .grid .tile:not(.on) .val{font-size:30px!important}
 .ipad.fm .grid{background:none!important;margin:0!important;width:100%!important;padding-left:0!important;padding-right:0!important;flex:1;min-height:0;height:auto!important}
 .ipad.fm .smh{padding:18px 0 0!important}
 html.fluid .ipad.fm .mcol{margin:0 -24px!important;padding:0 24px!important;height:auto}
+.tile.on,.tile.on.focus{border-color:transparent!important;box-shadow:none!important;outline:0}
+.tile.on:focus-visible{outline:2px solid #1f6f8b;outline-offset:2px}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -499,7 +501,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202230044';
+window.BUILD='20261202231034';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
