@@ -463,6 +463,18 @@ html.fluid .mcol{padding-top:24px!important;padding-bottom:28px!important}
 .tlr{grid-auto-columns:minmax(240px,24%)!important}
 html.fluid .tlr{grid-auto-columns:minmax(220px,44%)!important}
 @media (max-width:599px){html.fluid .tlr li{padding-bottom:24px!important}html.fluid .tlr li .nd{margin:5px 0 0!important}html.fluid .tlr li:after{top:16px!important}}
+/* What's Next: spacing round 2 */
+.wn.tl{margin:48px 32px 40px!important;column-gap:48px!important}
+.tlh .cal{margin:0 0 14px!important}
+.tlh p{margin-top:8px!important}
+.tlr .dt{height:24px!important}
+.tlr .nd{margin:6px 0 22px!important}
+.tlr li:after{top:35px!important}
+.tlr .rn{margin-top:10px!important}
+.tlr li{padding-right:36px!important}
+.tlr{grid-auto-columns:minmax(260px,25%)!important}
+html.fluid .wn.tl{margin:64px 24px 56px!important}
+@media (max-width:599px){html.fluid .tlr li{padding-bottom:32px!important}html.fluid .tlr li .nd{margin:6px 0 0!important}html.fluid .tlr li:after{top:18px!important}}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -523,7 +535,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202233747';
+window.BUILD='20261202233928';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
