@@ -188,4 +188,9 @@ const T=[["Casey Brandt",92,"r","Mobile Expert","Break: 2:00-2:30","Net Phone Ac
 document.getElementById('team').innerHTML=T.map((t,i)=>{const pos=t[6][0]==="+",ok=t[1]>=100,d=t[6].replace('-','\u2212');return `<div class="mem"><div class="num">0${i+1}</div><div class="who"><div class="nm">${t[0]}<i class="d ${t[2]}"></i></div><div class="meta">${t[3]} \u00b7 ${t[4].replace('Break: ','Break ').replace(' . ',' \u00b7 ')}</div><div class="mt">${t[5]} <span class="dl ${pos?'g':'r'}">${pos?'\u25b2':'\u25bc'} ${d.replace('+','')}</span></div></div><div class="sbox ${ok?'g':'r'}"><b>${t[1]}%</b><small>Score</small></div><div class="nav"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#c4c2ca" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></div></div>`}).join('');
 const fit=document.getElementById('fit');const fitNow=()=>{const s=Math.min(innerWidth/1366,innerHeight/962);const ip=fit.firstElementChild;ip.style.width=Math.max(1366,innerWidth/s)+'px';ip.style.height=Math.max(962,innerHeight/s)+'px';fit.style.left='0';fit.style.top='0';fit.style.transform='none';ip.style.zoom=s};const ro=new ResizeObserver(fitNow);ro.observe(document.body);fitNow();
 place();
-}</script></body></html>
+}</script><script>
+/* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
+window.BUILD='20261202202028';
+(function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.replace(location.pathname+'?v='+m[1])}).catch(()=>{});
+check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
+</script></body></html>
