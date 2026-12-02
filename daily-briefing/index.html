@@ -141,6 +141,11 @@ i.d{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}.r{bac
 #team .mem .nav{height:auto!important;min-height:0!important;display:flex;align-items:center;align-self:center}
 .flag{width:18px;height:18px;border-radius:50%;background:#d92e2e;display:inline-grid;place-items:center;flex:none}
 .focus .flag{background:#fff}
+#team .mem{grid-template-columns:26px minmax(0,1fr) 76px 10px}
+#team .mem .sbox{align-self:center}
+#team .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#team .mem{gap:0 10px}
+#team .mem{grid-template-columns:22px minmax(0,1fr) 76px 8px;gap:0 8px}
 </style></head><body><div id="fit"><div class="ipad">
 <header><div class="brand" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer" title="Tap to reload"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg>Daily Briefing<span class="crumb" id="crumb"></span></div>
 <div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></header>
@@ -180,7 +185,7 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.bc');if(b){sel=+b.d
 grid.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(!t)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();const k=+t.dataset.k;go(k===open?-1:k)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)go(-1)});
 const T=[["Casey Brandt",92,"r","Mobile Expert","Break: 2:00-2:30","Net Phone Activation","-2"],["Avery Santos",113,"r","Mobile Expert","No break . Under 6 hrs","Net Phone Activation","+4"],["Drew Nakamura",138,"n","Mobile Expert","Starts at 1:45pm","Net Phone Activation","+2"],["Taylor Reyes",94,"g","Mobile Expert","Break: 2:00-2:30","Net Phone Activation","-1"],["Morgan Ellis",33,"g","Mobile Expert","Break: 2:00-2:30","Net BTS Activation","-10"]];
-document.getElementById('team').innerHTML=T.map((t,i)=>{const pos=t[6][0]==="+",ok=t[1]>=100,d=t[6].replace('-','\u2212');return `<div class="mem"><div class="num">0${i+1}</div><div class="who"><div class="nm">${t[0]}<i class="d ${t[2]}"></i></div><div class="meta">${t[3]} \u00b7 ${t[4].replace('Break: ','Break ').replace(' . ',' \u00b7 ')}</div><div class="mt">${t[5]} <span class="dl ${pos?'g':'r'}">${pos?'\u25b2':'\u25bc'} ${d.replace('+','')}</span></div></div><div class="sc ${ok?'g':'r'}"><b>${t[1]}<em>%</em></b><small>of goal</small></div><div class="nav"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#c4c2ca" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></div></div>`}).join('');
+document.getElementById('team').innerHTML=T.map((t,i)=>{const pos=t[6][0]==="+",ok=t[1]>=100,d=t[6].replace('-','\u2212');return `<div class="mem"><div class="num">0${i+1}</div><div class="who"><div class="nm">${t[0]}<i class="d ${t[2]}"></i></div><div class="meta">${t[3]} \u00b7 ${t[4].replace('Break: ','Break ').replace(' . ',' \u00b7 ')}</div><div class="mt">${t[5]} <span class="dl ${pos?'g':'r'}">${pos?'\u25b2':'\u25bc'} ${d.replace('+','')}</span></div></div><div class="sbox ${ok?'g':'r'}"><b>${t[1]}%</b><small>Score</small></div><div class="nav"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#c4c2ca" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></div></div>`}).join('');
 const fit=document.getElementById('fit');const fitNow=()=>{const s=Math.min(innerWidth/1366,innerHeight/962);const ip=fit.firstElementChild;ip.style.width=Math.max(1366,innerWidth/s)+'px';ip.style.height=Math.max(962,innerHeight/s)+'px';fit.style.left='0';fit.style.top='0';fit.style.transform='none';ip.style.zoom=s};const ro=new ResizeObserver(fitNow);ro.observe(document.body);fitNow();
 place();
 }</script></body></html>
