@@ -395,6 +395,16 @@ html.fluid .tlr{grid-template-columns:none!important;grid-auto-columns:minmax(20
 .dbt .ck{width:18px;height:18px;border-radius:50%;background:#2f8a14;display:grid;place-items:center;font-size:11px}
 @keyframes dbspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.dbt{transition:opacity .12s;transform:translate(-50%,0)}.dbt .sp{animation-duration:2.4s}}
+/* More breathing room between sections */
+.ipad:not(.fm)>main{column-gap:40px!important;padding-top:0}
+.ipad:not(.fm) .mcol{padding-top:20px!important;padding-bottom:20px!important}
+.smh{padding-bottom:16px!important}
+.ipad:not(.fm) .team{padding-top:20px!important;padding-bottom:20px!important}
+.ipad:not(.fm) .th{padding-bottom:14px!important}
+.wn.tl{margin:28px 32px 24px!important}
+html.fluid .team{padding-top:36px!important}
+html.fluid .wn.tl{margin:40px 24px 36px!important}
+@media (max-width:599px){html.fluid .team{padding-top:32px!important}html.fluid .wn.tl{margin:36px 16px 32px!important}}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -455,7 +465,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202222432';
+window.BUILD='20261202222525';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
