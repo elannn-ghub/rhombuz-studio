@@ -106,7 +106,7 @@ i.d{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}.r{bac
 ::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:none;object-position:0 0}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*){animation-duration:0s}.tile.on .det{animation:none}.chev{transition:none}}
 .note{position:absolute;left:32px;bottom:6px;font-size:11px;color:#8b8795}
-.grid{box-sizing:border-box;background-color:#f6f3fd;background-image:radial-gradient(rgba(31,31,33,.10) 1px,transparent 1.3px),linear-gradient(120deg,#efeaff 0%,#f7f0fb 55%,#fdeef5 100%);background-size:16px 16px,auto;padding:14px 14px 14px 32px;margin-left:-32px;width:calc(100% + 32px)}
+.grid{box-sizing:border-box;background-color:#ece4fd;background-image:radial-gradient(rgba(31,31,33,.16) 1px,transparent 1.3px),linear-gradient(120deg,#e3d8ff 0%,#efe2fa 55%,#fbdcea 100%);background-size:16px 16px,auto;padding:14px 14px 14px 32px;margin-left:-32px;width:calc(100% + 32px)}
 .ipad.fm .grid{margin-right:-32px;width:calc(100% + 64px);padding-right:32px}
 .tile .spw{display:none!important}
 .ipad.fm .tile:not(.on) .row{margin-top:auto!important}
@@ -190,7 +190,7 @@ const fit=document.getElementById('fit');const fitNow=()=>{const s=Math.min(inne
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202202028';
+window.BUILD='20261202202629';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.replace(location.pathname+'?v='+m[1])}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script></body></html>
