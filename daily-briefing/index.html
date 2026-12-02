@@ -475,6 +475,15 @@ html.fluid .tlr{grid-auto-columns:minmax(220px,44%)!important}
 .tlr{grid-auto-columns:minmax(260px,25%)!important}
 html.fluid .wn.tl{margin:64px 24px 56px!important}
 @media (max-width:599px){html.fluid .tlr li{padding-bottom:32px!important}html.fluid .tlr li .nd{margin:6px 0 0!important}html.fluid .tlr li:after{top:18px!important}}
+/* Restore card-area height: tighter vertical rhythm in What's Next, horizontal spacing kept */
+.wn.tl{margin:40px 32px 28px!important}
+.tlh .cal{margin:0 0 10px!important}
+.tlh p{margin-top:6px!important}
+.tlr .dt{height:22px!important}
+.tlr .nd{margin:4px 0 16px!important}
+.tlr li:after{top:31px!important}
+.tlr .rn{margin-top:8px!important}
+.tlr{padding-bottom:4px!important}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -535,7 +544,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202233941';
+window.BUILD='20261202234129';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
