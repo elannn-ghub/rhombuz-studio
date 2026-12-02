@@ -407,6 +407,18 @@ html.fluid .wn.tl{margin:40px 24px 36px!important}
 @media (max-width:599px){html.fluid .team{padding-top:32px!important}html.fluid .wn.tl{margin:36px 16px 32px!important}}
 /* Chevrons removed; tap the open card's title or press Esc to close */
 .tile .chev{display:none!important}
+/* Expand-in-place card */
+.mcol{position:relative}
+.xscrim{position:absolute;inset:0;background:rgba(236,228,253,.45);opacity:0;transition:opacity .28s;z-index:29}
+.xscrim.on{opacity:1}
+.xcard{position:absolute;z-index:30;border-radius:12px;box-shadow:0 20px 50px rgba(40,30,80,.2),0 2px 6px rgba(40,30,80,.08)}
+.xin,.xin .tile{width:100%;height:100%;box-sizing:border-box}
+.xin .tile{cursor:default;border-radius:12px;overflow:hidden}
+.xin .tile .hd{cursor:pointer}
+.xin .tile .det{opacity:0;transition:opacity .2s .22s}
+.xcard.on .xin .tile .det{opacity:1}
+.xcard.out .xin .tile .det{opacity:0;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.xscrim{transition:none}.xin .tile .det{transition:none}}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -458,16 +470,52 @@ function place(){const fm=open>=0;document.querySelector('.ipad').classList.togg
  if(fm){let n=0;grid.querySelectorAll('.tile').forEach(t=>{const k=+t.dataset.k;if(k===open){t.style.gridArea='2 / 2';}else{const[r,c]=SLOTS[n++];t.style.gridArea=r+' / '+c;}})}}
 function go(k){const run=()=>{open=k;sel=11;place();const f=grid.querySelector(`[data-k="${k<0?prev:k}"]`);f&&f.focus({preventScroll:true})};const prev=open;
  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(run);else run()}
-grid.addEventListener('click',e=>{const b=e.target.closest('.bc');if(b){sel=+b.dataset.j;place();return}const t=e.target.closest('.tile');if(!t)return;const k=+t.dataset.k;if(k===open){if(e.target.closest('.hd'))go(-1);return}go(k)});
-grid.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(!t)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();const k=+t.dataset.k;go(k===open?-1:k)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)go(-1)});
+/* Expand in place: the card stays anchored where it is and grows over its neighbours (2x2); other cards don't move */
+let xo=-1,xel=null,xsc=null,xsrc=null;const RMx=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mcol=document.querySelector('.mcol');
+const zoomOf=()=>parseFloat(getComputedStyle(document.querySelector('.ipad')).zoom)||1;
+const isFluid=()=>document.documentElement.classList.contains('fluid');
+function xrender(){const keep=open;open=xo;xel.querySelector('.xin').innerHTML=tile(M[xo],xo);open=keep;const t=xel.querySelector('.tile');t.removeAttribute('style');t.setAttribute('tabindex','-1');}
+function rel(r){const c=mcol.getBoundingClientRect(),z=zoomOf();return {left:(r.left-c.left)/z,top:(r.top-c.top)/z,width:r.width/z,height:r.height/z}}
+function xfrom(t){return rel(t.getBoundingClientRect())}
+function xtarget(t){
+ const tiles=[...grid.querySelectorAll('.tile')],R=tiles.map(e=>rel(e.getBoundingClientRect())),me=rel(t.getBoundingClientRect());
+ const cols=[...new Set(R.map(r=>Math.round(r.left)))].sort((a,b)=>a-b),rows=[...new Set(R.map(r=>Math.round(r.top)))].sort((a,b)=>a-b);
+ const gap=cols.length>1?cols[1]-cols[0]-me.width:6,rgap=rows.length>1?rows[1]-rows[0]-me.height:6;
+ const ci=cols.indexOf(Math.round(me.left)),ri=rows.indexOf(Math.round(me.top));
+ const spanC=Math.min(2,cols.length),spanR=Math.min(isFluid()?3:2,rows.length);
+ const c0=Math.min(ci,cols.length-spanC),r0=Math.max(0,Math.min(ri,rows.length-spanR));
+ const w=spanC*me.width+(spanC-1)*gap,h=Math.max(spanR*me.height+(spanR-1)*rgap,isFluid()?440:0);
+ return {left:cols[c0],top:rows[r0],width:w,height:h}}
+const px=o=>({left:o.left+'px',top:o.top+'px',width:o.width+'px',height:o.height+'px'});
+function xopen(k){if(xo>=0)return;xo=k;sel=11;xsrc=grid.querySelector(`.tile[data-k="${k}"]`);
+ const from=xfrom(xsrc),to=xtarget(xsrc);
+ xsc=document.createElement('div');xsc.className='xscrim';mcol.appendChild(xsc);
+ xel=document.createElement('div');xel.className='xcard';xel.setAttribute('role','dialog');xel.setAttribute('aria-label',M[k][0]);
+ xel.innerHTML='<div class="xin"></div>';mcol.appendChild(xel);xrender();
+ Object.assign(xel.style,px(to));xsrc.style.visibility='hidden';
+ document.getElementById('crumb').innerHTML='/ <b>'+M[k][0]+'</b>';
+ requestAnimationFrame(()=>{xsc.classList.add('on');xel.classList.add('on')});
+ if(!RMx)xel.animate([px(from),px(to)],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+ xsc.onclick=xclose;
+ xel.addEventListener('click',e=>{const b=e.target.closest('.bc');if(b){sel=+b.dataset.j;xrender();return}if(e.target.closest('.hd'))xclose()});
+ if(isFluid()){const r=xel.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)xel.scrollIntoView({block:'nearest',behavior:RMx?'auto':'smooth'})}}
+function xclose(){if(xo<0)return;const el=xel,sc=xsc,src=xsrc,from=xfrom(src),to={left:parseFloat(el.style.left),top:parseFloat(el.style.top),width:parseFloat(el.style.width),height:parseFloat(el.style.height)};
+ sc.classList.remove('on');el.classList.remove('on');el.classList.add('out');
+ const done=()=>{el.remove();sc.remove();src.style.visibility='';src.focus({preventScroll:true})};
+ if(RMx)done();else el.animate([px(to),px(from)],{duration:300,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=done;
+ xo=-1;xel=xsc=xsrc=null;document.getElementById('crumb').innerHTML=''}
+grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)xopen(+t.dataset.k)});
+grid.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();xopen(+t.dataset.k)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&xo>=0)xclose()});
+addEventListener('resize',()=>{if(xo>=0)xclose()});
 const T=[["Casey Brandt",92,"r","Mobile Expert","Break: 2:00-2:30","Net Phone Activation","-2"],["Avery Santos",113,"r","Mobile Expert","No break . Under 6 hrs","Net Phone Activation","+4"],["Drew Nakamura",138,"n","Mobile Expert","Starts at 1:45pm","Net Phone Activation","+2"],["Taylor Reyes",94,"g","Mobile Expert","Break: 2:00-2:30","Net Phone Activation","-1"],["Morgan Ellis",33,"g","Mobile Expert","Break: 2:00-2:30","Net BTS Activation","-10"]];
 window.TEAM=T;document.getElementById('team').innerHTML=[...T].sort((a,b)=>a[1]-b[1]).map((t,i)=>{const pos=t[6][0]==="+",ok=t[1]>=100,d=t[6].replace('-','\u2212');return `<div class="mem" role="button" tabindex="0" data-n="${t[0]}" aria-label="Open ${t[0]}"><div class="num">0${i+1}</div><div class="who"><div class="nm">${t[0]}<i class="d ${t[2]}"></i></div><div class="meta">${t[3]} \u00b7 ${t[4].replace('Break: ','Break ').replace(' . ',' \u00b7 ')}</div><div class="mt">${t[5]} <span class="dl ${pos?'g':'r'}">${pos?'\u25b2':'\u25bc'} ${d.replace('+','')}</span></div></div><div class="sbox ${ok?'g':'r'}"><b>${t[1]}%</b><small>Score</small></div><div class="nav"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#c4c2ca" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></div></div>`}).join('');
 const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.search);if(CRISP){document.documentElement.style.overflow='auto';document.body.style.overflow='auto'}const fitNow=()=>{const ip=fit.firstElementChild,w=innerWidth,h=innerHeight,wide=w>=1000&&h>=600&&!CRISP;fit.style.left='0';fit.style.top='0';fit.style.transform='none';document.documentElement.classList.toggle('fluid',!wide);if(wide){const s=Math.min(1,w/1366,h/860);ip.style.zoom=s;ip.style.width=(w/s)+'px';ip.style.height=(h/s)+'px';}else{ip.style.zoom=1;ip.style.width='100%';ip.style.height='auto';}};const ro=new ResizeObserver(fitNow);ro.observe(document.body);fitNow();
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202223207';
+window.BUILD='20261202223721';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
