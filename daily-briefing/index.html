@@ -164,11 +164,33 @@ header .hero{align-items:center!important}
 header .hero .hl{font-size:16px;line-height:1.3;letter-spacing:-.2px}
 header .hero .m{font-size:22px;line-height:1.15;letter-spacing:-.5px;margin-top:2px}
 header .hero .ctx{padding-bottom:0}
+
+/* Store Metrics title + What's Next */
+.ipad:not(.fm) .mcol{background-color:#ece4fd;background-image:radial-gradient(rgba(31,31,33,.16) 1px,transparent 1.3px),linear-gradient(120deg,#e3d8ff 0%,#efe2fa 55%,#fbdcea 100%);background-size:16px 16px,auto;padding:14px 14px 14px 32px;margin-left:-32px;height:705px;box-sizing:border-box;display:flex;flex-direction:column}
+.ipad:not(.fm) .grid{background:none!important;padding:0!important;margin:0!important;width:100%!important;flex:1;height:auto!important;min-height:0}
+.smh{display:flex;justify-content:space-between;align-items:flex-end;padding:2px 2px 12px}
+.smh h2{font:400 24px/1.1 TN,Inter;letter-spacing:-.4px;color:#1f1d24}
+.smh p{font:400 13px Inter;color:#5c5866;margin-top:4px}
+.lg25{display:flex;align-items:center;gap:6px;font:500 13px Inter;color:#1f1d24;padding-bottom:2px}
+.ipad:not(.fm) .team{height:705px!important}
+.wn{margin:14px 32px 0;padding:0}
+.wnh{display:flex;justify-content:space-between;align-items:center;padding:0 0 10px}
+.wnh h2{font:400 24px/1.1 TN,Inter;letter-spacing:-.4px;color:#1f1d24;display:flex;align-items:center;gap:8px}
+.wnh .cnt{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#5c5866;color:#fff;font:600 12px Inter}
+.cal{background:none;border:0;padding:4px;cursor:pointer}
+.wnr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wc{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;padding:14px;min-width:0}
+.wc .th8{width:52px;height:52px;border-radius:6px;background:#ececef;flex:none}
+.wc b{display:block;font:500 16px/1.25 Inter;color:#1f1d24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc span{display:block;font:400 13px/1.3 Inter;color:#5c5866;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc>div:last-child{min-width:0}
+.ipad.fm .smh,.ipad.fm .wn{display:none}
 </style></head><body><div id="fit"><div class="ipad">
 <header><div class="brand" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer" title="Tap to reload"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg><span class="bt">Daily Briefing</span><span class="crumb" id="crumb"></span></div><div class="hero" style="view-transition-name:hero"><div class="hl">Good morning, Jenna.<br><span class="m"><span style="color:#1f1f21">3 of 9</span> goals on target. Start with accessories.</span></div><div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></div></header>
 
-<main><div class="grid" id="grid"></div>
+<main><div class="mcol"><div class="smh"><div><h2>Store Metrics</h2><p>Yesterday and month to date</p></div><div class="lg25"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1v14" stroke="#e20074" stroke-width="1.8" stroke-linecap="round"/><path d="M2 1.5h10l-2.2 3.2L12 8H2z" fill="#e20074"/></svg>Top 25%</div></div><div class="grid" id="grid"></div></div>
 <div class="team" style="view-transition-name:team"><div class="th"><h2>Team <span>5</span></h2><div>2 of 5 connected</div></div><div class="cap">Lowest score first</div><div id="team"></div></div></main>
+<section class="wn"><div class="wnh"><h2>What’s Next? <span class="cnt">4</span></h2><button class="cal" aria-label="Calendar"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true"><rect x="1" y="3" width="24" height="20" rx="2" stroke="#1f1d24" stroke-width="1.6"/><path d="M1 8h24M7 1v4M19 1v4" stroke="#1f1d24" stroke-width="1.6" stroke-linecap="round"/><path d="M6 12h3v3H6zM11.5 12h3v3h-3zM17 12h3v3h-3zM6 17h3v3H6zM11.5 17h3v3h-3z" fill="#1f1d24"/></svg></button></div><div class="wnr"><div class="wc"><div class="th8"></div><div><b>Accessory Bundle Offer</b><span>Starts today, runs till Nov 10</span></div></div><div class="wc"><div class="th8"></div><div><b>T-Mix plan</b><span>Started yesterday, runs till Nov 10</span></div></div><div class="wc"><div class="th8"></div><div><b>Home Internet promo</b><span>Starts Dec 4, runs till Dec 31</span></div></div><div class="wc"><div class="th8"></div><div><b>Holiday trade-in event</b><span>Starts Dec 8, runs till Dec 24</span></div></div></div></section>
 <div class="note">Sample data. Tap a tile to expand it; tap again or press Esc to close. Tap a bar to pick a day.</div>
 </div></div>
 <script>{
@@ -207,7 +229,7 @@ const fit=document.getElementById('fit');const fitNow=()=>{const s=Math.min(inne
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202203407';
+window.BUILD='20261202203616';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.replace(location.pathname+'?v='+m[1])}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script></body></html>
