@@ -371,13 +371,30 @@ html.fluid .scrim{position:fixed}
 }
 html:not(.fluid) .ipad:not(.fm) .team{align-self:stretch!important}
 @media (min-width:600px){html.fluid .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(180px,auto)}html.fluid .ipad.fm .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* What's Next: icon above title; horizontally scrollable timeline */
+.tlh .cal{display:block;margin:0 0 10px!important}
+.tlr{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:minmax(220px,24%);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:10px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tlr:before{display:none}
+.tlr li{scroll-snap-align:start}
+.tlr li:after{content:"";position:absolute;left:0;right:0;top:23px;height:1px;background:#d9d7de;z-index:0}
+.tlr li:last-child:after{right:auto;width:12px}
+html.fluid .tlh .cal{order:-1;margin:0 0 8px!important}
+html.fluid .tlh{flex-direction:column;align-items:flex-start}
+html.fluid .tlr{grid-template-columns:none!important;grid-auto-columns:minmax(200px,44%)}
+@media (max-width:599px){
+ html.fluid .tlr{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;mask-image:none;scroll-snap-type:none;padding-bottom:0}
+ html.fluid .tlr li:after{left:5px;right:auto;top:18px;bottom:0;width:1px;height:auto}
+ html.fluid .tlr li:last-child:after{display:none}
+}
+.tlr .rn{white-space:nowrap}
+.tlg{white-space:nowrap}
 </style></head><body><div id="fit"><div class="ipad">
 <header><div class="brand" onclick="location.replace(location.pathname+'?v='+Date.now())" style="cursor:pointer" title="Tap to reload"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg><span class="bt">Daily Briefing</span><span class="crumb" id="crumb"></span></div><div class="hero" style="view-transition-name:hero"><div class="hl">Good morning, Jenna.<br><span class="m"><span style="color:#1f1f21">3 of 9</span> goals on target. Start with accessories.</span></div><div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></div></header>
 
 <main><div class="mcol"><div class="smh"><div><h2>Store Metrics</h2><p>Yesterday and month to date</p></div><div class="lg25"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1v14" stroke="#e20074" stroke-width="1.8" stroke-linecap="round"/><path d="M2 1.5h10l-2.2 3.2L12 8H2z" fill="#e20074"/></svg>Top 25%</div></div><div class="grid" id="grid"></div></div>
 <div class="team" style="view-transition-name:team"><div class="th"><h2>Team <span>5</span></h2><div>2 of 5 connected</div></div><div class="cap">Lowest score first</div><div id="team"></div></div></main>
 <div class="scrim" id="scrim"></div><aside class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-label="Team member"></aside>
-<section class="wn tl"><div class="tlh"><h2>What’s Next</h2><p>4 promotions · in start order</p><button class="cal" aria-label="Calendar"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true"><rect x="1" y="3" width="24" height="20" rx="2" stroke="#1f1d24" stroke-width="1.6"/><path d="M1 8h24M7 1v4M19 1v4" stroke="#1f1d24" stroke-width="1.6" stroke-linecap="round"/><path d="M6 12h3v3H6zM11.5 12h3v3h-3zM17 12h3v3h-3zM6 17h3v3H6zM11.5 17h3v3h-3z" fill="#1f1d24"/></svg></button></div><ol class="tlr"><li class="live"><span class="dt">Yesterday</span><i class="nd"></i><b>T-Mix plan</b><span class="rn">Runs till Nov 10<em class="tlg lv">Live</em></span></li><li class="today"><span class="dt">Today</span><i class="nd"></i><b>Accessory Bundle Offer</b><span class="rn">Runs till Nov 10<em class="tlg td">Starts today</em></span></li><li class=""><span class="dt">Dec 4</span><i class="nd"></i><b>Home Internet promo</b><span class="rn">Runs till Dec 31</span></li><li class=""><span class="dt">Dec 8</span><i class="nd"></i><b>Holiday trade-in event</b><span class="rn">Runs till Dec 24</span></li></ol></section>
+<section class="wn tl"><div class="tlh"><button class="cal" aria-label="Calendar"><svg width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true"><rect x="1" y="3" width="24" height="20" rx="2" stroke="#1f1d24" stroke-width="1.6"/><path d="M1 8h24M7 1v4M19 1v4" stroke="#1f1d24" stroke-width="1.6" stroke-linecap="round"/><path d="M6 12h3v3H6zM11.5 12h3v3h-3zM17 12h3v3h-3zM6 17h3v3H6zM11.5 17h3v3h-3z" fill="#1f1d24"/></svg></button><h2>What’s Next</h2><p>8 promotions · in start order</p></div><ol class="tlr"><li class="live"><span class="dt">Yesterday</span><i class="nd"></i><b>T-Mix plan</b><span class="rn">Runs till Nov 10<em class="tlg lv">Live</em></span></li><li class="today"><span class="dt">Today</span><i class="nd"></i><b>Accessory Bundle Offer</b><span class="rn">Runs till Nov 10<em class="tlg td">Starts today</em></span></li><li class=""><span class="dt">Dec 4</span><i class="nd"></i><b>Home Internet promo</b><span class="rn">Runs till Dec 31</span></li><li class=""><span class="dt">Dec 8</span><i class="nd"></i><b>Holiday trade-in event</b><span class="rn">Runs till Dec 24</span></li><li class=""><span class="dt">Dec 10</span><i class="nd"></i><b>Magenta Status rewards</b><span class="rn">Runs till Dec 31</span></li><li class=""><span class="dt">Dec 12</span><i class="nd"></i><b>Watch + tablet bundle</b><span class="rn">Runs till Jan 4</span></li><li class=""><span class="dt">Dec 15</span><i class="nd"></i><b>Family plan switch week</b><span class="rn">Runs till Dec 21</span></li><li class=""><span class="dt">Dec 20</span><i class="nd"></i><b>Year-end accessory clearance</b><span class="rn">Runs till Jan 2</span></li></ol></section>
 </div></div>
 <script>{
 const M=[["New Accounts",92,108,4,"",0],["Net Phone Activations",86,114,7,"",0],["Net BTS Activations",127,118,3,"",0],["Net Broadband Activations",101,110,2,"",0],["Premium Rate Plan",97,104,60,"%",0],["P360 Phone Attach",87,106,40,"%",0],["Accessory Rev per Phone",66,102,15,"$",1],["Visa PA Rate",76,95,30,"%",0],["Customer Satisfaction",101,105,80,"%",0]];
@@ -415,7 +432,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202220514';
+window.BUILD='20261202222203';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)location.replace(location.pathname+'?v='+m[1]+(/[?&]crisp/.test(location.search)?'&crisp':''))}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
