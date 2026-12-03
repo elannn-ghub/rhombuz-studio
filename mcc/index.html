@@ -8139,7 +8139,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   else if(/^View summary/.test(t)) toast('Sample: opens the visit summary'); });
 
 render(); renderSwitcher();
-if(!SHOW_HOME){ appEl.classList.add('nohome'); openVisits(); }
+if(!SHOW_HOME){ appEl.classList.add('nohome'); if(location.hash==='#visits') openVisits(); else goPage('contrib'); } /* MCC is the default screen; Store Visits only when asked for */
 /* responsive: always fill the window (no saved prototype size); desktop gets the web layout, iPad and touch the iPad layout */
 setSize('fit');
 /* loader → Home continuity: the mark leaves the loader box and glides to the RCC logo top-left; the wordmark slides out of it as it lands */
@@ -8864,7 +8864,7 @@ document.addEventListener('click',function(e){
 <script>
 /* Deep link: ../mcc/#mcc opens on Contributions (used by Daily Briefing's app menu) */
 /* app routing from the menu: #mcc opens MCC Contributions, #visits opens Store Visits (on load, on hash change, after the user picker, and when returning from Daily Briefing) */
-let RB_INTENT=/^#(mcc|visits)$/.test(location.hash)?location.hash:null;
+let RB_INTENT=/^#(mcc|visits)$/.test(location.hash)?location.hash:'#mcc'; /* default: MCC, also after the user picker */
 function rbRoute(h){ try{ if(h==='#mcc'){ closeSwitcher(); try{ if(SV&&SV.logic.state.whoOn) SV.logic.setState({whoOn:false}); }catch(_){} goPage('contrib'); } else if(h==='#visits'){ closeSwitcher(); if(SVMODE==='stores') SVMODE=SVLASTMODE; openVisits(); } }catch(e){console.warn(e)} if(/^#(mcc|visits)$/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }
 window.__rbRoute=rbRoute;
 addEventListener('hashchange',()=>{ if(/^#(mcc|visits)$/.test(location.hash)) rbRoute(location.hash); });
@@ -9130,7 +9130,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261203235228';
+window.RB_BUILD='20261203235702';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9179,6 +9179,7 @@ window.RB_BUILD='20261203235228';
 </style>
 <style id="rb-greet">/* Greeting rows (MCC and Store Visits): no line under */ #device #app :is(.greet,.sv-greet):is(*,.z.z.z.z.z){border-bottom:0!important}</style>
 <style id="rb-comore">/* "Show all … below target": sits on the page background, no white band or line */ #device #app .co-more:is(*,.z.z.z.z.z){background:transparent!important;border:0!important;box-shadow:none!important}</style>
+<style id="rb-tphead">/* My Team / My Peers header: title 22px medium; the big counts (4 of 7, 31 of 63) in TeleNeo */ #device #app .tp-card>div:first-child h3:is(*,.z.z.z.z){font-size:22px!important;font-weight:500!important} #device #app .tp-card>div:first-child b:is(*,.z.z.z.z){font-family:TN,"MCC TeleNeo","TeleNeo Office",TeleNeo,Inter,system-ui,sans-serif!important}</style>
 <style id="rb-motion-css">
 /* === Motion system (dashboard-motion-system): fills the gaps only; remove this block and #rb-motion to undo === */
 /* focus ring for controls that had none (low specificity: existing focus styles win) */
