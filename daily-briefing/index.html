@@ -503,8 +503,8 @@ html:not(.fluid) .ipad:not(.fm)>main{column-gap:40px!important;padding-right:40p
 html:not(.fluid) .ipad:not(.fm) header{padding-right:40px!important}
 html:not(.fluid) .ipad:not(.fm) .wn.tl{margin-right:40px!important}
 /* Team column on a light grey panel that fills its side (40px inner padding kept) */
-html:not(.fluid) .ipad:not(.fm) .team{background:#fafafb;margin:0 -40px 0 -40px!important;padding-left:40px!important;padding-right:40px!important}
-html.fluid .team{background:#fafafb;margin:0 -24px!important;padding-left:24px!important;padding-right:24px!important;padding-bottom:24px!important}
+html:not(.fluid) .ipad:not(.fm) .team{background:#F9F9F9;margin:0 -40px 0 -40px!important;padding-left:40px!important;padding-right:40px!important}
+html.fluid .team{background:#F9F9F9;margin:0 -24px!important;padding-left:24px!important;padding-right:24px!important;padding-bottom:24px!important}
 @media (max-width:599px){html.fluid .team{margin:0 -16px!important;padding-left:16px!important;padding-right:16px!important}}
 </style></head><body><script>
 (function(){
@@ -566,7 +566,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203004325';
+window.BUILD='20261203004358';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
