@@ -1,0 +1,9 @@
+{
+ "name": "Daily Briefing",
+ "short_name": "Daily Brief",
+ "start_url": "./",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff"
+}
