@@ -901,6 +901,12 @@ html .tmx-stats{border-top:var(--hair,1px) solid var(--line)!important;border-bo
 html .tmx-st+.tmx-st,html.fluid .tmx-st:nth-child(2n){border-left:var(--hair,1px) solid var(--line)!important}
 html.fluid .tmx-st:nth-child(n+3){border-top:var(--hair,1px) solid var(--line)!important}
 html .tmx-it:not(.on){border-bottom:var(--hair,1px) solid var(--line)!important}
+
+.tmx-hd h2 .tmx-sub{display:block;font-size:24px;line-height:1.2;letter-spacing:-.4px;margin-top:6px}
+
+/* Team view close icon: translucent grey disc, white X */
+html .tmx-x{background:rgba(31,29,36,.5)!important;color:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html .tmx-x:hover{background:rgba(31,29,36,.64)!important}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -963,7 +969,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203153924';
+window.BUILD='20261203160108';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1182,7 +1188,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
    if(g==='row'){if(!r)rowStart=start+i*D.xs;d=rowStart+r*D.sm;r++}
    else if(g==='nt'){d=(rowStart||start+i*D.xs)+D.sm+nt*D.sm;nt++}
    else{d=start+i*D.xs;i++}
-   A(el,[{opacity:0,transform:`translateY(${D.rise}px)`},{opacity:1,transform:'none'}],{duration:D.base,delay:d,easing:E.out,fill:'backwards'})})}
+   A(el,[{opacity:0,transform:'translateX(-32px)'},{opacity:1,transform:'none'}],{duration:D.base,delay:d,easing:E.out,fill:'backwards'})})}
  const parts=()=>({team:document.querySelector('main .team'),mcol:document.querySelector('main .mcol'),wn:document.querySelector('.ipad>.wn'),main:document.querySelector('.ipad>main'),hdr:document.querySelector('.ipad>header')});
  const setTop=()=>{const m=document.querySelector('.ipad>main');if(m)ov.style.setProperty('--tmx-top',m.offsetTop+'px')};
  let row=null;
@@ -1222,10 +1228,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
   if(f){const nf=cards.querySelector(`.tmx-row[data-n="${CSS.escape(name)}"]`);nf&&nf.focus({preventScroll:true})}
   row=teamList.querySelector(`.mem[data-n="${CSS.escape(name)}"]`);
   if(RM()){renderBody();A(body,[{opacity:0},{opacity:1}],{duration:120,easing:'linear'});phase(()=>{});return}
-  const out=A(body,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-12px)'}],{duration:D.instant,easing:E.inn,fill:'forwards'});
+  const out=A(body,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(12px)'}],{duration:D.instant,easing:E.inn,fill:'forwards'});
   const my=tok;
   out.finished.then(()=>{if(my!==tok)return;live=live.filter(a=>a!==out);renderBody();out.cancel();
-   A(body,[{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'none'}],{duration:D.base,easing:E.out,fill:'backwards'});phase(()=>{})},()=>{});
+   build(0);phase(()=>{})},()=>{});
   fin=()=>{renderBody()};
  }
  function close(){
