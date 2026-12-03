@@ -9130,7 +9130,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261203233720';
+window.RB_BUILD='20261203234436';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9173,6 +9173,10 @@ window.RB_BUILD='20261203233720';
 </style>
 <style id="rb-sech">/* Section headings (Coaching, Recognition): 2px larger, medium weight, no line under */ #device #app .sec-h:is(*,.z.z.z.z){border-bottom:0!important} #device #app .sec-h h2:is(*,.z.z.z.z){font-size:26px!important;font-weight:500!important}</style>
 <style id="rb-dockpad">/* Drawer open (cards reflow into one grid): keep 8px around and between the cards */ #device #app:is(.docked,.sw) .tiles:is(*,.z.z.z.z){gap:8px!important;padding:8px!important;background:transparent!important}</style>
+<style id="rb-shadow">/* Small shadow on cards and panels (same as the Daily Briefing tiles); the selected card keeps its magenta outline */
+#device #app :is(.tiles .grid>*,.tiles>.grp>.grid>*,.co-grid>*,.heroes>*,.rc-plan>*,.bd-grid>*,.tp-card,.co-strip,.co-next,.tl-chart,.tl-tot,.rc-wall-e,#sec-visits .sv3-cal,#sec-visits .sv-aside>.sv-on-lead,#sec-visits .sv-m-guide>.sv-vgnav,#sec-visits .sv-m-guide>article,#sec-visits .sv-m-stores>*,#sec-visits .sv-m-visits>.sv-pvhd,#sec-visits .sv-pvtbl):is(*,.z.z.z.z.z.z.z.z.z){box-shadow:0 1px 2px rgba(31,29,36,.05),0 2px 6px rgba(31,29,36,.04)!important}
+#device #app .mc.sel:is(*,.z.z.z.z.z.z.z.z.z.z){box-shadow:inset 0 0 0 2px var(--rb-magenta,#e20074),0 1px 2px rgba(31,29,36,.05),0 2px 6px rgba(31,29,36,.04)!important}
+</style>
 <style id="rb-motion-css">
 /* === Motion system (dashboard-motion-system): fills the gaps only; remove this block and #rb-motion to undo === */
 /* focus ring for controls that had none (low specificity: existing focus styles win) */
