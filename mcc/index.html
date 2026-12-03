@@ -9130,7 +9130,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261203231857';
+window.RB_BUILD='20261203232821';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9171,4 +9171,52 @@ window.RB_BUILD='20261203231857';
 #device #app :is(.rc-plan,.bd-grid)>:is(*,.z.z.z.z.z.z.z.z){border:0!important;border-radius:4px!important;background:#fff!important}
 #device #app :is(.tp-card,.co-strip,.co-next,.tl-chart,.tl-tot,.rc-wall-e):is(*,.z.z.z.z.z.z.z.z){margin:8px!important;border:0!important;border-radius:4px!important;width:auto!important;box-sizing:border-box}
 </style>
+<style id="rb-motion-css">
+/* === Motion system (dashboard-motion-system): fills the gaps only; remove this block and #rb-motion to undo === */
+/* focus ring for controls that had none (low specificity: existing focus styles win) */
+:where(#app) :where(button,a[href],[role=button],.tap,select):focus-visible{outline:none;box-shadow:var(--ring,0 0 0 2px #fff,0 0 0 4px #E20074)}
+/* tooltips and chart dots: fade in after the line has drawn */
+.rbm-late{opacity:0}
+@media (prefers-reduced-motion:reduce){.rbm-late{opacity:1!important}}
+</style>
+<script id="rb-motion">
+/* === Motion system: press feedback, KPI count-up, chart line draw === */
+(function(){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)'),root=document.documentElement;
+ var T=function(n,d){var v=parseFloat(getComputedStyle(root).getPropertyValue(n));return isNaN(v)?d:v};
+ var app=document.getElementById('app');if(!app)return;
+
+ /* 1. Press: controls without their own :active style shrink slightly while pressed, then settle back */
+ var act=[];try{[].forEach.call(document.styleSheets,function(s){var w=function(l){[].forEach.call(l,function(r){if(r.cssRules&&!r.selectorText)w(r.cssRules);else if(r.selectorText&&r.selectorText.indexOf(':active')>-1)r.selectorText.split(',').forEach(function(x){if(x.indexOf(':active')>-1)act.push(x.split(':active').join('').trim()||'*')})})};try{w(s.cssRules)}catch(e){}})}catch(e){}
+ var hasOwn=function(e){for(var i=0;i<act.length;i++){try{if(e.matches(act[i]))return true}catch(_){}}return false};
+ var SEL='button,a[href],[role=button],.tap',pressed=null;
+ app.addEventListener('pointerdown',function(ev){if(RM.matches)return;var e=ev.target.closest&&ev.target.closest(SEL);if(!e||!app.contains(e)||e.disabled||hasOwn(e))return;
+  var w=e.offsetWidth,s=w>600?.995:w>240?.985:.97;pressed=e;e.__rbp&&e.__rbp.cancel();e.__rbp=e.animate([{scale:1},{scale:s}],{duration:T('--dur-instant',130),easing:'ease-out',fill:'forwards'})},{passive:true});
+ var release=function(){var e=pressed;pressed=null;if(!e||!e.__rbp)return;var a=e.__rbp,s=getComputedStyle(e).scale;
+  var b=e.animate([{scale:s==='none'?1:s},{scale:1}],{duration:T('--dur-fast',220),easing:'cubic-bezier(.34,1.4,.64,1)'});a.cancel();e.__rbp=null;b.onfinish=function(){b.cancel()}};
+ ['pointerup','pointercancel','pointerleave'].forEach(function(t){app.addEventListener(t,release,{passive:true})});
+ addEventListener('blur',release);
+
+ /* 2. KPI count-up: the metric numbers count up once, the first time Contributions is shown; they always end on the exact value */
+ var counted=false;
+ function countUp(){if(counted)return;var S=document.getElementById('sec-contrib');if(!S||!S.classList.contains('on'))return;counted=true;if(RM.matches)return;
+  var dur=T('--dur-slower',820);S.querySelectorAll('.mc .n[data-rb="kpi"]').forEach(function(n,i){var to=n.textContent.trim();if(!/^\d+$/.test(to))return;var end=+to,t0=null,delay=380+Math.min(i,8)*45;
+   n.textContent='0';var step=function(ts){if(t0===null)t0=ts+delay;var k=Math.min(1,Math.max(0,(ts-t0)/dur));k=1-Math.pow(1-k,3);
+    if(!n.isConnected)return;n.textContent=k>=1?to:String(Math.round(end*k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+ /* 3. Chart lines draw from left to right; dots and the dashed target line fade in once the line has landed */
+ function drawIn(svg){if(!svg||svg.__rbDrawn)return;svg.__rbDrawn=1;if(RM.matches)return;var dur=T('--dur-slower',820),lines=[];
+  svg.querySelectorAll('path,polyline,line').forEach(function(p){var cs=getComputedStyle(p),st=cs.stroke,fill=cs.fill,dash=cs.strokeDasharray;
+   if(!st||st==='none'||(fill&&fill!=='none'&&fill!=='rgba(0, 0, 0, 0)'))return;
+   if(dash&&dash!=='none'){p.animate([{opacity:0},{opacity:1}],{duration:T('--dur-base',340),delay:dur*.75,easing:'ease-out',fill:'backwards'});return}
+   if(typeof p.getTotalLength!=='function')return;var L;try{L=p.getTotalLength()}catch(e){return}if(!(L>40))return;lines.push([p,L])});
+  if(!lines.length)return;
+  lines.forEach(function(x){var p=x[0],L=x[1];p.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:dur,easing:'cubic-bezier(.45,0,.25,1)'})});
+  svg.querySelectorAll('circle,text').forEach(function(c,i){c.animate([{opacity:0,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:T('--dur-fast',220),delay:dur*.7+Math.min(i,10)*30,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})});
+  svg.querySelectorAll('path').forEach(function(p){var f=getComputedStyle(p).fill;if(f&&f!=='none'&&f!=='rgba(0, 0, 0, 0)'&&!p.closest('defs'))p.animate([{opacity:0},{opacity:1}],{duration:T('--dur-slow',560),delay:dur*.35,easing:'ease-out',fill:'backwards'})})}
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);drawIn(e.target)}})},{threshold:.35}):null;
+ function scanCharts(){var list=app.querySelectorAll('#panel.on .p-sec svg, .co-card svg');list.forEach(function(s){if(s.__rbSeen)return;var w=s.getBoundingClientRect().width;if(!w)return; /* hidden: look again once shown */ s.__rbSeen=1;if(w<120)return;if(io)io.observe(s);else drawIn(s)})}
+ var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;countUp();scanCharts()})}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ countUp();scanCharts();
+})();
+</script>
 </body></html>
