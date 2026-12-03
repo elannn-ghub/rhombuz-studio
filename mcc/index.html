@@ -9008,7 +9008,7 @@ addEventListener('load',()=>{if(location.hash==='#mcc'){const go=()=>{try{goPage
 #device #app #switcher .swi.cur .tx b,#device #app #switcher .swi.cur .tx small{color:#fff!important;font-weight:400!important}
 #device #app #switcher .sw-div{margin:0!important;border-color:var(--rbf-line)!important}
 /* No rounded corners anywhere (circles such as avatars, dots, round icon buttons stay round) */
-#device #app :is(*,.z.z.z.z.z.z):not(.circ,.pnl-x,.sv-on-pri,.sv-on-xb,.xb,.av,.bd-ic,.ic,.nb,.pip,.tipc,.tm-o,i,svg,circle,path,[data-rb~="close"]){border-radius:0!important}
+
 #device #app a.swi{text-decoration:none;color:inherit;display:flex}
 /* Metric drawer: Nexus style (two-tone headline, line-divided stat strip, numbered editorial sections, no boxes) */
 #device #app #panel .pnl{counter-reset:psec}
@@ -9101,4 +9101,38 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 /* Section tabs bar: 4px rounded corners on the bar and the selected tab */
 #device #app #secbar,#device #app #secbar>button,#device #app #secbar .sb-ind{border-radius:4px!important}
 </style>
+<style id="rb-cardgrid">
+/* NEW, EXPAND, DELIGHT and Coaching: cards 8px apart with 8px around them, 4px corners, on the Daily Briefing background */
+#device #app .tiles .grid,#device #app .co-grid{gap:8px!important;padding:8px!important;background:transparent!important;border-bottom:0!important}
+#device #app :is(.tiles .grid,.co-grid)>*{border-radius:4px!important;border:1px solid #E9E9EC!important;background:#fff!important}
+</style>
+<style id="rb-square">#device #app :is(*,.z.z.z.z.z.z):not(.circ,.pnl-x,.sv-on-pri,.sv-on-xb,.xb,.av,.bd-ic,.ic,.nb,.pip,.tipc,.tm-o,i,svg,circle,path,[data-rb~="close"]){border-radius:0!important}</style>
+<style id="rb-r4">/* 4px corners wherever the design had rounded corners */
+#device #app [data-r4="0001"]:is(*,.z.z.z.z.z.z.z){border-radius:0 0 0 4px!important}
+#device #app [data-r4="0010"]:is(*,.z.z.z.z.z.z.z){border-radius:0 0 4px 0!important}
+#device #app [data-r4="0011"]:is(*,.z.z.z.z.z.z.z){border-radius:0 0 4px 4px!important}
+#device #app [data-r4="0100"]:is(*,.z.z.z.z.z.z.z){border-radius:0 4px 0 0!important}
+#device #app [data-r4="0101"]:is(*,.z.z.z.z.z.z.z){border-radius:0 4px 0 4px!important}
+#device #app [data-r4="0110"]:is(*,.z.z.z.z.z.z.z){border-radius:0 4px 4px 0!important}
+#device #app [data-r4="0111"]:is(*,.z.z.z.z.z.z.z){border-radius:0 4px 4px 4px!important}
+#device #app [data-r4="1000"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 0 0 0!important}
+#device #app [data-r4="1001"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 0 0 4px!important}
+#device #app [data-r4="1010"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 0 4px 0!important}
+#device #app [data-r4="1011"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 0 4px 4px!important}
+#device #app [data-r4="1100"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 4px 0 0!important}
+#device #app [data-r4="1101"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 4px 0 4px!important}
+#device #app [data-r4="1110"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 4px 4px 0!important}
+#device #app [data-r4="1111"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 4px 4px 4px!important}
+</style>
+<script id="rb-r4js">
+(function(){var sq=document.getElementById('rb-square'),r4=document.getElementById('rb-r4'),app=document.getElementById('app'),KEEP='.mcc-burger,.circ,.pnl-x,.sv-on-pri,.sv-on-xb,.xb,.av,.bd-ic,.ic,.nb,.pip,.tipc,.tm-o,i,svg,circle,path,[data-rb~="close"]',busy=false;
+ function scan(){busy=false;if(!app)return;sq.sheet.disabled=true;r4.sheet.disabled=true;var els=app.querySelectorAll('*:not([data-r4-done])'),out=[];
+  for(var i=0;i<els.length;i++){var e=els[i];if(e.matches(KEEP)){out.push([e,null]);continue}var c=getComputedStyle(e),k=[c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomRightRadius,c.borderBottomLeftRadius].map(function(x){return parseFloat(x)>0?'1':'0'}).join('');
+   if(k!=='0000'&&(e.offsetWidth>12||e.offsetHeight>12))out.push([e,k]);else out.push([e,null])}
+  sq.sheet.disabled=false;r4.sheet.disabled=false;
+  out.forEach(function(p){p[0].setAttribute('data-r4-done','');if(p[1])p[0].setAttribute('data-r4',p[1])})}
+ function soon(){if(!busy){busy=true;requestAnimationFrame(scan)}}
+ if(app){new MutationObserver(soon).observe(app,{childList:true,subtree:true});soon();}})();
+</script>
+<style id="rb-grph">/* Group headers (NEW, EXPAND, DELIGHT): no bottom border */ #device #app .grp-h:is(*,.z.z.z){border-bottom:0!important}</style>
 </body></html>
