@@ -9077,14 +9077,18 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
     var to=appOf(u);if(!to||to===here)return;
     if(inFrame){var P=window.parent;try{if(P.__rbHere===to){e.preventDefault();P.__rbClose(u.hash);}}catch(_){}return;}
     if(!standalone)return;
-    e.preventDefault();e.stopPropagation();
-    var f=document.getElementById('rb-appframe');
+    e.preventDefault();e.stopPropagation();openApp(u.href);
+  },true);
+  function openApp(href,instant){
+    var f=document.querySelector('iframe#rb-appframe');
     if(!f){f=document.createElement('iframe');f.id='rb-appframe';f.title='App';
       f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;z-index:2147483647;background:#fff;opacity:0;transition:opacity 220ms cubic-bezier(.22,.61,.36,1)';
       f.onload=function(){f.style.opacity='1';setTimeout(function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))},240)};document.body.appendChild(f);}
-    f.style.opacity='0';f.src=u.href;
-  },true);
-  if(!inFrame){window.__rbHere=here;window.__rbClose=function(hash){var f=document.getElementById('rb-appframe');if(!f)return;f.style.opacity='0';setTimeout(function(){f.remove()},230);
+    f.style.opacity=instant?'1':'0';f.src=href;
+  }
+  /* Home Screen app opened on MCC or Store Visits: start on Daily Briefing, the default view */
+  if(!inFrame&&standalone&&here==='mcc'&&!location.hash){var go=function(){openApp(new URL('../daily-briefing/',location.href).href,true)};document.body?go():addEventListener('DOMContentLoaded',go);}
+  if(!inFrame){window.__rbHere=here;window.__rbClose=function(hash){var f=document.querySelector('iframe#rb-appframe');if(!f)return;f.style.opacity='0';setTimeout(function(){f.remove()},230);
     if(hash&&hash!==location.hash)location.hash=hash;};}
 })();
 </script>
