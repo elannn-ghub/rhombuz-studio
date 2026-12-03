@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203224146';
+window.BUILD='20261203225441';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1428,7 +1428,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
     if(!f){f=document.createElement('iframe');f.id='rb-appframe';f.title='App';
       f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;z-index:2147483647;background:#fff;opacity:0;transition:opacity 220ms cubic-bezier(.22,.61,.36,1)';
       f.onload=function(){f.style.opacity='1';setTimeout(function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))},240)};document.body.appendChild(f);}
-    f.style.opacity=instant?'1':'0';f.src=href;
+    f.style.opacity=instant?'1':'0';var U=new URL(href,location.href);U.searchParams.set('t',Date.now());f.src=U.href; /* always load the newest version, never a cached copy */
   }
   /* Home Screen app opened on MCC or Store Visits: start on Daily Briefing, the default view */
   if(!inFrame&&standalone&&here==='mcc'&&!location.hash){var go=function(){openApp(new URL('../daily-briefing/',location.href).href,true)};document.body?go():addEventListener('DOMContentLoaded',go);}

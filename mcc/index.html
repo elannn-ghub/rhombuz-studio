@@ -9090,7 +9090,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
     if(!f){f=document.createElement('iframe');f.id='rb-appframe';f.title='App';
       f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;z-index:2147483647;background:#fff;opacity:0;transition:opacity 220ms cubic-bezier(.22,.61,.36,1)';
       f.onload=function(){f.style.opacity='1';setTimeout(function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))},240)};document.body.appendChild(f);}
-    f.style.opacity=instant?'1':'0';f.src=href;
+    f.style.opacity=instant?'1':'0';var U=new URL(href,location.href);U.searchParams.set('t',Date.now());f.src=U.href; /* always load the newest version, never a cached copy */
   }
   /* Home Screen app opened on MCC or Store Visits: start on Daily Briefing, the default view */
   if(!inFrame&&standalone&&here==='mcc'&&!location.hash){var go=function(){openApp(new URL('../daily-briefing/',location.href).href,true)};document.body?go():addEventListener('DOMContentLoaded',go);}
@@ -9110,7 +9110,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 <style id="rb-cardgrid">
 /* NEW, EXPAND, DELIGHT and Coaching: cards 8px apart with 8px around them, 4px corners, on the Daily Briefing background */
 #device #app .tiles .grid,#device #app .co-grid{gap:8px!important;padding:8px!important;background:transparent!important;border-bottom:0!important}
-#device #app :is(.tiles .grid,.co-grid)>:is(*,.z.z.z.z.z.z.z){border-radius:4px!important;border:1px solid #E9E9EC!important;background:#fff!important}
+#device #app :is(.tiles .grid,.co-grid)>:is(*,.z.z.z.z.z.z.z){border-radius:4px!important;border:0!important;background:#fff!important}
 </style>
 <style id="rb-square">#device #app :is(*,.z.z.z.z.z.z):not(.circ,.pnl-x,.sv-on-pri,.sv-on-xb,.xb,.av,.bd-ic,.ic,.nb,.pip,.tipc,.tm-o,i,svg,circle,path,[data-rb~="close"]){border-radius:0!important}</style>
 <style id="rb-r4">/* 4px corners wherever the design had rounded corners */
@@ -9155,7 +9155,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261203224146';
+window.RB_BUILD='20261203225441';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9181,4 +9181,11 @@ window.RB_BUILD='20261203224146';
  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});setInterval(check,60000);
 })();
 </script>
+<style id="rb-svpad">
+/* Store Visits: 8px around the page and between panels, panels as 4px cards on the Daily Briefing background */
+#device #app #sec-visits .sv-main:is(*,.z.z.z){padding:8px!important;gap:8px!important;background:transparent!important;box-sizing:border-box}
+#device #app #sec-visits .sv-aside:is(*,.z.z.z){display:flex!important;flex-direction:column!important;gap:8px!important;background:transparent!important}
+#device #app #sec-visits :is(.sv3-cal,.sv-aside>.sv-on-lead,.sv-m-guide>.sv-vgnav,.sv-m-guide>article,.sv-m-stores>*,.sv-m-visits>.sv-pvhd,.sv-pvtbl):is(*,.z.z.z.z.z.z.z.z){border:0!important;border-radius:4px!important;overflow:hidden}
+</style>
+<style id="rb-svrec">/* Store Visits: no border on the recommended visit rows */ #device #app #sec-visits .sv-on-lead article:is(*,.z.z.z.z.z){border:0!important}</style>
 </body></html>
