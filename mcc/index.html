@@ -8162,7 +8162,7 @@ function landFx(svg){ const m=svg.querySelector('.hm-m'), sh=svg.querySelector('
 (function(){const L=$('#loader'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches; let fired=false;
   const go=()=>{if(fired) return; fired=true; L.classList.add('done'); L.setAttribute('aria-hidden','true'); if(rm) return;
     stack(curPage,0);
-    if(curPage==='visits'&&SV){ let seen=null; try{ seen=localStorage.getItem('sv.who'); }catch(e){} if(!seen) setTimeout(()=>{ if(!SV.logic.state.whoOn) SV.logic.setState({whoOn:true,whoClosable:false,whoQ:''}); },1400); } else { let seen=null; try{ seen=localStorage.getItem(WHO_KEY); }catch(e){} if(!seen) setTimeout(()=>openWho(false),1400); }
+    if(curPage==='visits'&&SV){ let seen=null; try{ seen=localStorage.getItem('sv.who'); }catch(e){} if(!seen) setTimeout(()=>{ if(curPage==='visits'&&!SV.logic.state.whoOn) SV.logic.setState({whoOn:true,whoClosable:false,whoQ:''}); },1400); } else { let seen=null; try{ seen=localStorage.getItem(WHO_KEY); }catch(e){} if(!seen) setTimeout(()=>openWho(false),1400); }
   };
   /* zoom out right after the second flip lands (fallback timer in case animation events don't fire) */
   setTimeout(go,0); /* no loading logo animation */
@@ -8863,7 +8863,13 @@ document.addEventListener('click',function(e){
 <!-- === /Rhombuz kit === -->
 <script>
 /* Deep link: ../mcc/#mcc opens on Contributions (used by Daily Briefing's app menu) */
-addEventListener('load',()=>{if(location.hash==='#mcc'){const go=()=>{try{goPage('contrib');history.replaceState(null,'',location.pathname)}catch(e){console.warn(e)}};setTimeout(go,900)}});
+/* app routing from the menu: #mcc opens MCC Contributions, #visits opens Store Visits (on load, on hash change, after the user picker, and when returning from Daily Briefing) */
+let RB_INTENT=/^#(mcc|visits)$/.test(location.hash)?location.hash:null;
+function rbRoute(h){ try{ if(h==='#mcc'){ closeSwitcher(); try{ if(SV&&SV.logic.state.whoOn) SV.logic.setState({whoOn:false}); }catch(_){} goPage('contrib'); } else if(h==='#visits'){ closeSwitcher(); if(SVMODE==='stores') SVMODE=SVLASTMODE; openVisits(); } }catch(e){console.warn(e)} if(/^#(mcc|visits)$/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }
+window.__rbRoute=rbRoute;
+addEventListener('hashchange',()=>{ if(/^#(mcc|visits)$/.test(location.hash)) rbRoute(location.hash); });
+addEventListener('load',()=>{ if(RB_INTENT){ const h=RB_INTENT; setTimeout(()=>rbRoute(h),900); } });
+{ const _pick=pickUser; pickUser=function(){ const r=_pick.apply(this,arguments); if(RB_INTENT){ const h=RB_INTENT; RB_INTENT=null; setTimeout(()=>rbRoute(h),60); } return r; }; }
 </script>
 <style id="rb-flat">
 /* === Rhombuz kit: flat layout (Daily Briefing structure) ===
@@ -9089,7 +9095,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
   /* Home Screen app opened on MCC or Store Visits: start on Daily Briefing, the default view */
   if(!inFrame&&standalone&&here==='mcc'&&!location.hash){var go=function(){openApp(new URL('../daily-briefing/',location.href).href,true)};document.body?go():addEventListener('DOMContentLoaded',go);}
   if(!inFrame){window.__rbHere=here;window.__rbClose=function(hash){var f=document.querySelector('iframe#rb-appframe');if(!f)return;f.style.opacity='0';setTimeout(function(){f.remove()},230);
-    if(hash&&hash!==location.hash)location.hash=hash;};}
+    if(window.__rbRoute)window.__rbRoute(hash);else if(hash&&hash!==location.hash)location.hash=hash;};}
 })();
 </script>
 <style id="rb-bg">
@@ -9104,7 +9110,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 <style id="rb-cardgrid">
 /* NEW, EXPAND, DELIGHT and Coaching: cards 8px apart with 8px around them, 4px corners, on the Daily Briefing background */
 #device #app .tiles .grid,#device #app .co-grid{gap:8px!important;padding:8px!important;background:transparent!important;border-bottom:0!important}
-#device #app :is(.tiles .grid,.co-grid)>*{border-radius:4px!important;border:1px solid #E9E9EC!important;background:#fff!important}
+#device #app :is(.tiles .grid,.co-grid)>:is(*,.z.z.z.z.z.z.z){border-radius:4px!important;border:1px solid #E9E9EC!important;background:#fff!important}
 </style>
 <style id="rb-square">#device #app :is(*,.z.z.z.z.z.z):not(.circ,.pnl-x,.sv-on-pri,.sv-on-xb,.xb,.av,.bd-ic,.ic,.nb,.pip,.tipc,.tm-o,i,svg,circle,path,[data-rb~="close"]){border-radius:0!important}</style>
 <style id="rb-r4">/* 4px corners wherever the design had rounded corners */
@@ -9126,13 +9132,53 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-r4js">
 (function(){var sq=document.getElementById('rb-square'),r4=document.getElementById('rb-r4'),app=document.getElementById('app'),KEEP='.mcc-burger,.circ,.pnl-x,.sv-on-pri,.sv-on-xb,.xb,.av,.bd-ic,.ic,.nb,.pip,.tipc,.tm-o,i,svg,circle,path,[data-rb~="close"]',busy=false;
- function scan(){busy=false;if(!app)return;sq.sheet.disabled=true;r4.sheet.disabled=true;var els=app.querySelectorAll('*:not([data-r4-done])'),out=[];
-  for(var i=0;i<els.length;i++){var e=els[i];if(e.matches(KEEP)){out.push([e,null]);continue}var c=getComputedStyle(e),k=[c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomRightRadius,c.borderBottomLeftRadius].map(function(x){return parseFloat(x)>0?'1':'0'}).join('');
+ var SQ='#switcher,#switcher *,.tp-card,.co-strip,.co-next,.tl-chart,.tl-tot,.rc-wall-e,.heroes>*,.heroes .grain,.rc-plan>*,.bd-grid>*,.sv-m-stores>div:nth-child(2)>*,.sv3-cal,.sv-aside>.sv-on-lead,.sv-stbl,.sv-pvtbl,.sv-m-guide>.sv-vgnav,.sv-m-guide>article,.pb-tr,.pb-tr *,.tm-row,.tm-item,.topbar,.scroll,.page,.sec';
+ function scan(){busy=false;if(!app)return;var RB=[].filter.call(document.styleSheets,function(s){var n=s.ownerNode;return n&&n.id&&/^rb/.test(n.id)});RB.forEach(function(s){s.disabled=true});var els=app.querySelectorAll('*:not([data-r4-done])'),out=[];
+  for(var i=0;i<els.length;i++){var e=els[i];if(e.matches(KEEP)||e.matches(SQ)){out.push([e,null]);continue}var c=getComputedStyle(e),k=[c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomRightRadius,c.borderBottomLeftRadius].map(function(x){return parseFloat(x)>0?'1':'0'}).join('');
+   if(!e.getClientRects().length)continue; /* hidden now: check again once it is shown */
    if(k!=='0000'&&(e.offsetWidth>12||e.offsetHeight>12))out.push([e,k]);else out.push([e,null])}
-  sq.sheet.disabled=false;r4.sheet.disabled=false;
+  RB.forEach(function(s){s.disabled=false});
   out.forEach(function(p){p[0].setAttribute('data-r4-done','');if(p[1])p[0].setAttribute('data-r4',p[1])})}
  function soon(){if(!busy){busy=true;requestAnimationFrame(scan)}}
- if(app){new MutationObserver(soon).observe(app,{childList:true,subtree:true});soon();}})();
+ if(app){new MutationObserver(soon).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});soon();}})();
 </script>
 <style id="rb-grph">/* Group headers (NEW, EXPAND, DELIGHT): no bottom border */ #device #app .grp-h:is(*,.z.z.z){border-bottom:0!important}</style>
+<style id="rb-upd-css">
+/* Update toast, same as Daily Briefing */
+.dbt{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);opacity:0;z-index:2147483646;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;background:#1f1d24;color:#fff;font:500 14px Inter,sans-serif;box-shadow:0 10px 30px rgba(20,20,40,.25);transition:opacity .22s,transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none;white-space:nowrap}
+.dbt.on{opacity:1;transform:translate(-50%,0)}
+.dbt .sp{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:dbspin .8s linear infinite}
+.dbt .ck{width:18px;height:18px;border-radius:50%;background:#2f8a14;display:grid;place-items:center;font-size:11px}
+.dbt{bottom:92px} body:has(#device.web) .dbt{bottom:28px} /* sit above the bottom tab bar */
+@keyframes dbspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.dbt{transition:opacity .12s;transform:translate(-50%,0)}.dbt .sp{animation-duration:2.4s}}
+</style>
+<script id="rb-upd">
+/* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
+window.RB_BUILD='20261203224146';
+(function(){
+ var el,tm;
+ window.dbToast=function(kind,msg,ms){
+  if(!el){el=document.createElement('div');el.className='dbt';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
+  clearTimeout(tm);el.innerHTML=(kind==='load'?'<span class="sp"></span>':'<span class="ck">✓</span>')+'<span>'+msg+'</span>';
+  requestAnimationFrame(function(){el.classList.add('on')});
+  if(kind==='ok'){var hide=function(){el.classList.remove('on');document.removeEventListener('pointerdown',hide,true);document.removeEventListener('keydown',hide,true)};
+   setTimeout(function(){document.addEventListener('pointerdown',hide,true);document.addEventListener('keydown',hide,true)},300)}
+  else if(ms)tm=setTimeout(function(){el.classList.remove('on')},ms);
+ };
+ if(/[?&]updated=1/.test(location.search)){
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  addEventListener('load',function(){setTimeout(function(){dbToast('ok','Updated · latest changes applied',3200)},1200)});
+ }
+ if(location.protocol==='file:')return;
+ var check=function(){fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+  var m=t.match(/window\.RB_BUILD='([^']+)'/);if(!m||m[1]===window.RB_BUILD||window.__upd)return;window.__upd=1;
+  dbToast('load','Updating to the latest version…');
+  var framed=!!document.querySelector('iframe#rb-appframe'),cp=(typeof curPage!=='undefined'?curPage:''),h=framed?'':(cp==='visits'||cp==='visit'?'#visits':'#mcc');
+  setTimeout(function(){location.replace(location.pathname+'?v='+m[1]+'&updated=1'+h)},1100);
+ }).catch(function(){})};
+ addEventListener('load',function(){setTimeout(check,1500)});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});setInterval(check,60000);
+})();
+</script>
 </body></html>
