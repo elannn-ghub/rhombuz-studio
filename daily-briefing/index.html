@@ -961,6 +961,34 @@ html:not(.fluid) .ipad:not(.fm) main .team .th,html .ipad .tmx-list .tmx-th,html
 
 /* Team panel: no padding above the header (header carries its own 28px) */
 html:not(.fluid) .ipad:not(.fm) main .team,html.fluid .ipad main .team,html .ipad .tmx-list{padding-top:0!important}
+
+/* App menu (burger): Nexus-style app list, same as MCC's switcher */
+.dbm-btn{display:grid;place-items:center;width:36px;height:36px;margin:-8px -7px;padding:0;border:0;background:transparent;cursor:pointer;border-radius:50%;transition:background-color var(--dur-fast) var(--ease-out)}
+@media (hover:hover){.dbm-btn:hover{background:#f3f2f5}}
+.dbm-btn:active{transform:scale(var(--scale-press))}
+.dbm-btn:focus-visible{outline:none;box-shadow:var(--ring)}
+.dbsw-scrim{position:absolute;inset:0;z-index:60;background:rgba(17,17,17,.18);opacity:0;visibility:hidden;transition:opacity var(--dur-base) var(--ease-out),visibility 0s linear var(--dur-base)}
+.dbsw{position:absolute;left:0;top:0;bottom:0;z-index:61;width:320px;background:#fff;border-right:var(--hair,1px) solid var(--line,#cfcdd6);display:flex;flex-direction:column;transform:translateX(-100%);visibility:hidden;transition:transform var(--dur-base) var(--ease-in),visibility 0s linear var(--dur-base)}
+.ipad.dbsw-on .dbsw-scrim{opacity:1;visibility:visible;transition:opacity var(--dur-slow) var(--ease-out)}
+.ipad.dbsw-on .dbsw{transform:none;visibility:visible;transition:transform var(--dur-slow) var(--ease-out),visibility 0s}
+.dbsw-h{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 14px;border-bottom:var(--hair,1px) solid var(--line,#cfcdd6)}
+.dbsw-h h3{margin:0;font:600 11px/16px Inter,sans-serif;letter-spacing:.66px;text-transform:uppercase;color:#8b8795}
+.dbsw-x{width:36px;height:36px;border-radius:50%;border:0;background:#1f1d24;color:#fff;display:grid;place-items:center;cursor:pointer}
+.dbsw-x:hover{background:#3a3742}
+.dbsw-list{overflow:auto;counter-reset:dbsw}
+.dbsw-i{counter-increment:dbsw;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:start;min-height:56px;box-sizing:border-box;padding:14px 18px 14px 16px;border:0;border-bottom:var(--hair,1px) solid var(--line,#cfcdd6);margin:0;text-decoration:none;color:inherit;background:transparent;width:100%;text-align:left;font:inherit;cursor:pointer;transition:background-color 320ms var(--ease-out)}
+.dbsw-i::before{content:counter(dbsw,decimal-leading-zero) "/";font:400 12px Inter,sans-serif;color:#a7a4ad;margin-top:5px}
+.dbsw-i .dbsw-tx{display:flex;flex-direction:column;gap:2px;align-self:center;min-width:0}
+.dbsw-i b{font:400 18px/1.2 TN,Inter,sans-serif;letter-spacing:-.3px;color:#3a3742}
+.dbsw-i small{font:400 12px Inter,sans-serif;color:#6b6875}
+.dbsw-i .dbsw-soon{align-self:center;margin-left:12px;font:600 11px Inter,sans-serif;letter-spacing:.66px;text-transform:uppercase;color:#8b8795}
+@media (hover:hover){.dbsw-i:not(.cur):hover{background:rgba(214,40,40,.06)}}
+.dbsw-i.cur{background:#e20074;cursor:default}
+.dbsw-i.cur::before{color:rgba(255,255,255,.75)}
+.dbsw-i.cur b,.dbsw-i.cur small{color:#fff}
+.dbsw-i:focus-visible,.dbsw-x:focus-visible{outline:none;box-shadow:var(--ring)}
+.dbsw-sep{height:12px;border-bottom:var(--hair,1px) solid var(--line,#cfcdd6)}
+@media (prefers-reduced-motion:reduce){.dbsw,.dbsw-scrim,.ipad.dbsw-on .dbsw,.ipad.dbsw-on .dbsw-scrim{transition:opacity 120ms linear,visibility 0s}.dbsw{transform:none;opacity:0}.ipad.dbsw-on .dbsw{opacity:1}}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -979,8 +1007,23 @@ if(/[?&](updated|refreshed)=1/.test(q)){
   addEventListener('load',()=>setTimeout(()=>dbToast('ok',up?'Updated \u00b7 latest changes applied':'You\u2019re on the latest version',3200),250));
 }
 })();
-</script><div id="fit"><div class="ipad">
-<header><div class="brand" onclick="window.dbToast&&dbToast('load','Refreshing\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()+'&refreshed=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),700)" style="cursor:pointer" title="Tap to reload"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg><span class="bt">Daily Briefing</span><span class="crumb" id="crumb"></span></div><div class="hero" style="view-transition-name:hero"><div class="hl">Good morning, Jenna.<br><span class="m"><span style="color:#1f1f21">3 of 9</span> goals on target. Start with accessories.</span></div><div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></div></header>
+</script><div id="fit"><div class="ipad"><div class="dbsw-scrim" id="dbswscrim"></div>
+<aside class="dbsw" id="dbsw" role="dialog" aria-modal="true" aria-labelledby="dbsw-t" inert>
+ <div class="dbsw-h"><h3 id="dbsw-t">Retail Command Center</h3><button type="button" class="dbsw-x" id="dbswx" aria-label="Close apps"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+ <nav class="dbsw-list" aria-label="Apps">
+  <a class="dbsw-i" href="../mcc/#mcc"><span class="dbsw-tx"><b>MCC</b><small>3 of 9 at target</small></span></a>
+  <a class="dbsw-i" href="../mcc/"><span class="dbsw-tx"><b>Store Visits</b><small>Plan and log store visits</small></span></a>
+  <a class="dbsw-i cur" aria-current="page" href="./"><span class="dbsw-tx"><b>Daily Briefing</b><small>Store metrics, team and what’s next</small></span></a>
+  <button type="button" class="dbsw-i" data-soon="Diagnostics"><span class="dbsw-tx"><b>Diagnostics</b><small>Growth, Revenue, Experience</small></span><span class="dbsw-soon">Soon</span></button>
+  <button type="button" class="dbsw-i" data-soon="Labour and staffing"><span class="dbsw-tx"><b>Labour and staffing</b><small>Labor, Quality, and Opex</small></span><span class="dbsw-soon">Soon</span></button>
+  <button type="button" class="dbsw-i" data-soon="Market Outcomes"><span class="dbsw-tx"><b>Market Outcomes</b></span><span class="dbsw-soon">Soon</span></button>
+  <div class="dbsw-sep" role="separator"></div>
+  <button type="button" class="dbsw-i" data-soon="Bookmarks"><span class="dbsw-tx"><b>Bookmarks</b></span><span class="dbsw-soon">Soon</span></button>
+  <button type="button" class="dbsw-i" data-soon="Custom Apps"><span class="dbsw-tx"><b>Custom Apps</b></span><span class="dbsw-soon">Soon</span></button>
+ </nav>
+</aside>
+
+<header><div class="brand" onclick="if(event.target.closest('#dbmenu'))return;window.dbToast&&dbToast('load','Refreshing\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()+'&refreshed=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),700)" style="cursor:pointer" title="Tap to reload"><button type="button" class="dbm-btn" id="dbmenu" aria-label="Open apps" aria-haspopup="dialog" aria-expanded="false" aria-controls="dbsw"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#1f1f21" stroke-width="2"/></svg></button><span class="bt">Daily Briefing</span><span class="crumb" id="crumb"></span></div><div class="hero" style="view-transition-name:hero"><div class="hl">Good morning, Jenna.<br><span class="m"><span style="color:#1f1f21">3 of 9</span> goals on target. Start with accessories.</span></div><div class="ctx"><div>Store<b>Westbrook Pavilion</b></div><span class="sep"></span><div>District<b>Great Plains</b></div><span class="sep"></span><div>Today<b>Dec 1, 2026</b></div></div></div></header>
 
 <main><div class="mcol"><div class="smh" style="view-transition-name:smh"><div><h2>Store Metrics</h2></div><div class="lg25"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1.5 1v14" stroke="#e20074" stroke-width="1.8" stroke-linecap="round"/><path d="M2 1.5h10l-2.2 3.2L12 8H2z" fill="#e20074"/></svg>Top 25%</div><button class="hx" id="hx" aria-label="Close expanded view"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div><div class="grid" id="grid"></div></div>
 <div class="team" style="view-transition-name:team"><div class="th"><h2>Team <span>5</span></h2><div>2 of 5 connected</div></div><div class="cap">Lowest score first</div><div id="team"></div></div></main>
@@ -1023,7 +1066,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203171024';
+window.BUILD='20261203204002';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1352,4 +1395,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
  addEventListener('resize',()=>{if(state==='open'){setTop();root.classList.toggle('tmx-lock',!wide()&&ipad.classList.contains('tmx-on'))}});
  window.teamView={open:n=>open(n),close,swap,get state(){return state},get current(){return cur}};
 })();
-</script></body></html>
+</script><script>
+/* === App menu (burger) === */
+(function(){const ip=document.querySelector('.ipad'),btn=document.getElementById('dbmenu'),sw=document.getElementById('dbsw'),scr=document.getElementById('dbswscrim'),x=document.getElementById('dbswx');if(!ip||!btn||!sw)return;
+ const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function open(){ip.classList.add('dbsw-on');sw.removeAttribute('inert');btn.setAttribute('aria-expanded','true');
+  if(!RM())[...sw.querySelectorAll('.dbsw-i')].forEach((el,i)=>el.animate([{opacity:0,transform:'translateX(-16px)'},{opacity:1,transform:'none'}],{duration:340,delay:120+i*45,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'}));
+  setTimeout(()=>x.focus({preventScroll:true}),60)}
+ function close(){if(!ip.classList.contains('dbsw-on'))return;ip.classList.remove('dbsw-on');sw.setAttribute('inert','');btn.setAttribute('aria-expanded','false');btn.focus({preventScroll:true})}
+ btn.addEventListener('click',e=>{e.stopPropagation();ip.classList.contains('dbsw-on')?close():open()});
+ x.addEventListener('click',close);scr.addEventListener('click',close);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&ip.classList.contains('dbsw-on')){e.stopPropagation();close()}},true);
+ sw.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){close();window.dbToast&&dbToast('info',s.dataset.soon+' is coming soon',2200)}const c=e.target.closest('.dbsw-i.cur');if(c){e.preventDefault();close()}});
+})();
+</script>
+</body></html>
