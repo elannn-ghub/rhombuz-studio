@@ -9113,35 +9113,10 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 #device #app :is(.tiles .grid,.co-grid)>:is(*,.z.z.z.z.z.z.z){border-radius:4px!important;border:0!important;background:#fff!important}
 </style>
 <style id="rb-square">#device #app :is(*,.z.z.z.z.z.z):not(.circ,.pnl-x,.sv-on-pri,.sv-on-xb,.xb,.av,.bd-ic,.ic,.nb,.pip,.tipc,.tm-o,i,svg,circle,path,[data-rb~="close"]){border-radius:0!important}</style>
-<style id="rb-r4">/* 4px corners wherever the design had rounded corners */
-#device #app [data-r4="0001"]:is(*,.z.z.z.z.z.z.z){border-radius:0 0 0 4px!important}
-#device #app [data-r4="0010"]:is(*,.z.z.z.z.z.z.z){border-radius:0 0 4px 0!important}
-#device #app [data-r4="0011"]:is(*,.z.z.z.z.z.z.z){border-radius:0 0 4px 4px!important}
-#device #app [data-r4="0100"]:is(*,.z.z.z.z.z.z.z){border-radius:0 4px 0 0!important}
-#device #app [data-r4="0101"]:is(*,.z.z.z.z.z.z.z){border-radius:0 4px 0 4px!important}
-#device #app [data-r4="0110"]:is(*,.z.z.z.z.z.z.z){border-radius:0 4px 4px 0!important}
-#device #app [data-r4="0111"]:is(*,.z.z.z.z.z.z.z){border-radius:0 4px 4px 4px!important}
-#device #app [data-r4="1000"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 0 0 0!important}
-#device #app [data-r4="1001"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 0 0 4px!important}
-#device #app [data-r4="1010"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 0 4px 0!important}
-#device #app [data-r4="1011"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 0 4px 4px!important}
-#device #app [data-r4="1100"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 4px 0 0!important}
-#device #app [data-r4="1101"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 4px 0 4px!important}
-#device #app [data-r4="1110"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 4px 4px 0!important}
-#device #app [data-r4="1111"]:is(*,.z.z.z.z.z.z.z){border-radius:4px 4px 4px 4px!important}
+<style id="rb-r4">/* 4px corners wherever the design had rounded corners (fixed list, no runtime work) */
+#device #app :is(button.appbtn,button.chip,div.user,div.dy-seg,.dy-seg>button,button.btn,div.sv-on-lead,aside.no-scrollbar,.no-scrollbar>div,div.ft-row,.ft-row>button,div.sv-dlg,button.sv-person,.sv-person>span,.sv-dlg>label,nav.secbar,span.sb-ind,button.sb-t,div.menu,div.toast,div.dtip,.stk>label,.sv-pvhd>label,.pv-c-focus>span,.sv-pvrow>span,.sv-vgnav>button,span.vm-store-ic,span.vm-bar-track,.vm-hd>button,.vm-chips>button,section.vm-grp,div.vm-tg,.vm-tg>button,section.vm-xsec,span.vm-gp-ic,div.ins,div.g,button.glass,span.dchip,span.fbadge,button.co-msel,span.tag,article.glass,div.segc,.segc>button,button.srt,span.pr-bar,span.tchip,button.dd,em.you-tag,div.bd-p,span.tl-bar,.menu>button,button.mi-theme,div.p-hero,section.p-sec,div.p-ai,div.p-tip,.p-pace>div,div.key,button.wst-r,span.hb-t,span.hb-100):not(#switcher,#switcher *,.tp-card,.co-strip,.co-next,.tl-chart,.tl-tot,.rc-wall-e,.heroes>*,.heroes .grain,.rc-plan>*,.bd-grid>*,.sv-m-stores>div:nth-child(2)>*,.pb-tr,.pb-tr *,.tm-row,.tm-item,.topbar,.scroll,.page,.sec,.mcc-burger):is(*,.z.z.z.z.z.z.z){border-radius:4px!important}
+#device #app #svhost [style*="radius"]:not([style*="radius:0"],[style*="radius: 0"]):not(#switcher,#switcher *,.tp-card,.co-strip,.co-next,.tl-chart,.tl-tot,.rc-wall-e,.heroes>*,.heroes .grain,.rc-plan>*,.bd-grid>*,.sv-m-stores>div:nth-child(2)>*,.pb-tr,.pb-tr *,.tm-row,.tm-item,.topbar,.scroll,.page,.sec,.mcc-burger,.circ,.av,.xb,.ic,.nb,.pip):is(*,.z.z.z.z.z.z.z){border-radius:4px!important}
 </style>
-<script id="rb-r4js">
-(function(){var sq=document.getElementById('rb-square'),r4=document.getElementById('rb-r4'),app=document.getElementById('app'),KEEP='.mcc-burger,.circ,.pnl-x,.sv-on-pri,.sv-on-xb,.xb,.av,.bd-ic,.ic,.nb,.pip,.tipc,.tm-o,i,svg,circle,path,[data-rb~="close"]',busy=false;
- var SQ='#switcher,#switcher *,.tp-card,.co-strip,.co-next,.tl-chart,.tl-tot,.rc-wall-e,.heroes>*,.heroes .grain,.rc-plan>*,.bd-grid>*,.sv-m-stores>div:nth-child(2)>*,.sv3-cal,.sv-aside>.sv-on-lead,.sv-stbl,.sv-pvtbl,.sv-m-guide>.sv-vgnav,.sv-m-guide>article,.pb-tr,.pb-tr *,.tm-row,.tm-item,.topbar,.scroll,.page,.sec';
- function scan(){busy=false;if(!app)return;var RB=[].filter.call(document.styleSheets,function(s){var n=s.ownerNode;return n&&n.id&&/^rb/.test(n.id)});RB.forEach(function(s){s.disabled=true});var els=app.querySelectorAll('*:not([data-r4-done])'),out=[];
-  for(var i=0;i<els.length;i++){var e=els[i];if(e.matches(KEEP)||e.matches(SQ)){out.push([e,null]);continue}var c=getComputedStyle(e),k=[c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomRightRadius,c.borderBottomLeftRadius].map(function(x){return parseFloat(x)>0?'1':'0'}).join('');
-   if(!e.getClientRects().length)continue; /* hidden now: check again once it is shown */
-   if(k!=='0000'&&(e.offsetWidth>12||e.offsetHeight>12))out.push([e,k]);else out.push([e,null])}
-  RB.forEach(function(s){s.disabled=false});
-  out.forEach(function(p){p[0].setAttribute('data-r4-done','');if(p[1])p[0].setAttribute('data-r4',p[1])})}
- function soon(){if(!busy){busy=true;requestAnimationFrame(scan)}}
- if(app){new MutationObserver(soon).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});soon();}})();
-</script>
 <style id="rb-grph">/* Group headers (NEW, EXPAND, DELIGHT): no bottom border */ #device #app .grp-h:is(*,.z.z.z){border-bottom:0!important}</style>
 <style id="rb-upd-css">
 /* Update toast, same as Daily Briefing */
@@ -9155,7 +9130,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261203225441';
+window.RB_BUILD='20261203231857';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9188,4 +9163,12 @@ window.RB_BUILD='20261203225441';
 #device #app #sec-visits :is(.sv3-cal,.sv-aside>.sv-on-lead,.sv-m-guide>.sv-vgnav,.sv-m-guide>article,.sv-m-stores>*,.sv-m-visits>.sv-pvhd,.sv-pvtbl):is(*,.z.z.z.z.z.z.z.z){border:0!important;border-radius:4px!important;overflow:hidden}
 </style>
 <style id="rb-svrec">/* Store Visits: no border on the recommended visit rows */ #device #app #sec-visits .sv-on-lead article:is(*,.z.z.z.z.z){border:0!important}</style>
+<style id="rb-pad-all">
+/* 8px everywhere: summary, next best action and the remaining full-width panels become 4px cards with 8px around and between them */
+#device #app .heroes:is(*,.z.z.z.z){padding:8px!important;gap:8px!important;background:transparent!important;border:0!important;margin:0!important}
+#device #app .heroes>:is(*,.z.z.z.z.z.z.z.z){border:0!important;border-radius:4px!important;background:#fff!important}
+#device #app :is(.rc-plan,.bd-grid):is(*,.z.z.z.z){gap:8px!important;padding:8px!important;background:transparent!important;border:0!important}
+#device #app :is(.rc-plan,.bd-grid)>:is(*,.z.z.z.z.z.z.z.z){border:0!important;border-radius:4px!important;background:#fff!important}
+#device #app :is(.tp-card,.co-strip,.co-next,.tl-chart,.tl-tot,.rc-wall-e):is(*,.z.z.z.z.z.z.z.z){margin:8px!important;border:0!important;border-radius:4px!important;width:auto!important;box-sizing:border-box}
+</style>
 </body></html>
