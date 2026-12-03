@@ -887,6 +887,20 @@ html.fluid.tmx-lock,html.fluid.tmx-lock body{overflow:hidden!important}
 .tmx-th h2{line-height:normal!important}
 .tmx-cards .tmx-row{flex:none!important;height:var(--tmx-rh,auto)}
 html .tmx .tmx-list .tmx-cards{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;flex:1 1 auto}
+
+/* One divider token: every structural line is #cfcdd6 at 1 device-safe hairline */
+:root{--line:#cfcdd6}
+html header{border-bottom:var(--hair,1px) solid var(--line)!important}
+html .ctx .sep{width:var(--hair,1px)!important;background:var(--line)!important}
+html .tile:not(.focus) .day{border-top:var(--hair,1px) solid var(--line)!important}
+html .tlr:before,html .tlr li:after{height:var(--hair,1px)!important;background:var(--line)!important}
+html.fluid .tlr li:not(:last-child):after{width:var(--hair,1px)!important;height:auto!important;background:var(--line)!important}
+html .tmx-bar{border-bottom:var(--hair,1px) solid var(--line)!important}
+html .tmx-badge,html .tmx-nc{border:var(--hair,1px) solid var(--line)!important}
+html .tmx-stats{border-top:var(--hair,1px) solid var(--line)!important;border-bottom:var(--hair,1px) solid var(--line)!important}
+html .tmx-st+.tmx-st,html.fluid .tmx-st:nth-child(2n){border-left:var(--hair,1px) solid var(--line)!important}
+html.fluid .tmx-st:nth-child(n+3){border-top:var(--hair,1px) solid var(--line)!important}
+html .tmx-it:not(.on){border-bottom:var(--hair,1px) solid var(--line)!important}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -949,7 +963,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203074645';
+window.BUILD='20261203153757';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
