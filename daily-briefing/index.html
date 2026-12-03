@@ -723,6 +723,17 @@ html #team .mem.coached:not(:focus-visible){box-shadow:none}
 /* header greeting/store details are faded by script, not by the view transition */
 header .hero{view-transition-name:none!important}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important;animation-delay:0s!important}}
+
+/* Daily bars: green = met the day's target, red = missed; selected day is the deeper shade */
+.tile:not(.focus) .bc.hit .b{background:#9fd7a6}
+.tile:not(.focus) .bc.miss .b{background:#f2a7a7}
+.tile:not(.focus) .bc.hit:hover .b{background:#7cc786}
+.tile:not(.focus) .bc.miss:hover .b{background:#ea8686}
+.tile:not(.focus) .bc.hit.sel .b,.tile:not(.focus) .bc.hit.sel:hover .b{background:#2f8a14}
+.tile:not(.focus) .bc.miss.sel .b,.tile:not(.focus) .bc.miss.sel:hover .b{background:#d62828}
+.tile.focus .bc.hit .b{background:rgba(255,255,255,.8)}
+.tile.focus .bc.miss .b{background:rgba(255,255,255,.32)}
+.tile.focus .bc.sel .b{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -762,7 +773,7 @@ function tile(m,k){const[v,top]=[m[1],m[2]],ok=v>=100,gap=100-v,on=k===open,foc=
  let det="";if(on){const s=series[k],mx=Math.max(...s,m[3]*top/100)*1.15,y=x=>(x/mx*100).toFixed(1)+"%",dv=s[sel],dt=m[3],need=dt*1.06,rr=s.slice(-7).reduce((a,b)=>a+b,0)/7,dif=dv-dt;
   det=`<div class="det"><div class="pace"><div>Run rate<b>${fmt(rr,m[4])} / day</b></div><div>Needed<b>${fmt(need,m[4])} / day</b></div><div>Top 25%<b>${fmt(dt*top/100,m[4])} / day</b></div></div>
   <div class="ch"><div class="ln t25" style="bottom:calc(${y(dt*top/100)} * .84 + 20px)"><span>Top 25%</span></div><div class="ln tg" style="bottom:calc(${y(dt)} * .84 + 20px)"><span>Target</span></div>
-  <div class="bars">${s.map((x,j)=>`<button class="bc${j===sel?' sel':''}" data-j="${j}" aria-label="Nov ${days[j]}: ${fmt(x,m[4])}" aria-pressed="${j===sel}"><span class="b" style="height:calc(${y(x)} * .84)"></span><span class="dd">${days[j]}</span></button>`).join('')}</div></div>
+  <div class="bars">${s.map((x,j)=>`<button class="bc${j===sel?' sel':''} ${x>=dt?'hit':'miss'}" data-j="${j}" aria-label="Nov ${days[j]}: ${fmt(x,m[4])}" aria-pressed="${j===sel}"><span class="b" style="height:calc(${y(x)} * .84)"></span><span class="dd">${days[j]}</span></button>`).join('')}</div></div>
   <div class="day"><div>${dn[(days[sel]+5)%7]}, Nov ${days[sel]}<b>Selected</b></div><div>Actual<b>${fmt(dv,m[4])}</b></div><div>Day's target<b>${fmt(dt,m[4])}</b></div><div>Delta<b class="${dif>=0?'gg':'rr'}">${dif>=0?'Hit':fmt(-dif,m[4])+' to go'}</b></div></div></div>`}
  return `<div class="tile${foc?' focus':''}${on?' on':''}" role="button" tabindex="0" aria-expanded="${on}" data-k="${k}" style="view-transition-name:t${k}">
  ${foc?'<div class="ey" '+(true?'style="view-transition-name:e'+k+'"':'')+'><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#fff" stroke-width="1.3"/><circle cx="6" cy="6" r="2.4" stroke="#fff" stroke-width="1.3"/><circle cx="6" cy="6" r=".8" fill="#fff"/></svg>Focus first</div>':''}<div class="hd"><span class="lbl" ${true?'style="view-transition-name:l'+k+'"':''}>${m[0]}</span>${chev(on)}</div>${spark(k,foc)}
@@ -783,7 +794,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203061344';
+window.BUILD='20261203063733';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
