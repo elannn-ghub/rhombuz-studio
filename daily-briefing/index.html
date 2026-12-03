@@ -681,6 +681,18 @@ html #team .mem.coached:not(:focus-visible){box-shadow:none}
   .cpill{animation:mo-fade 120ms linear backwards}
 }
 /* === /Motion system === */
+
+/* Silky card expand: soft long morph, card surface morphs as one piece, contents hand off without ghosting */
+.ipad .mcol{view-transition-name:mcol}
+::view-transition-group(*){animation-duration:680ms;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-group(t0),::view-transition-group(t1),::view-transition-group(t2),::view-transition-group(t3),::view-transition-group(t4),::view-transition-group(t5),::view-transition-group(t7),::view-transition-group(t8){background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(31,29,36,.05),0 2px 6px rgba(31,29,36,.04)}
+::view-transition-group(t6){background:#d62828;border-radius:12px;overflow:hidden}
+::view-transition-old(*){animation:vt-out 300ms cubic-bezier(.4,0,1,1) both}
+::view-transition-new(*){animation:vt-in 460ms cubic-bezier(.22,.61,.36,1) 180ms both}
+::view-transition-old(mcol),::view-transition-new(mcol){object-fit:fill;height:100%;width:100%}
+::view-transition-old(mcol){animation:vt-out 680ms ease both}::view-transition-new(mcol){animation:vt-in 680ms ease both}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important;animation-delay:0s!important}}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -741,7 +753,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203054500';
+window.BUILD='20261203054910';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
