@@ -541,6 +541,141 @@ html:not(.fluid) .ipad:not(.fm) .wn.tl{margin-top:24px!important;margin-bottom:1
 html.fluid .wn.tl{margin-top:40px!important;margin-bottom:32px!important}
 /* Room for the Today ring so the scroll area doesn't clip it */
 .tlr{padding-left:6px!important;margin-left:-6px!important;scroll-padding-left:6px}
+
+/* === Motion system === (dashboard-motion-system skill; remove this block + the matching script to strip all motion) */
+:root{
+  --dur-instant:90ms;--dur-fast:140ms;--dur-base:220ms;--dur-slow:360ms;--dur-slower:520ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--ease-spring:cubic-bezier(.34,1.4,.64,1);
+  --stagger-xs:30ms;--stagger-sm:50ms;--stagger-md:80ms;
+  --rise-sm:6px;--rise-md:12px;--scale-press:.97;--scale-hover:1.01;
+  --elev-0:0 0 0 rgba(0,0,0,0);
+  --elev-1:0 1px 2px rgba(20,20,40,.06),0 2px 8px rgba(20,20,40,.05);
+  --elev-2:0 4px 12px rgba(20,20,40,.08),0 12px 32px rgba(20,20,40,.08);
+  --focus:#1f6f8b;--ring:0 0 0 2px #fff,0 0 0 4px var(--focus,#1f6f8b);
+}
+@keyframes mo-rise{from{opacity:0;transform:translateY(var(--rise-md))}}
+@keyframes mo-rise-sm{from{opacity:0;transform:translateY(var(--rise-sm))}}
+@keyframes mo-fade{from{opacity:0}}
+@keyframes mo-grow-x{from{transform:scaleX(0)}}
+@keyframes mo-grow-y{from{transform:scaleY(0)}}
+@keyframes mo-pop{from{opacity:0;transform:scale(.4)}}
+@keyframes mo-pill{from{opacity:0;transform:scale(.85)}}
+@keyframes mo-wipe{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}
+
+/* Focus-visible (all users) */
+#team .mem:focus-visible,.bc:focus-visible,.cal:focus-visible,.sh-x:focus-visible,.sh-ft button:focus-visible{outline:none;box-shadow:var(--ring)}
+#team .mem:focus-visible{z-index:1}
+.cal{border-radius:6px}
+.smh .hx:focus-visible{outline:none;box-shadow:var(--ring)!important}
+
+/* Coached state: ring + tint drawn on a pseudo so it can wipe in (same look at rest) */
+#team .mem{isolation:isolate}
+html #team .mem.coached{background-color:transparent}
+html #team .mem.coached:not(:focus-visible){box-shadow:none}
+#team .mem::before{content:"";position:absolute;inset:0;z-index:-1;background:#f3f9fb;box-shadow:inset 0 0 0 1.5px #1f6f8b;opacity:0;pointer-events:none;transition:opacity var(--dur-fast) var(--ease-in)}
+#team .mem.coached::before{opacity:1}
+.bc .b{position:relative}
+
+/* Hover tints (pointer devices only) */
+@media (hover:hover){
+  .tile:not(.on):hover{box-shadow:var(--elev-2)}
+  #team .mem:hover{background-color:rgba(31,29,36,.035)}
+  #team .mem:hover:active{background-color:#f6f5f8}
+  .cal:hover{opacity:1}
+  .brand:hover{opacity:.72}
+  .smh .hx:hover{box-shadow:var(--elev-2)!important}
+  .sh-x:hover{background:#e9e7ee}
+  .btn2:hover{background:#f6f5f9}
+  .btn1:not([disabled]):hover{background:#1a6077}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* ---- 2. Load choreography: only while html lacks .mo-done (JS adds it once the build settles or on first re-render) ---- */
+  html:not(.mo-done) header .brand,html:not(.mo-done) header .hl,html:not(.mo-done) header .ctx,
+  html:not(.mo-done) .smh,html:not(.mo-done) .th,html:not(.mo-done) .tlh{animation:mo-rise-sm var(--dur-slow) var(--ease-out) backwards}
+  html:not(.mo-done) header .hl{animation-delay:60ms}
+  html:not(.mo-done) header .ctx{animation-delay:120ms}
+  html:not(.mo-done) .mcol,html:not(.mo-done) .team{animation:mo-rise var(--dur-slow) var(--ease-out) backwards;animation-delay:100ms}
+  html:not(.mo-done) .team{animation-delay:180ms}
+  html:not(.mo-done) .smh{animation-delay:160ms}
+  /* tiles: diagonal wave, --i = row+col (set by JS, capped) */
+  html:not(.mo-done) #grid .tile{--mo-t:calc(220ms + var(--i,0) * var(--stagger-md));animation:mo-rise var(--dur-slow) var(--ease-out) backwards;animation-delay:var(--mo-t)}
+  html:not(.mo-done) #grid .tile .ey,html:not(.mo-done) #grid .tile .hd{animation:mo-rise-sm var(--dur-base) var(--ease-out) backwards;animation-delay:calc(var(--mo-t) + 2 * var(--stagger-xs))}
+  html:not(.mo-done) #grid .tile .val{animation:mo-rise-sm var(--dur-base) var(--ease-out) backwards;animation-delay:calc(var(--mo-t) + 3 * var(--stagger-xs))}
+  html:not(.mo-done) #grid .tile .st{animation:mo-rise-sm var(--dur-base) var(--ease-out) backwards;animation-delay:calc(var(--mo-t) + 4 * var(--stagger-xs))}
+  html:not(.mo-done) #grid .tile .bar b{transform-origin:0 50%;animation:mo-grow-x var(--dur-slower) var(--ease-out) backwards;animation-delay:calc(var(--mo-t) + 5 * var(--stagger-xs))}
+  html:not(.mo-done) #grid .tile .bar .tg,html:not(.mo-done) #grid .tile .bar .t25{animation:mo-fade var(--dur-base) var(--ease-out) backwards;animation-delay:calc(var(--mo-t) + 5 * var(--stagger-xs) + 400ms)}
+  /* team rows */
+  html:not(.mo-done) .th{animation-delay:300ms}
+  html:not(.mo-done) #team .mem{animation:mo-rise-sm var(--dur-slow) var(--ease-out) backwards;animation-delay:calc(360ms + var(--i,0) * var(--stagger-sm))}
+  /* What's Next: line draws left to right, nodes pop, items stagger */
+  html:not(.mo-done) .tlh{animation-delay:480ms}
+  html:not(.mo-done) .tlr li:after{transform-origin:0 50%;animation:mo-grow-x var(--dur-slow) var(--ease-in-out) backwards;animation-delay:calc(500ms + var(--i,0) * var(--stagger-md))}
+  html:not(.mo-done) .tlr .nd{animation:mo-pop var(--dur-base) var(--ease-spring) backwards;animation-delay:calc(560ms + var(--i,0) * var(--stagger-md))}
+  html:not(.mo-done) .tlr .dt,html:not(.mo-done) .tlr b,html:not(.mo-done) .tlr .rn{animation:mo-rise-sm var(--dur-base) var(--ease-out) backwards;animation-delay:calc(560ms + var(--i,0) * var(--stagger-sm))}
+  html:not(.mo-done) .tlr b{animation-delay:calc(560ms + var(--stagger-xs) + var(--i,0) * var(--stagger-sm))}
+  html:not(.mo-done) .tlr .rn{animation-delay:calc(560ms + 2 * var(--stagger-xs) + var(--i,0) * var(--stagger-sm))}
+  @media (max-width:599px){html.fluid:not(.mo-done) .tlr li:after{transform-origin:50% 0;animation-name:mo-grow-y}}
+
+  /* ---- 3. Hover / press ---- */
+  .tile{transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+  .tile:active{transform:none}
+  .tile:not(.on):active{transform:scale(var(--scale-press));transition-duration:var(--dur-instant)}
+  #team .mem{transition:background-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+  #team .mem:active{transform:scale(var(--scale-press));transition-duration:var(--dur-instant)}
+  #team .mem .nav{transition:transform var(--dur-fast) var(--ease-out)}
+  .hx,.cal,.brand,.sh-x,.sh-ft button,.tx{transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+  .hx:active,.cal:active,.sh-x:active,.sh-ft button:active,.tx:active{transform:scale(var(--scale-press));transition-duration:var(--dur-instant)}
+  .brand{transform-origin:0 50%}
+  .brand:active{transform:scale(var(--scale-press));transition-duration:var(--dur-instant)}
+  .bc .b{transform-origin:50% 100%}
+  .bc:active .b{transform:scaleY(var(--scale-press))}
+  .tlr .nd{transition:transform var(--dur-fast) var(--ease-out)}
+  @media (hover:hover){
+    .tile:not(.on):hover{transform:scale(var(--scale-hover))}
+    .tile:not(.on):hover:active{transform:scale(var(--scale-press))}
+    #team .mem:hover .nav{transform:translateX(2px)}
+    .tlr li:hover .nd{transform:scale(1.18)}
+  }
+
+  /* ---- 4/5/6. Expanded card: detail fades after the container moves, bars grow, reference lines after data ---- */
+  .tile.on .det{animation:in var(--dur-slow) var(--ease-out) var(--dur-base) both}
+  .tile.on .bc .b{animation:mo-grow-y var(--dur-slow) var(--ease-out) backwards;animation-delay:calc(var(--dur-base) + var(--j,0) * var(--stagger-xs))}
+  .bc:nth-child(2){--j:1}.bc:nth-child(3){--j:2}.bc:nth-child(4){--j:3}.bc:nth-child(5){--j:4}.bc:nth-child(6){--j:5}.bc:nth-child(7){--j:6}.bc:nth-child(8){--j:7}.bc:nth-child(9){--j:8}.bc:nth-child(10){--j:9}.bc:nth-child(11){--j:10}.bc:nth-child(12){--j:11}
+  .tile.on .ln{animation:mo-wipe var(--dur-slow) var(--ease-in-out) backwards;animation-delay:calc(var(--dur-base) + 12 * var(--stagger-xs) + 120ms)}
+  .tile.on .ln.tg{animation-delay:calc(var(--dur-base) + 12 * var(--stagger-xs) + 120ms + var(--stagger-sm))}
+  .tile.on .pace>div{animation:mo-rise-sm var(--dur-base) var(--ease-out) backwards;animation-delay:calc(var(--dur-base) + 60ms)}
+  .tile.on .pace>div:nth-child(2){animation-delay:calc(var(--dur-base) + 60ms + var(--stagger-xs))}
+  .tile.on .pace>div:nth-child(3){animation-delay:calc(var(--dur-base) + 60ms + 2 * var(--stagger-xs))}
+  /* bar re-select re-renders the same card: hold its entrance (JS adds .mo-hold) */
+  .tile.mo-hold .det,.tile.mo-hold .bc .b,.tile.mo-hold .ln,.tile.mo-hold .pace>div{animation:none!important}
+  .ipad.fm .smh .hx{animation:mo-pop var(--dur-base) var(--ease-out) var(--dur-base) backwards}
+
+  /* ---- 5. Team: coached state wipes in, pill pops ---- */
+  #team .mem.coached::before{transition:none;animation:mo-wipe var(--dur-slow) var(--ease-in-out)}
+  .cpill{animation:mo-pill var(--dur-base) var(--ease-spring) backwards}
+
+  /* ---- 7. Overlays: sheet + scrim + background scale aligned to tokens (in slow/out base) ---- */
+  .sheet{transition:transform var(--dur-base) var(--ease-in)}
+  .ipad.sheeted .sheet{transition:transform var(--dur-slow) var(--ease-out)}
+  .scrim{transition:opacity var(--dur-base) var(--ease-in)}
+  .ipad.sheeted .scrim{transition:opacity var(--dur-slow) var(--ease-out)}
+  .ipad>header,.ipad>main,.ipad>.wn{transition:transform var(--dur-base) var(--ease-in)}
+  .ipad.sheeted>header,.ipad.sheeted>main,.ipad.sheeted>.wn{transition:transform var(--dur-slow) var(--ease-out)}
+  [data-build]{transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+
+  /* ---- 8. Toast: rise 16px + fade; exit ~70% of entrance ---- */
+  .dbt{transition:opacity var(--dur-fast) var(--ease-in),transform var(--dur-fast) var(--ease-in)}
+  .dbt.on{transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+}
+
+/* ---- 9. Reduced motion: final state on first paint; only <=120ms opacity fades ---- */
+@media (prefers-reduced-motion:reduce){
+  .tile:active,.hx:active,.tx:active,.sh-ft button:active,.cal:active{transform:none!important}
+  #team .mem::before{transition:opacity 120ms linear}
+  .cpill{animation:mo-fade 120ms linear backwards}
+}
+/* === /Motion system === */
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -601,7 +736,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203005814';
+window.BUILD='20261203012759';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -654,4 +789,68 @@ document.getElementById('team').addEventListener('keydown',e=>{const m=e.target.
 scrim.addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('sheeted'))close()});
 })();
-</script><script>document.getElementById('hx').addEventListener('click',()=>{if(typeof go==='function')go(-1)})</script></body></html>
+</script><script>document.getElementById('hx').addEventListener('click',()=>{if(typeof go==='function')go(-1)})</script><script>
+// === Motion system === (dashboard-motion-system skill; additive, remove with the matching style block)
+(function(){
+  var root=document.documentElement,grid=document.getElementById('grid');
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function tok(n){var v=getComputedStyle(root).getPropertyValue(n).trim();return parseFloat(v)||0}
+  var D={base:tok('--dur-base')||220,fast:tok('--dur-fast')||140,slower:tok('--dur-slower')||520,md:tok('--stagger-md')||80,sm:tok('--stagger-sm')||50,xs:tok('--stagger-xs')||30};
+  var easeOut=function(t){return 1-Math.pow(1-t,3)};
+  var NUM=/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/;
+  // Tween a text node's number; final frame is the exact original text
+  function tween(node,fromStr,toStr,dur,delay,reg){
+    var a=NUM.exec(fromStr),b=NUM.exec(toStr);if(!b)return;
+    var from=a?parseFloat(a[2]):0,to=parseFloat(b[2]),dec=(b[2].split('.')[1]||'').length,pre=b[1],suf=b[3],t0=null,job={node:node,final:toStr,done:false};
+    node.nodeValue=pre+from.toFixed(dec)+suf;
+    function step(now){if(job.done)return;if(t0===null)t0=now+delay;var t=Math.min(1,Math.max(0,(now-t0)/dur));
+      node.nodeValue=t>=1?toStr:pre+(from+(to-from)*easeOut(t)).toFixed(dec)+suf;if(t<1)requestAnimationFrame(step);else job.done=true}
+    requestAnimationFrame(step);if(reg)reg.push(job);return job}
+  var jobs=[],done=false;
+  function finish(){if(done)return;done=true;jobs.forEach(function(j){j.done=true;j.node.nodeValue=j.final});root.classList.add('mo-done')}
+
+  // ---- Load choreography (once per page view) ----
+  if(RM){root.classList.add('mo-done');done=true}
+  else{
+    // Tiles: --i = row + col of the rendered layout (adapts to 3/2/1 columns), capped so stagger stays <= ~500ms
+    var tiles=[].slice.call(grid.querySelectorAll('.tile')),tops=[],lefts=[];
+    var r=tiles.map(function(t){var b=t.getBoundingClientRect();return [Math.round(b.top),Math.round(b.left)]});
+    r.forEach(function(p){if(tops.indexOf(p[0])<0)tops.push(p[0]);if(lefts.indexOf(p[1])<0)lefts.push(p[1])});
+    tops.sort(function(a,b){return a-b});lefts.sort(function(a,b){return a-b});
+    tiles.forEach(function(t,n){var i=Math.min(5,tops.indexOf(r[n][0])+lefts.indexOf(r[n][1]));t.style.setProperty('--i',i);
+      var v=t.querySelector('.val');if(v&&v.firstChild&&v.firstChild.nodeType===3)tween(v.firstChild,'0',v.firstChild.nodeValue,D.slower,220+i*D.md+3*D.xs,jobs)});
+    [].slice.call(document.querySelectorAll('#team .mem')).forEach(function(m,i){m.style.setProperty('--i',Math.min(i,8));
+      var b=m.querySelector('.sbox b');if(b&&b.firstChild&&b.firstChild.nodeType===3)tween(b.firstChild,'0',b.firstChild.nodeValue,D.slower,360+Math.min(i,8)*D.sm+60,jobs)});
+    [].slice.call(document.querySelectorAll('.tlr li')).forEach(function(li,i){li.style.setProperty('--i',Math.min(i,6))});
+    setTimeout(finish,1500);
+  }
+
+  // ---- Grid re-renders (place()): never replay the load; hold the open card's entrance on bar re-select ----
+  var pending=null,lastOpen=null;
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.bc'),on=grid.querySelector('.tile.on');pending=null;
+    if(b&&on){var s=on.querySelector('.bc.sel');
+      pending={k:on.dataset.k,prev:s?s.dataset.j:null,next:b.dataset.j,day:[].slice.call(on.querySelectorAll('.day>div')).map(function(d){var bb=d.querySelector('b');return {t:d.firstChild&&d.firstChild.nodeType===3?d.firstChild.nodeValue:'',b:bb?bb.textContent:''}})}}
+  },true);
+  function overlay(el,col){var o=document.createElement('span');o.style.cssText='position:absolute;inset:0;pointer-events:none;background:'+col;el.appendChild(o);
+    var a=o.animate([{opacity:1},{opacity:0}],{duration:D.base,easing:'cubic-bezier(.65,0,.35,1)'});a.onfinish=a.oncancel=function(){o.remove()}}
+  new MutationObserver(function(){
+    finish();
+    var on=grid.querySelector('.tile.on'),k=on?on.dataset.k:null;
+    if(on&&k===lastOpen)on.classList.add('mo-hold');
+    if(on&&pending&&pending.k===k&&!RM&&pending.prev!==pending.next){
+      // Selected bar: colour crossfade via opacity overlays (old colour fades out)
+      var nb=on.querySelector('.bc[data-j="'+pending.next+'"] .b'),pb=on.querySelector('.bc[data-j="'+pending.prev+'"] .b');
+      if(nb&&pb){var selC=getComputedStyle(nb).backgroundColor,unC=getComputedStyle(pb).backgroundColor;overlay(nb,unC);overlay(pb,selC)}
+      // Day row: numbers tween old -> new (exact final text); other text crossfades
+      [].slice.call(on.querySelectorAll('.day>div')).forEach(function(d,i){var old=pending.day[i];if(!old)return;var bb=d.querySelector('b'),tn=d.firstChild;
+        if(tn&&tn.nodeType===3&&tn.nodeValue!==old.t)d.animate([{opacity:0},{opacity:1}],{duration:D.fast,easing:'cubic-bezier(.2,.8,.2,1)'});
+        if(bb&&bb.textContent!==old.b){var a=NUM.exec(old.b),n=NUM.exec(bb.textContent);
+          if(a&&n&&a[1]===n[1]&&a[3]===n[3]&&bb.firstChild&&bb.firstChild.nodeType===3)tween(bb.firstChild,old.b,bb.textContent,D.slower*.6,0);
+          else bb.animate([{opacity:0},{opacity:1}],{duration:D.fast,easing:'cubic-bezier(.2,.8,.2,1)'})}});
+    }
+    pending=null;lastOpen=k;
+  }).observe(grid,{childList:true});
+})();
+</script>
+</body></html>
