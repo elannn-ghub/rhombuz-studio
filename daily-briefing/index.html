@@ -760,7 +760,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203055412';
+window.BUILD='20261203060105';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -894,17 +894,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
   const D=tok('--dur-slow',560),S=tok('--stagger-sm',75),{t,w}=parts();
   if(opening){
    busy=true;
-   const anims=t.map((el,i)=>el.animate([{transform:'none',opacity:1},{transform:'translateX(72px)',opacity:0}],{duration:D*.75,delay:i*S*.7,easing:'cubic-bezier(.55,0,.75,.4)',fill:'forwards'}));
-   if(w)anims.push(w.animate([{transform:'none',opacity:1},{transform:'translateY(28px)',opacity:0}],{duration:D*.75,delay:S,easing:'cubic-bezier(.55,0,.75,.4)',fill:'forwards'}));
+   const anims=t.map((el,i)=>el.animate([{transform:'none',opacity:1},{transform:'translateX(72px)',opacity:0}],{duration:D*.55,delay:i*S*.5,easing:'cubic-bezier(.55,0,.75,.4)',fill:'forwards'}));
+   if(w)anims.push(w.animate([{transform:'none',opacity:1},{transform:'translateY(28px)',opacity:0}],{duration:D*.55,delay:S*.5,easing:'cubic-bezier(.55,0,.75,.4)',fill:'forwards'}));
    Promise.all(anims.map(a=>a.finished)).then(()=>{orig(k);busy=false;setTimeout(()=>anims.forEach(a=>a.cancel()),50)});
    return;
   }
   [...t,w].forEach(el=>el&&(el.style.opacity='0'));
   orig(k);
   setTimeout(()=>{
-   t.forEach((el,i)=>{el.style.opacity='';el.animate([{transform:'translateX(72px)',opacity:0},{transform:'none',opacity:1}],{duration:D,delay:i*S,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})});
-   if(w){w.style.opacity='';w.animate([{transform:'translateY(28px)',opacity:0},{transform:'none',opacity:1}],{duration:D,delay:t.length*S*.6,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})}
-  },tok('--dur-base',340));
+   t.forEach((el,i)=>{el.style.opacity='';el.animate([{transform:'translateX(72px)',opacity:0},{transform:'none',opacity:1}],{duration:D*.7,delay:i*S*.6,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})});
+   if(w){w.style.opacity='';w.animate([{transform:'translateY(28px)',opacity:0},{transform:'none',opacity:1}],{duration:D*.7,delay:t.length*S*.4,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})}
+  },tok('--dur-base',340)*.7);
  };
 })();
 </script></body></html>
