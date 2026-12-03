@@ -948,10 +948,13 @@ html .tmx-cards .tmx-row.on .nm{color:#e20074!important}
 
 
 /* Team list: no panel background; each row (and the header) carries its own white, so the background moves with the stack */
-html .tmx-list{background:transparent!important;transition:background-color 320ms cubic-bezier(.22,.61,.36,1)}
+html .tmx-list{background:transparent!important}
 html .ipad.tmx-on .tmx-list{background:#fff!important}
 html .tmx-list .tmx-th,html .tmx-cards .tmx-row{background:#fff}
 html .team .th,html #team .mem{background:#fff}
+
+/* Team view open: what faded out stays out (no flash back when the motion settles) */
+html:not(.fluid) .ipad.tmx-on>main,html:not(.fluid) .ipad.tmx-on>.wn{visibility:hidden}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -1014,7 +1017,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203165431';
+window.BUILD='20261203165910';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1260,7 +1263,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
    // Team moves right to left as a stack: header first, then each row, one after another
    {const ST=55,tE=teamEls(team),lE=listEls();
     tE.forEach((el,i)=>A(el,[{transform:'none',opacity:1},{transform:`translateX(${-dx}px)`,opacity:0}],{duration:D.slow,delay:i*ST,easing:E.io,fill:'forwards'}));
-    lE.forEach((el,i)=>A(el,[{transform:`translateX(${dx}px)`,opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:i*ST,easing:E.io,fill:'backwards'}));}
+    lE.forEach((el,i)=>A(el,[{transform:`translateX(${dx}px)`,opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:i*ST,easing:E.io,fill:'backwards'}));
+    // once the rows have landed, the lavender panel fades out and stays out (hidden by .tmx-on)
+    A(mcol,[{opacity:1},{opacity:0}],{duration:D.base,delay:(lE.length-1)*ST+D.slow*.55,easing:E.out,fill:'forwards'});}
    A(pane,[{transform:'translateX(56px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:D.slow*.25,easing:E.out,fill:'backwards'});
    A(crumb,[{opacity:0},{opacity:1}],{duration:D.base,delay:D.slow*.4,easing:E.out,fill:'backwards'});
    build(D.slow*.25+D.base);
@@ -1302,6 +1307,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
     lE.forEach((el,i)=>A(el,[{transform:'none',opacity:1},{transform:`translateX(${dx}px)`,opacity:0}],{duration:D.slow,delay:W+i*ST,easing:E.io,fill:'forwards'}));
     tE.forEach((el,i)=>A(el,[{transform:`translateX(${-dx}px)`,opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:W+i*ST,easing:E.io,fill:'backwards'}));}
    const t0=W+D.sm*1.5;
+   A(mcol,[{opacity:0},{opacity:1}],{duration:D.base,delay:W,easing:E.out,fill:'backwards'});
    {const sh=mcol.querySelector('.smh');if(sh)A(sh,[{transform:'translateX(-24px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:t0,easing:E.out,fill:'backwards'})}
    const tiles=[...document.querySelectorAll('#grid .tile')],lefts=[...new Set(tiles.map(t=>t.offsetLeft))].sort((a,b)=>a-b),tops=[...new Set(tiles.map(t=>t.offsetTop))].sort((a,b)=>a-b);
    tiles.forEach(t=>{const i=Math.min(5,lefts.indexOf(t.offsetLeft)+tops.indexOf(t.offsetTop));A(t,[{transform:'translateX(-24px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:t0+D.xs*2+i*D.xs*1.5,easing:E.out,fill:'backwards'})});
