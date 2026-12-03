@@ -3586,7 +3586,7 @@ const APPS=[['MCC','appmcc',0],['Store Visits','appsvg','Plan and log store visi
 /* the client's drawer: header, then the apps (MCC current and tinted, the rest "Soon"), a break, then Bookmarks and Custom Apps */
 function renderSwitcher(){const at=CARDS.filter(c=>c.pct>=100).length, svgCur=curPage==='visits'||curPage==='visit', live={MCC:'mcc','Store Visits':'svg'};
   const row=(n,ic,sub,cur)=>{ if(n==='MCC'||n==='Store Visits') cur=(n==='Store Visits')===svgCur; const go=live[n];
-    if(n==='Daily Briefing') return `<a class="swi" href="../daily-briefing/" data-sw-db="1"><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
+    if(n==='Daily Briefing') return `<a class="swi" href="${/github\.io$|^localhost$/.test(location.hostname)?'../daily-briefing/':'https://elannn-ghub.github.io/rhombuz-studio/daily-briefing/'}" data-sw-db="1"><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
     return `<button class="swi${cur?' cur':''}" ${cur?'aria-current="page" data-sw-cur="1"':go?`data-sw-go="${go}"`:`data-soon="${n}"`}><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span>${cur||go?'':'<span class="soon-tag">Soon</span>'}</button>`; };
   $('#switcher').innerHTML=`<div class="sw-h"><h3 id="sw-t">Retail Command Center</h3><button class="xb" id="swclose" aria-label="Close apps">${I(IC.x,16)}</button></div>
   <div class="sw-list">${APPS.map(([n,ic,sub],i)=>row(n,IC[ic],i?sub:`${at} of ${CARDS.length} at target`,!i)).join('')}</div>`;}
@@ -4621,7 +4621,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- device sizes ---------- */
 let fs=false; const SIZES={fit:null,web:[1440,900],ipadL:[1194,834],ipadP:[834,1194],mobile:[390,844]}; let size='fit';
 function layout(){const dev=$('#device'), st=$('#stage'), s=fs?null:SIZES[size];
-  dev.className='device '+(fs||size==='fit'?'fit':size==='web'?'web':size==='mobile'?'mobile':'ipad')+(fs?' fs':'');
+  dev.className='device '+(fs||size==='fit'?'fit':size==='web'?'web':size==='mobile'?'mobile':'ipad')+(fs?' fs':'')+((fs||size==='fit')&&innerWidth>=1280&&matchMedia('(hover:hover) and (pointer:fine)').matches?' web':'');
   if(!s){dev.style.width='';dev.style.height='';dev.style.transform='';}
   else{dev.style.width=s[0]+'px';dev.style.height=s[1]+'px';const k=Math.min(1,(st.clientWidth-24)/s[0],(st.clientHeight-24)/s[1]);dev.style.transform=`scale(${k})`;dev.style.marginTop='12px';}
   requestAnimationFrame(()=>{setTbh();spy(); if($('#panel').classList.contains('on')){const dock=appEl.clientWidth>=1100; appEl.classList.toggle('docked',dock); $('#scrim').classList.toggle('on',!dock);}});}
@@ -8140,8 +8140,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 
 render(); renderSwitcher();
 if(!SHOW_HOME){ appEl.classList.add('nohome'); openVisits(); }
-let z0='fit'; try{z0=localStorage.getItem('mcc.proto.size')||'fit'}catch(e){}
-setSize(SIZES.hasOwnProperty(z0)?z0:'fit');
+/* responsive: always fill the window (no saved prototype size); desktop gets the web layout, iPad and touch the iPad layout */
+setSize('fit');
 /* loader → Home continuity: the mark leaves the loader box and glides to the RCC logo top-left; the wordmark slides out of it as it lands */
 function flyLogo(){ const src=$('.ld-mark'), dst=$('#sec-home.on .hm-mark'); if(!src||!dst) return;
   const a=appEl.getBoundingClientRect(), k=a.width/appEl.offsetWidth, r=src.getBoundingClientRect(), t=dst.getBoundingClientRect(); if(!r.width||!t.width) return;
@@ -9092,4 +9092,13 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
     if(hash&&hash!==location.hash)location.hash=hash;};}
 })();
 </script>
+<style id="rb-bg">
+/* Same background as Daily Briefing: soft lavender with fine rings from the top-right corner */
+#device #app #scroll,#device #app .page{background-color:#F2F0F8!important;background-image:repeating-radial-gradient(circle at 100% 0%,rgba(98,76,160,.08) 0,rgba(98,76,160,.08) 1px,transparent 1px,transparent 22px)!important;background-attachment:local}
+#device #app .page{background:transparent!important}
+</style>
+<style id="rb-secbar-r">
+/* Section tabs bar: 4px rounded corners on the bar and the selected tab */
+#device #app #secbar,#device #app #secbar>button,#device #app #secbar .sb-ind{border-radius:4px!important}
+</style>
 </body></html>
