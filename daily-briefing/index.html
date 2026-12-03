@@ -937,8 +937,8 @@ html .tmx-st.tmx-pct.g{background:rgba(48,178,4,.07)}
 /* Team panel: white background; the panels hold still while their rows stack across */
 html:not(.fluid) .ipad:not(.fm) .team,html.fluid .team,html .tmx-list{background:#fff!important}
 
-/* Team row names: 22px, medium (mirrored onto the details list) */
-html #team .mem .nm{font-size:22px!important;font-weight:500!important;line-height:26px!important}
+/* Team row names: 22px, regular (mirrored onto the details list) */
+html #team .mem .nm{font-size:22px!important;font-weight:400!important;line-height:26px!important}
 
 /* Anniversary badge sits on the name line */
 html .tmx-hd h2 .tmx-badge-in{display:inline-flex;vertical-align:middle;position:relative;top:-4px;margin-left:14px;letter-spacing:0}
@@ -946,9 +946,12 @@ html .tmx-hd h2 .tmx-badge-in{display:inline-flex;vertical-align:middle;position
 /* Selected person: name in the selection magenta */
 html .tmx-cards .tmx-row.on .nm{color:#e20074!important}
 
-/* Team list background travels with the rows instead of appearing in place */
-html .tmx-list{background:transparent!important}
-.tmx-lbg{position:absolute;inset:0;background:#fff;z-index:-1;pointer-events:none}
+
+/* Team list: no panel background; each row (and the header) carries its own white, so the background moves with the stack */
+html .tmx-list{background:transparent!important;transition:background-color 320ms cubic-bezier(.22,.61,.36,1)}
+html .ipad.tmx-on .tmx-list{background:#fff!important}
+html .tmx-list .tmx-th,html .tmx-cards .tmx-row{background:#fff}
+html .team .th,html #team .mem{background:#fff}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -1011,7 +1014,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203164944';
+window.BUILD='20261203165431';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1231,7 +1234,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
    else if(g==='nt'){d=(rowStart||start+i*D.xs)+D.sm+nt*D.sm;nt++}
    else{d=start+i*D.xs;i++}
    A(el,[{opacity:0,transform:'translateX(32px)'},{opacity:1,transform:'none'}],{duration:D.base,delay:d,easing:E.out,fill:'backwards'})})}
- list.insertAdjacentHTML('afterbegin','<div class="tmx-lbg" aria-hidden="true"></div>');const lbg=list.querySelector('.tmx-lbg');
  const teamEls=t=>[t.querySelector('.th'),...t.querySelectorAll('.mem')].filter(Boolean);
  const listEls=()=>[list.querySelector('.tmx-th'),...cards.querySelectorAll('.tmx-row')].filter(Boolean);
  const parts=()=>({team:document.querySelector('main .team'),mcol:document.querySelector('main .mcol'),wn:document.querySelector('.ipad>.wn'),main:document.querySelector('.ipad>main'),hdr:document.querySelector('.ipad>header')});
@@ -1258,7 +1260,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
    // Team moves right to left as a stack: header first, then each row, one after another
    {const ST=55,tE=teamEls(team),lE=listEls();
     tE.forEach((el,i)=>A(el,[{transform:'none',opacity:1},{transform:`translateX(${-dx}px)`,opacity:0}],{duration:D.slow,delay:i*ST,easing:E.io,fill:'forwards'}));
-    A(lbg,[{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:D.slow,easing:E.io,fill:'backwards'});
     lE.forEach((el,i)=>A(el,[{transform:`translateX(${dx}px)`,opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:i*ST,easing:E.io,fill:'backwards'}));}
    A(pane,[{transform:'translateX(56px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:D.slow*.25,easing:E.out,fill:'backwards'});
    A(crumb,[{opacity:0},{opacity:1}],{duration:D.base,delay:D.slow*.4,easing:E.out,fill:'backwards'});
@@ -1299,7 +1300,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
    A(pane,[{transform:'none',opacity:1},{transform:'translateX(48px)',opacity:0}],{duration:D.slow*.7,easing:E.inn,fill:'forwards'});
    {const ST=55,tE=teamEls(team),lE=listEls();
     lE.forEach((el,i)=>A(el,[{transform:'none',opacity:1},{transform:`translateX(${dx}px)`,opacity:0}],{duration:D.slow,delay:W+i*ST,easing:E.io,fill:'forwards'}));
-    A(lbg,[{transform:'none'},{transform:`translateX(${dx}px)`}],{duration:D.slow,delay:W+(lE.length-1)*ST,easing:E.io,fill:'forwards'});
     tE.forEach((el,i)=>A(el,[{transform:`translateX(${-dx}px)`,opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:W+i*ST,easing:E.io,fill:'backwards'}));}
    const t0=W+D.sm*1.5;
    {const sh=mcol.querySelector('.smh');if(sh)A(sh,[{transform:'translateX(-24px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:t0,easing:E.out,fill:'backwards'})}
