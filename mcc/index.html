@@ -3584,7 +3584,7 @@ const APPS=[['MCC','appmcc',0],['Store Visits','appsvg','Plan and log store visi
 /* the client's drawer: header, then the apps (MCC current and tinted, the rest "Soon"), a break, then Bookmarks and Custom Apps */
 function renderSwitcher(){const at=CARDS.filter(c=>c.pct>=100).length, svgCur=curPage==='visits'||curPage==='visit', live={MCC:'mcc','Store Visits':'svg'};
   const row=(n,ic,sub,cur)=>{ if(n==='MCC'||n==='Store Visits') cur=(n==='Store Visits')===svgCur; const go=live[n];
-    if(n==='Daily Briefing') return `<a class="swi" href="https://elannn-ghub.github.io/rhombuz-studio/daily-briefing/" target="_blank" rel="noopener" data-sw-db="1"><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
+    if(n==='Daily Briefing') return `<a class="swi" href="../daily-briefing/" data-sw-db="1"><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
     return `<button class="swi${cur?' cur':''}" ${cur?'aria-current="page" data-sw-cur="1"':go?`data-sw-go="${go}"`:`data-soon="${n}"`}><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span>${cur||go?'':'<span class="soon-tag">Soon</span>'}</button>`; };
   $('#switcher').innerHTML=`<div class="sw-h"><h3 id="sw-t">Retail Command Center</h3><button class="xb" id="swclose" aria-label="Close apps">${I(IC.x,16)}</button></div>
   <div class="sw-list">${APPS.map(([n,ic,sub],i)=>row(n,IC[ic],i?sub:`${at} of ${CARDS.length} at target`,!i)).join('')}
@@ -8860,6 +8860,10 @@ document.addEventListener('click',function(e){
 
 </script>
 <!-- === /Rhombuz kit === -->
+<script>
+/* Deep link: ../mcc/#mcc opens on Contributions (used by Daily Briefing's app menu) */
+addEventListener('load',()=>{if(location.hash==='#mcc'){const go=()=>{try{goPage('contrib');history.replaceState(null,'',location.pathname)}catch(e){console.warn(e)}};setTimeout(go,900)}});
+</script>
 <style id="rb-flat">
 /* === Rhombuz kit: flat layout (Daily Briefing structure) ===
    Full-bleed white bands and panels joined by 1px lines; cards only on the lavender canvas, 6px apart. */
