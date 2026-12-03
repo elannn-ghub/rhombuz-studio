@@ -741,7 +741,9 @@ window.dbToast=function(kind,msg,ms){
   if(!el){el=document.createElement('div');el.className='dbt';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
   clearTimeout(tm);el.innerHTML=(kind==='load'?'<span class="sp"></span>':'<span class="ck">\u2713</span>')+'<span>'+msg+'</span>';
   requestAnimationFrame(()=>el.classList.add('on'));
-  if(ms)tm=setTimeout(()=>el.classList.remove('on'),ms);
+  if(kind==='ok'){const hide=e=>{el.classList.remove('on');document.removeEventListener('pointerdown',hide,true);document.removeEventListener('keydown',hide,true)};
+   setTimeout(()=>{document.addEventListener('pointerdown',hide,true);document.addEventListener('keydown',hide,true)},300)}
+  else if(ms)tm=setTimeout(()=>el.classList.remove('on'),ms);
 };
 const q=location.search,keep=/[?&]crisp/.test(q)?'?crisp':'';
 if(/[?&](updated|refreshed)=1/.test(q)){
@@ -794,7 +796,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203063733';
+window.BUILD='20261203064015';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
