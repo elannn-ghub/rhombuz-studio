@@ -490,6 +490,14 @@ html.fluid .wn.tl{margin:64px 24px 56px!important}
 .ipad:not(.fm) .th{border-bottom:1px solid #d9d7df!important}
 #team .mem .sbox{height:84px!important}
 #team .mem{border-radius:0!important}
+/* Team list on iPad Safari: hairlines that survive page scaling; rows always fill the column */
+.ipad:not(.fm) .team{display:flex!important;flex-direction:column!important}
+html:not(.fluid) #team{flex:1 1 auto;min-height:0;display:grid!important;grid-template-rows:repeat(5,minmax(0,1fr))}
+#team .mem{border-bottom:var(--hair,1px) solid #cfcdd6!important;min-height:0}
+#team .mem:last-child{border-bottom:var(--hair,1px) solid #cfcdd6!important}
+.ipad:not(.fm) .th{border-bottom:var(--hair,1px) solid #cfcdd6!important}
+.ipad:not(.fm) .team{padding-bottom:0!important}
+html:not(.fluid) #team .mem:last-child{border-bottom:0!important}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -546,11 +554,11 @@ grid.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(!t)retu
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)go(-1)});
 const T=[["Casey Brandt",92,"r","Mobile Expert","Break: 2:00-2:30","Net Phone Activation","-2"],["Avery Santos",113,"r","Mobile Expert","No break . Under 6 hrs","Net Phone Activation","+4"],["Drew Nakamura",138,"n","Mobile Expert","Starts at 1:45pm","Net Phone Activation","+2"],["Taylor Reyes",94,"g","Mobile Expert","Break: 2:00-2:30","Net Phone Activation","-1"],["Morgan Ellis",33,"g","Mobile Expert","Break: 2:00-2:30","Net BTS Activation","-10"]];
 window.TEAM=T;document.getElementById('team').innerHTML=[...T].sort((a,b)=>a[1]-b[1]).map((t,i)=>{const pos=t[6][0]==="+",ok=t[1]>=100,d=t[6].replace('-','\u2212');return `<div class="mem" role="button" tabindex="0" data-n="${t[0]}" aria-label="Open ${t[0]}"><div class="num">0${i+1}</div><div class="who"><div class="nm">${t[0]}<i class="d ${t[2]}"></i></div><div class="meta">${t[3]} \u00b7 ${t[4].replace('Break: ','Break ').replace(' . ',' \u00b7 ')}</div><div class="mt">${t[5]} <span class="dl ${pos?'g':'r'}">${pos?'\u25b2':'\u25bc'} ${d.replace('+','')}</span></div></div><div class="sbox ${ok?'g':'r'}"><b>${t[1]}%</b><small>Score</small></div><div class="nav"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#c4c2ca" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></div></div>`}).join('');
-const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.search);if(CRISP){document.documentElement.style.overflow='auto';document.body.style.overflow='auto'}const fitNow=()=>{const ip=fit.firstElementChild,w=innerWidth,h=innerHeight,wide=w>=1000&&h>=600&&!CRISP;fit.style.left='0';fit.style.top='0';fit.style.transform='none';document.documentElement.classList.toggle('fluid',!wide);if(wide){const s=Math.min(1,w/1366,h/860);ip.style.zoom=s;ip.style.width=(w/s)+'px';ip.style.height=(h/s)+'px';}else{ip.style.zoom=1;ip.style.width='100%';ip.style.height='auto';}};const ro=new ResizeObserver(fitNow);ro.observe(document.body);fitNow();
+const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.search);if(CRISP){document.documentElement.style.overflow='auto';document.body.style.overflow='auto'}const fitNow=()=>{const ip=fit.firstElementChild,w=innerWidth,h=innerHeight,wide=w>=1000&&h>=600&&!CRISP;fit.style.left='0';fit.style.top='0';fit.style.transform='none';document.documentElement.classList.toggle('fluid',!wide);if(wide){const s=Math.min(1,w/1366,h/860);ip.style.zoom=s;document.documentElement.style.setProperty('--hair',Math.max(1,1/s).toFixed(3)+'px');ip.style.width=(w/s)+'px';ip.style.height=(h/s)+'px';}else{ip.style.zoom=1;ip.style.width='100%';ip.style.height='auto';}};const ro=new ResizeObserver(fitNow);ro.observe(document.body);fitNow();
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261202234824';
+window.BUILD='20261203003924';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
