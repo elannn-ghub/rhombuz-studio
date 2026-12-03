@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
-<title>MCC Clickable Prototype</title>
+<title>MCC Clickable Prototype</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="MCC"><meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 98%22 aria-hidden=%22true%22 focusable=%22false%22%3E%3Cpath d=%22M0 0H75.4L96.1 20.6V50.1L83.7 64.2L100 98H0Z%22 fill=%22%23E20074%22/%3E%3Cg fill=%22%23FFFFFF%22 font-family=%22Consolas,'Courier New',monospace%22 font-weight=%22700%22 font-size=%2210.4%22%3E%3Ctext x=%228.6%22 y=%2265.2%22 textLength=%2238%22 lengthAdjust=%22spacingAndGlyphs%22%3ERETAIL%3C/text%3E%3Ctext x=%228.6%22 y=%2277%22 textLength=%2255%22 lengthAdjust=%22spacingAndGlyphs%22%3ECOMMAND%3C/text%3E%3Ctext x=%228.6%22 y=%2288.6%22 textLength=%2246%22 lengthAdjust=%22spacingAndGlyphs%22%3ECENTER%3C/text%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9031,5 +9031,14 @@ addEventListener('load',()=>{if(location.hash==='#mcc'){const go=()=>{try{goPage
 #device #app #switcher .swi.swi[data-soon="WBR"],#device #app #switcher .swi.swi[data-soon="Today"]{display:none!important}
 /* group headings (NEW, EXPAND, DELIGHT): 30px above */
 #device #app .grp-h{padding-top:30px!important}
+/* Home (All apps): its own header, so no topbar offset; 24px page padding */
+#device #app.home .scroll{padding-top:0!important}
+#device #app #sec-home{padding:24px 24px 96px!important;gap:16px!important}
+/* Native iPad app: no prototype toolbar, size switcher, full-screen button or device frame */
+body>.bar,#fsbtn,.fsbtn{display:none!important}
+html,body{background:#fff!important;margin:0!important;overflow:hidden!important;height:100%!important}
+#stage.stagebox{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;background:#fff!important;border:0!important;box-shadow:none!important}
+#stage #device{border-radius:0!important;box-shadow:none!important;border:0!important;outline:0!important}
+#stage #device.fit{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;margin:0!important}
 </style>
 </body></html>
