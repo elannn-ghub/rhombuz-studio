@@ -917,6 +917,18 @@ html .tmx-it{transition:border-color 300ms cubic-bezier(.22,.61,.36,1)}
 html .tmx-ab{transition:background-color 320ms cubic-bezier(.22,.61,.36,1),color 320ms cubic-bezier(.22,.61,.36,1)!important}
 html .tmx-ab span,html .tmx-ab i{transition:color 320ms cubic-bezier(.22,.61,.36,1)}
 html .tmx-ab svg{transition:transform 440ms cubic-bezier(.32,.72,0,1),color 320ms ease!important}
+
+/* Store Metrics cards: 4px corners (card and its expand/close morph) */
+html .ipad .tile{border-radius:4px!important}
+::view-transition-group(t0){border-radius:4px!important}
+::view-transition-group(t1){border-radius:4px!important}
+::view-transition-group(t2){border-radius:4px!important}
+::view-transition-group(t3){border-radius:4px!important}
+::view-transition-group(t4){border-radius:4px!important}
+::view-transition-group(t5){border-radius:4px!important}
+::view-transition-group(t6){border-radius:4px!important}
+::view-transition-group(t7){border-radius:4px!important}
+::view-transition-group(t8){border-radius:4px!important}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -979,7 +991,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203163347';
+window.BUILD='20261203163536';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
