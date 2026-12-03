@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='1796332229';
+window.BUILD='1796336187';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1404,6 +1404,32 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
  x.addEventListener('click',close);scr.addEventListener('click',close);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&ip.classList.contains('dbsw-on')){e.stopPropagation();close()}},true);
  sw.addEventListener('click',e=>{const s=e.target.closest('[data-soon]');if(s){close();window.dbToast&&dbToast('info',s.dataset.soon+' is coming soon',2200)}const c=e.target.closest('.dbsw-i.cur');if(c){e.preventDefault();close()}});
+})();
+</script>
+<script id="rb-appswitch">
+/* iPad Home Screen app: switching between Daily Briefing, MCC and Store Visits happens inside this page (full-screen frame),
+   so the address never leaves the app and iPadOS never shows its browser bar. */
+(function(){
+  var APPS=/\/(mcc|daily-briefing)\/?(index\.html)?$/;
+  function appOf(u){var m=u.pathname.match(APPS);return m?m[1]:null}
+  var here=appOf(location);
+  var inFrame=window.frameElement&&window.frameElement.id==='rb-appframe';
+  var standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||/[?&]app=1/.test(location.search);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented)return;
+    var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
+    var to=appOf(u);if(!to||to===here)return;
+    if(inFrame){var P=window.parent;try{if(P.__rbHere===to){e.preventDefault();P.__rbClose(u.hash);}}catch(_){}return;}
+    if(!standalone)return;
+    e.preventDefault();e.stopPropagation();
+    var f=document.getElementById('rb-appframe');
+    if(!f){f=document.createElement('iframe');f.id='rb-appframe';f.title='App';
+      f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;z-index:2147483647;background:#fff;opacity:0;transition:opacity 220ms cubic-bezier(.22,.61,.36,1)';
+      f.onload=function(){f.style.opacity='1';setTimeout(function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))},240)};document.body.appendChild(f);}
+    f.style.opacity='0';f.src=u.href;
+  },true);
+  if(!inFrame){window.__rbHere=here;window.__rbClose=function(hash){var f=document.getElementById('rb-appframe');if(!f)return;f.style.opacity='0';setTimeout(function(){f.remove()},230);
+    if(hash&&hash!==location.hash)location.hash=hash;};}
 })();
 </script>
 </body></html>
