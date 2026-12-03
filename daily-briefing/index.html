@@ -904,9 +904,19 @@ html .tmx-it:not(.on){border-bottom:var(--hair,1px) solid var(--line)!important}
 
 .tmx-hd h2 .tmx-sub{display:block;font-size:24px;line-height:1.2;letter-spacing:-.4px;margin-top:6px}
 
-/* Team view close icon: translucent grey disc, white X */
-html .tmx-x{background:rgba(31,29,36,.5)!important;color:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-html .tmx-x:hover{background:rgba(31,29,36,.64)!important}
+/* Team view close icon: black disc, white X */
+html .tmx-x{background:#1f1d24!important;color:#fff!important;box-shadow:none!important}
+html .tmx-x:hover{background:#3a3742!important}
+
+/* Accordion: height is tweened in JS (accAnim); CSS holds the resting states only */
+html .tmx-ap{display:block!important;height:0;overflow:hidden;visibility:visible!important;transition:none!important}
+html .tmx-it.on .tmx-ap{height:auto}
+html .tmx-ap>div{overflow:visible}
+html .tmx-fields,html .tmx-it.on .tmx-fields{opacity:1!important;transition:none!important;padding-top:14px!important}
+html .tmx-it{transition:border-color 300ms cubic-bezier(.22,.61,.36,1)}
+html .tmx-ab{transition:background-color 320ms cubic-bezier(.22,.61,.36,1),color 320ms cubic-bezier(.22,.61,.36,1)!important}
+html .tmx-ab span,html .tmx-ab i{transition:color 320ms cubic-bezier(.22,.61,.36,1)}
+html .tmx-ab svg{transition:transform 440ms cubic-bezier(.32,.72,0,1),color 320ms ease!important}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -969,7 +979,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203160844';
+window.BUILD='20261203162612';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1173,7 +1183,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
    <div class="tmx-st" data-tb>${IC.status}<small>Status</small><b><i class="tmx-dot tmx-d${st[1]}"></i>${st[0]}</b></div>
   </div>
   <div class="tmx-sec" data-tb><h3>Connect about</h3></div>
-  <div class="tmx-grid"><div class="tmx-acc">${TOPICS.map((tp,i)=>`<div class="tmx-it" data-i="${i}" data-tb="row"><h4><button type="button" class="tmx-ab" id="tmx-ab-${i}" aria-expanded="false" aria-controls="tmx-ap-${i}"><i>0${i+1}/</i><span>${tp}</span>${IC.chev}</button></h4><div class="tmx-ap" id="tmx-ap-${i}" role="region" aria-labelledby="tmx-ab-${i}"><div><div class="tmx-fields">${FIELDS.map(f=>{const id=`tmx-${i}-${f[0]}`,v=(n[i]||{})[f[0]]||'';return `<div class="tmx-f"><label for="${id}">${f[1]}</label><textarea id="${id}" data-i="${i}" data-f="${f[0]}" rows="3">${esc(v)}</textarea></div>`}).join('')}</div></div></div></div>`).join('')}</div>
+  <div class="tmx-grid"><div class="tmx-acc">${TOPICS.map((tp,i)=>`<div class="tmx-it" data-i="${i}" data-tb="row"><h4><button type="button" class="tmx-ab" id="tmx-ab-${i}" aria-expanded="false" aria-controls="tmx-ap-${i}"><i>0${i+1}/</i><span>${tp}</span>${IC.chev}</button></h4><div class="tmx-ap" id="tmx-ap-${i}" inert role="region" aria-labelledby="tmx-ab-${i}"><div><div class="tmx-fields">${FIELDS.map(f=>{const id=`tmx-${i}-${f[0]}`,v=(n[i]||{})[f[0]]||'';return `<div class="tmx-f"><label for="${id}">${f[1]}</label><textarea id="${id}" data-i="${i}" data-f="${f[0]}" rows="3">${esc(v)}</textarea></div>`}).join('')}</div></div></div></div>`).join('')}</div>
   <aside class="tmx-nt" aria-label="Notifications"><h4 data-tb="nt">Notifications</h4>${NOTIFS.map(x=>`<button type="button" class="tmx-nc" data-tb="nt" aria-label="Open ${x[0]}, ${x[1]}"><b>${x[0]}</b>${IC.ext}<span>${x[1]}</span></button>`).join('')}</aside></div>`;
   sc.scrollTop=0;
  }
@@ -1262,7 +1272,16 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
  }
  // ---- accordion ----
  function toggle(i){const its=[...body.querySelectorAll('.tmx-it')];const next=openIdx===i?-1:i;openIdx=next;
-  its.forEach((it,j)=>{const on=j===next;it.classList.toggle('on',on);it.querySelector('.tmx-ab').setAttribute('aria-expanded',String(on))})}
+  const hs=its.map(it=>{const ap=it.querySelector('.tmx-ap');return ap?ap.offsetHeight:0});
+  its.forEach((it,j)=>{const on=j===next,was=it.classList.contains('on');it.classList.toggle('on',on);it.querySelector('.tmx-ab').setAttribute('aria-expanded',String(on));if(on!==was)accAnim(it,on,hs[j])})}
+ // Accordion: one height tween (same duration/easing for open and close so a swap stays balanced), content fades in after it starts to open
+ function accAnim(it,on,from){const ap=it.querySelector('.tmx-ap'),inner=ap&&ap.firstElementChild;if(!ap||!inner)return;
+  (ap._a||[]).forEach(a=>{try{a.cancel()}catch(e){}});ap._a=[];ap.style.height=on?'auto':'0px';const to=on?inner.offsetHeight:0;
+  if(on)ap.removeAttribute('inert');else ap.setAttribute('inert','');
+  if(RM())return;
+  const dur=440,ease='cubic-bezier(.32,.72,0,1)';
+  ap._a.push(ap.animate([{height:from+'px'},{height:to+'px'}],{duration:dur,easing:ease}));
+  ap._a.push(inner.animate(on?[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}]:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-4px)'}],on?{duration:320,delay:90,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'}:{duration:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}))}
  // ---- events ----
  teamList.addEventListener('click',e=>{const m=e.target.closest('.mem');if(m)open(m.dataset.n,m)});
  teamList.addEventListener('keydown',e=>{const m=e.target.closest('.mem');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(m.dataset.n,m)}});
