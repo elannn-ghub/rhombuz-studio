@@ -734,6 +734,159 @@ header .hero{view-transition-name:none!important}
 .tile.focus .bc.hit .b{background:rgba(255,255,255,.8)}
 .tile.focus .bc.miss .b{background:rgba(255,255,255,.32)}
 .tile.focus .bc.sel .b{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+
+/* === Team expand view === (tap a Team row: Store Metrics + What's Next slide out left, Team becomes the left column, details pane builds in) */
+.tmx{display:none;position:absolute;left:0;right:0;bottom:0;top:var(--tmx-top,88px);z-index:25;grid-template-columns:352px minmax(0,1fr);font:14px/1.4 Inter,system-ui,sans-serif;color:#1f1d24;text-align:left}
+.ipad.tmx-open>.tmx{display:grid}
+html:not(.fluid) .ipad.tmx-open{overflow:clip}
+.ipad.tmx-closing>.tmx{pointer-events:none}
+.ipad.tmx-open header .crumb{display:inline!important}
+.tmx button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+/* left column: compact team cards */
+.tmx-list{background:#F9F9F9;padding:24px 0 24px 24px;display:flex;flex-direction:column;min-height:0;position:relative;z-index:2}
+.tmx-th{display:flex;justify-content:space-between;align-items:baseline;padding:0 24px 14px 0;border-bottom:var(--hair,1px) solid #cfcdd6;margin-left:-24px;padding-left:24px}
+.tmx-th h2{font:400 24px/1.1 Inter,sans-serif;letter-spacing:-.3px;color:#1f1d24}.tmx-th h2 span{color:#8b8795}
+.tmx-th div{font:400 14px Inter;color:#7e7e7e}
+.tmx-cards{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.tmx-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline;text-align:left;background:transparent;border:var(--hair,1px) solid #e6e4ea;border-radius:10px;padding:13px 16px 14px;margin-right:24px;cursor:pointer;position:relative}
+.tmx-card.on{background:#fff;border-color:#cfcdd6;border-right:0;border-radius:10px 0 0 10px;margin-right:calc(-1*var(--hair,1px));padding-right:calc(40px + 2*var(--hair,1px));z-index:2;cursor:default}
+.tmx-cn{grid-column:1;display:flex;align-items:center;gap:8px;font:400 18px/1.2 TN,Inter,sans-serif;letter-spacing:-.3px;color:#8b8795;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmx-card.on .tmx-cn{color:#1f1d24}
+.tmx-dot{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}
+.tmx-dr{background:#d62828}.tmx-dg{background:#2f8a14}.tmx-dn{background:#b0acb8}
+.tmx-cs{font:200 24px/1 Inter,sans-serif;letter-spacing:-.8px;text-align:right;grid-row:1/3;grid-column:2;align-self:start;padding-top:2px}
+.tmx-cs em{font-style:normal;font-weight:300;font-size:13px;letter-spacing:0;margin-left:1px}
+.tmx-r{color:#d62828}.tmx-g{color:#2f8a14}
+.tmx-card:not(.on) .tmx-cs{opacity:.72}
+.tmx-cm{font:400 12px/16px Inter;color:#8b8795;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:1}
+.tmx-ct{font:400 13px/18px Inter;color:#1f1d24;grid-column:1/-1;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmx-card:not(.on) .tmx-ct{color:#6b6875}
+.tmx-dl{font:500 12px Inter;margin-left:4px}
+/* details pane */
+.tmx-pane{position:relative;background:#fff;border-left:var(--hair,1px) solid #cfcdd6;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.tmx-sc{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tmx-body{padding:28px 40px 40px}
+.tmx-x{position:absolute;top:20px;right:24px;width:36px;height:36px;border-radius:50%;border:0;background:#f3f2f5;color:#1f1d24;display:grid;place-items:center;cursor:pointer;z-index:3}
+.tmx-bar{display:none;align-items:center;gap:10px;padding:12px 16px;border-bottom:var(--hair,1px) solid #e6e4ea;background:#fff;flex:none}
+.tmx-back{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:999px;border:var(--hair,1px) solid #e3e2e8;background:#fff;cursor:pointer;font:500 14px Inter}
+.tmx-bc{font:400 14px Inter;color:#8b8795;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tmx-bc b{font-weight:400;color:#1f1d24}
+.tmx-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-right:56px}
+.tmx-hd h2{font:400 32px/1.1 TN,Inter,sans-serif;letter-spacing:-.6px;color:#1f1d24;outline:none}
+.tmx-badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 10px;border-radius:999px;background:#f3f2f5;border:var(--hair,1px) solid #e6e4ea;font:500 12px Inter;color:#1f1d24;white-space:nowrap}
+.tmx-role{font:400 13px Inter;color:#6b6875;margin-top:6px}
+.tmx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;border-top:var(--hair,1px) solid #e6e4ea;border-bottom:var(--hair,1px) solid #cfcdd6}
+.tmx-st{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 12px;align-content:start;padding:18px 16px 18px 0}
+.tmx-st+.tmx-st{border-left:var(--hair,1px) solid #e6e4ea;padding-left:20px}
+.tmx-st svg{grid-row:1/4;color:#1f1d24}
+.tmx-st small{font:600 11px/16px Inter;letter-spacing:.06em;text-transform:uppercase;color:#8b8795}
+.tmx-st b{font:400 15px/1.3 Inter;color:#1f1d24;margin-top:4px;display:flex;align-items:center;gap:7px}
+.tmx-st span{font:400 12px/1.35 Inter;color:#6b6875;margin-top:2px}
+.tmx-st .tmx-g,.tmx-st b.tmx-g{color:#2f8a14}.tmx-st .tmx-r,.tmx-st b.tmx-r{color:#d62828}
+.tmx-sec{display:flex;align-items:baseline;gap:10px;margin:28px 0 14px}
+.tmx-sec h3{font:400 22px/1.1 TN,Inter,sans-serif;letter-spacing:-.4px;color:#1f1d24}
+.tmx-grid{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:32px;align-items:start}
+/* accordion */
+.tmx-acc{border-top:var(--hair,1px) solid #cfcdd6}
+.tmx-it{border-bottom:var(--hair,1px) solid #e6e4ea}
+.tmx-it h4{margin:0;font:inherit}
+.tmx-ab{width:100%;display:flex;align-items:center;gap:12px;padding:15px 8px 15px 4px;background:none;border:0;text-align:left;cursor:pointer;border-radius:6px}
+.tmx-ab i{font:400 12px Inter;font-style:normal;color:#8b8795;width:26px;flex:none}
+.tmx-ab span{flex:1;font:500 15px Inter;color:#1f1d24}
+.tmx-ab svg{flex:none;color:#8b8795;transition:transform var(--dur-base) var(--ease-in-out)}
+.tmx-ab[aria-expanded="true"] svg{transform:rotate(90deg);color:#1f1d24}
+.tmx-ap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--dur-base) var(--ease-in),visibility 0s linear var(--dur-base)}
+.tmx-it.on .tmx-ap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--dur-slow) var(--ease-out),visibility 0s}
+.tmx-ap>div{min-height:0;overflow:hidden}
+.tmx-fields{display:grid;gap:14px;padding:2px 6px 22px 42px;opacity:0;transition:opacity var(--dur-fast) var(--ease-in)}
+.tmx-it.on .tmx-fields{opacity:1;transition:opacity var(--dur-base) var(--ease-out) var(--dur-fast)}
+.tmx-f label{display:block;font:500 12px Inter;color:#6b6875;margin-bottom:6px}
+.tmx-f textarea{display:block;width:100%;height:76px;resize:none;border:var(--hair,1px) solid transparent;border-radius:10px;background:#f4f3f6;padding:10px 12px;font:400 14px/1.4 Inter,sans-serif;color:#1f1d24;outline:none;transition:background-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.tmx-f textarea:focus{background:#fff;border-color:#cfcdd6;box-shadow:var(--ring)}
+/* notifications */
+.tmx-nt h4{font:600 11px/16px Inter;letter-spacing:.06em;text-transform:uppercase;color:#8b8795;margin:0 0 10px;padding-top:2px}
+.tmx-nc{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:4px 10px;width:100%;text-align:left;background:#fff;border:var(--hair,1px) solid #e6e4ea;border-radius:10px;padding:14px 16px;margin-bottom:10px;cursor:pointer;box-shadow:var(--elev-0);transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.tmx-nc b{font:500 14px/1.3 Inter;color:#1f1d24}
+.tmx-nc span{font:500 12px Inter;color:#d62828;grid-column:1}
+.tmx-nc svg{grid-row:1;grid-column:2;color:#8b8795;margin-top:1px}
+@media (hover:hover){
+ .tmx-card:not(.on):hover{background:rgba(31,29,36,.035)}
+ .tmx-nc:hover{transform:translateY(-2px);box-shadow:var(--elev-2);border-color:#cfcdd6}
+ .tmx-nc:hover svg{color:#1f1d24}
+ .tmx-x:hover,.tmx-back:hover{background:#e9e7ee}
+ .tmx-ab:hover span{color:#000}.tmx-ab:hover svg{color:#1f1d24}
+}
+.tmx-card:active:not(.on),.tmx-x:active,.tmx-back:active,.tmx-nc:active{transform:scale(var(--scale-press))}
+.tmx-card,.tmx-x,.tmx-back{transition:background-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+.tmx-card:focus-visible,.tmx-ab:focus-visible,.tmx-nc:focus-visible,.tmx-x:focus-visible,.tmx-back:focus-visible{outline:none;box-shadow:var(--ring)}
+.tmx-card.on:focus-visible{box-shadow:var(--ring)}
+/* fluid (iPad portrait / phone): full-width view pushed in from the right */
+html.fluid .tmx{position:fixed;inset:0;z-index:40;background:#fff;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+html.fluid .tmx-list,html.fluid .tmx-x{display:none}
+html.fluid .tmx-bar{display:flex}
+html.fluid .tmx-pane{border-left:0}
+html.fluid .tmx-body{padding:24px 24px 40px}
+html.fluid .tmx-hd{padding-right:0}
+html.fluid .tmx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.fluid .tmx-st{padding:16px 12px 16px 0;border-left:0!important}
+html.fluid .tmx-st:nth-child(2n){padding-left:16px!important;border-left:var(--hair,1px) solid #e6e4ea!important}
+html.fluid .tmx-st:nth-child(n+3){border-top:var(--hair,1px) solid #e6e4ea}
+html.fluid .tmx-st+.tmx-st{padding-left:0}
+html.fluid .tmx-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+html.fluid.tmx-lock,html.fluid.tmx-lock body{overflow:hidden!important}
+@media (max-width:599px){
+ html.fluid .tmx-body{padding:20px 16px 36px}
+ html.fluid .tmx-hd h2{font-size:28px}
+ html.fluid .tmx-fields{padding-left:4px}
+ html.fluid .tmx-st{grid-template-columns:20px minmax(0,1fr);gap:0 10px}
+ html.fluid .tmx-st svg{width:20px;height:20px}
+}
+@media (prefers-reduced-motion:reduce){
+ .tmx-ap,.tmx-it.on .tmx-ap{transition:none}
+ .tmx-fields,.tmx-it.on .tmx-fields{transition:opacity 120ms linear}
+ .tmx-ab svg,.tmx-card,.tmx-x,.tmx-back{transition:none}
+ .tmx-nc{transition:box-shadow 120ms linear,border-color 120ms linear}
+ .tmx-nc:hover,.tmx-card:active,.tmx-x:active,.tmx-back:active,.tmx-nc:active{transform:none!important}
+}
+/* === /Team expand view === */
+
+/* Nexus emphasis: two-tone headline, editorial topic list, solid red active row */
+.tmx-hd h2{font:400 34px/1.12 TN,Inter,sans-serif!important;letter-spacing:-.8px!important;max-width:720px}
+.tmx-hd h2 .tmx-sub{color:#a7a4ad}
+.tmx-ab{padding:16px 16px 16px 12px!important;border-radius:0!important;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)!important}
+.tmx-ab i{font:400 12px Inter!important;color:#a7a4ad!important;width:34px!important}
+.tmx-ab span{font:400 20px/1.2 TN,Inter,sans-serif!important;letter-spacing:-.3px;color:#3a3742!important}
+@media (hover:hover){.tmx-it:not(.on) .tmx-ab:hover{background:rgba(214,40,40,.06)}.tmx-it:not(.on) .tmx-ab:hover span{color:#1f1d24!important}}
+.tmx-it.on{border-bottom-color:transparent}
+.tmx-it.on .tmx-ab{background:#d62828}
+.tmx-it.on .tmx-ab i{color:rgba(255,255,255,.75)!important}
+.tmx-it.on .tmx-ab span{color:#fff!important}
+.tmx-it.on .tmx-ab svg{color:#fff!important}
+.tmx-it.on .tmx-fields{padding-top:14px}
+
+/* Team list: square cards, selected marked by a bottom border */
+.tmx-card,.tmx-card.on{border-radius:0!important}
+.tmx-card.on{box-shadow:inset 0 -2px 0 #d62828}
+
+/* Team list rows: same dividers as the dashboard Team panel (no boxes) */
+.tmx-cards{gap:0!important;margin-top:0!important}
+.tmx-card{border:0!important;border-radius:0!important;margin:0 0 0 -24px!important;padding:16px 24px!important}
+.tmx-cards>:not(:last-child)>.tmx-card::after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:var(--hair,1px);background:#cfcdd6}
+.tmx-cards>:last-child>.tmx-card:not(.on){border-bottom:var(--hair,1px) solid #cfcdd6!important}
+.tmx-card.on{margin-right:calc(-1*var(--hair,1px))!important;box-shadow:inset 0 -2px 0 #d62828!important}
+.tmx-cards .tmx-card.on::after{display:none}
+
+/* Team details list = dashboard Team rows, plus a selected state */
+.tmx{grid-template-columns:var(--tmx-lw,352px) minmax(0,1fr)!important}
+.tmx-list{padding-left:0!important}
+.tmx-th{margin-left:0!important;padding-left:24px!important;padding-right:24px!important}
+.tmx-cards{gap:0!important;margin:0!important;display:flex;flex-direction:column}
+.tmx-cards .tmx-row.on{background:#fff!important;box-shadow:inset 0 -2px 0 #d62828!important;margin-right:calc(-1*var(--hair,1px));z-index:2;cursor:default}
+.tmx-cards .tmx-row.on::after{display:none}
+
+.tmx-th{padding-bottom:18px!important}
+.tmx-th h2{line-height:normal!important}
+.tmx-cards .tmx-row{flex:none!important;height:var(--tmx-rh,auto)}
+html .tmx .tmx-list .tmx-cards{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;flex:1 1 auto}
 </style></head><body><script>
 (function(){
 let el,tm;
@@ -796,7 +949,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203064233';
+window.BUILD='20261203074645';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -844,8 +997,7 @@ function commit(t,first){
   later(()=>{const ft=sh.querySelector('.sh-ft');ft.innerHTML='<button class="btn2" id="shUndo">Undo</button><button class="btn1" id="shDone">Done</button>';ft.querySelector('#shDone').onclick=close;ft.querySelector('#shUndo').onclick=()=>{const row=document.querySelector(`#team .mem[data-n="${t[0]}"]`);if(row){row.classList.remove('coached');row.querySelector('.cpill')?.remove()}close()}},640+3*150+200);
 }
 function close(){timers.forEach(clearTimeout);timers=[];ipad.classList.remove('sheeted');sh.setAttribute('aria-hidden','true')}
-document.getElementById('team').addEventListener('click',e=>{const m=e.target.closest('.mem');if(m)open(m.dataset.n)});
-document.getElementById('team').addEventListener('keydown',e=>{const m=e.target.closest('.mem');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(m.dataset.n)}});
+/* row tap now opens the Team expand view (see "Team expand view" script); sheet kept but unbound */
 scrim.addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('sheeted'))close()});
 })();
@@ -947,5 +1099,162 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
    w.forEach((el,i)=>{el.style.opacity='';el.animate([{transform:'translateY(20px)',opacity:0},{transform:'none',opacity:1}],{duration:D*.8,delay:S*2+i*S*.6,easing:EIN,fill:'backwards'})});
   });
  };
+})();
+</script><script>
+// === Team expand view === (replaces the coaching-sheet row tap; WAAPI only, transform/opacity; tokens from :root)
+(function(){
+ const root=document.documentElement,ipad=document.querySelector('.ipad'),teamList=document.getElementById('team'),crumb=document.getElementById('crumb');
+ const T=window.TEAM||[];if(!ipad||!teamList||!T.length)return;
+ const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,wide=()=>!root.classList.contains('fluid');
+ const cs=getComputedStyle(root),tk=(n,d)=>parseFloat(cs.getPropertyValue(n))||d,ek=(n,d)=>cs.getPropertyValue(n).trim()||d;
+ const D={instant:tk('--dur-instant',130),fast:tk('--dur-fast',220),base:tk('--dur-base',340),slow:tk('--dur-slow',560),xs:tk('--stagger-xs',45),sm:tk('--stagger-sm',75),md:tk('--stagger-md',120),rise:tk('--rise-sm',6)};
+ const E={out:ek('--ease-out','cubic-bezier(.22,.61,.36,1)'),inn:ek('--ease-in','cubic-bezier(.55,0,.75,.4)'),io:ek('--ease-in-out','cubic-bezier(.45,0,.25,1)')};
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ // per-person extras (placeholders consistent with the wireframe)
+ const SHIFT={"Casey Brandt":"11:00am – 5:30pm","Avery Santos":"11:00am – 5:30pm","Drew Nakamura":"1:45pm – 8:00pm","Taylor Reyes":"9:00am – 5:30pm","Morgan Ellis":"10:00am – 6:30pm"};
+ const BADGE={"Avery Santos":"1-year Anniversary","Drew Nakamura":"New this month"};
+ const STAT={g:["Connected","g"],r:["Not connected","r"],n:["Not started","n"]};
+ const TOPICS=["New phone activations","Accessory revenue / phone","Net BTS activations","Premium rate plan","T-Mobile Visa","Additional comments"];
+ const FIELDS=[["pm","Performance metric"],["bc","Behavior commitment"],["eo","End of shift checkout"]];
+ const NOTIFS=[["Home Internet Basics","8 days overdue"],["Fraud prevention refresher","3 days overdue"]];
+ const NOTES={};
+ const brk=t=>t[4].replace('Break: ','Break ').replace(' . ',' · ').replace(/(\d)-(\d)/,'$1–$2');
+ const dlt=t=>{const p=t[6][0]==='+';return `<span class="tmx-dl ${p?'tmx-g':'tmx-r'}">${p?'▲':'▼'} ${t[6].replace(/[+-]/,'')}</span>`};
+ const svg=(p,w)=>`<svg width="${w||24}" height="${w||24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+ const IC={
+  shift:svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  focus:svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>'),
+  pct:svg('<path d="M3.5 16a8.5 8.5 0 1 1 17 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/><path d="M6.5 11.5l1 .8M17.5 11.5l-1 .8M12 7.5v1.3"/>'),
+  status:svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),
+  chev:svg('<path d="M9.5 6l6 6-6 6"/>',16),
+  ext:svg('<path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',16),
+  x:svg('<path d="M6 6l12 12M18 6L6 18"/>',16),
+  back:svg('<path d="M14.5 6l-6 6 6 6"/>',16),
+  badge:svg('<path d="M4 20l4.5-11 6.5 6.5z"/><path d="M14 4.5c.8 1 .8 2.3 0 3.3M18.5 9.5c1-.8 2.3-.8 3.3 0M16.5 3v1.5M20 6.5l1-1M17 13.5l1.5.5"/>',15)
+ };
+ // ---- DOM ----
+ const ov=document.createElement('div');ov.className='tmx';ov.id='tmx';
+ const conn=T.filter(t=>t[2]==='g').length;
+ ov.innerHTML=`<div class="tmx-list"><div class="tmx-th"><h2>Team <span>${T.length}</span></h2><div>${conn} of ${T.length} connected</div></div><div class="tmx-cards" role="group" aria-label="Team members"></div></div>
+ <section class="tmx-pane" role="region" aria-labelledby="tmx-name"><div class="tmx-bar"><button class="tmx-back" type="button" aria-label="Back to Daily Briefing">${IC.back}Team</button><span class="tmx-bc">Daily Briefing / <b></b></span></div><div class="tmx-sc"><div class="tmx-body"></div></div><button class="tmx-x" type="button" aria-label="Close team member view">${IC.x}</button></section>`;
+ ipad.appendChild(ov);
+ const list=ov.querySelector('.tmx-list'),cards=ov.querySelector('.tmx-cards'),pane=ov.querySelector('.tmx-pane'),sc=ov.querySelector('.tmx-sc'),body=ov.querySelector('.tmx-body');
+ (function mirrorTeamCSS(){const walk=list=>{for(let i=0;i<list.cssRules.length;i++){const r=list.cssRules[i];if(r.cssRules&&!r.selectorText){walk(r);continue}if(r.selectorText&&/#team\b/.test(r.selectorText)){const sel=r.selectorText.split(',').filter(x=>/#team\b/.test(x)).map(x=>x.replace(/#team\b/g,'.tmx-cards')).join(',');try{list.insertRule(sel+'{'+r.style.cssText+'}',i+1);i++}catch(e){}}}};for(const sh of document.styleSheets){try{walk(sh)}catch(e){}}})();
+ const order=[...T].sort((a,b)=>a[1]-b[1]);
+ let cur=null,state='closed',openIdx=-1;
+ function renderCards(){cards.innerHTML='';[...teamList.querySelectorAll('.mem[data-n]')].forEach(m=>{const c=m.cloneNode(true),n=m.dataset.n,on=n===cur;c.removeAttribute('style');c.classList.remove('coached');c.classList.add('tmx-row');c.classList.toggle('on',on);c.setAttribute('aria-label',n);if(on)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current');cards.appendChild(c)})}
+ function renderBody(){const t=T.find(x=>x[0]===cur);if(!t)return;const ok=t[1]>=100,st=STAT[t[2]],n=NOTES[cur]||(NOTES[cur]={}),b=BADGE[cur];openIdx=-1;
+  body.innerHTML=`<div class="tmx-hd"><h2 id="tmx-name" tabindex="-1" data-tb>${esc(cur)}.<span class="tmx-sub"> ${ok?t[1]+'% to target, keep the pace.':(100-t[1])+' points to go on '+esc(t[5])+'.'}</span></h2>${b?`<span class="tmx-badge" data-tb>${IC.badge}${esc(b)}</span>`:''}</div>
+  <p class="tmx-role" data-tb>${esc(t[3])}</p>
+  <div class="tmx-stats">
+   <div class="tmx-st" data-tb>${IC.shift}<small>Shift</small><b>${SHIFT[cur]||'Today'}</b><span>${esc(brk(t))}</span></div>
+   <div class="tmx-st" data-tb>${IC.focus}<small>Focus metric</small><b>${esc(t[5])}</b><span>${dlt(t)} today</span></div>
+   <div class="tmx-st" data-tb>${IC.pct}<small>% to target</small><b class="${ok?'tmx-g':'tmx-r'}">${t[1]}%</b><span>${ok?'On target':(100-t[1])+' more to go'}</span></div>
+   <div class="tmx-st" data-tb>${IC.status}<small>Status</small><b><i class="tmx-dot tmx-d${st[1]}"></i>${st[0]}</b></div>
+  </div>
+  <div class="tmx-sec" data-tb><h3>Connect about</h3></div>
+  <div class="tmx-grid"><div class="tmx-acc">${TOPICS.map((tp,i)=>`<div class="tmx-it" data-i="${i}" data-tb="row"><h4><button type="button" class="tmx-ab" id="tmx-ab-${i}" aria-expanded="false" aria-controls="tmx-ap-${i}"><i>0${i+1}/</i><span>${tp}</span>${IC.chev}</button></h4><div class="tmx-ap" id="tmx-ap-${i}" role="region" aria-labelledby="tmx-ab-${i}"><div><div class="tmx-fields">${FIELDS.map(f=>{const id=`tmx-${i}-${f[0]}`,v=(n[i]||{})[f[0]]||'';return `<div class="tmx-f"><label for="${id}">${f[1]}</label><textarea id="${id}" data-i="${i}" data-f="${f[0]}" rows="3">${esc(v)}</textarea></div>`}).join('')}</div></div></div></div>`).join('')}</div>
+  <aside class="tmx-nt" aria-label="Notifications"><h4 data-tb="nt">Notifications</h4>${NOTIFS.map(x=>`<button type="button" class="tmx-nc" data-tb="nt" aria-label="Open ${x[0]}, ${x[1]}"><b>${x[0]}</b>${IC.ext}<span>${x[1]}</span></button>`).join('')}</aside></div>`;
+  sc.scrollTop=0;
+ }
+ function setCrumb(){const h=cur?'/ <b>'+esc(cur)+'</b>':'';crumb.innerHTML=h;ov.querySelector('.tmx-bc b').textContent=cur||''}
+ // ---- animation bookkeeping: every phase can be settled instantly by the next interaction ----
+ let live=[],fin=null,tok=0;
+ const A=(el,kf,o)=>{if(!el)return null;const a=el.animate(kf,o);live.push(a);return a};
+ function settle(){const f=fin;fin=null;tok++;const l=live;live=[];l.forEach(a=>{try{a.cancel()}catch(e){}});f&&f()}
+ function phase(done){const my=++tok;fin=done;const l=live.slice();Promise.all(l.map(a=>a.finished)).then(()=>{if(my===tok)settle()},()=>{})}
+ function build(start){const els=[...body.querySelectorAll('[data-tb]')];let i=0,r=0,nt=0,rowStart=0;
+  els.forEach(el=>{const g=el.dataset.tb;let d;
+   if(g==='row'){if(!r)rowStart=start+i*D.xs;d=rowStart+r*D.sm;r++}
+   else if(g==='nt'){d=(rowStart||start+i*D.xs)+D.sm+nt*D.sm;nt++}
+   else{d=start+i*D.xs;i++}
+   A(el,[{opacity:0,transform:`translateY(${D.rise}px)`},{opacity:1,transform:'none'}],{duration:D.base,delay:d,easing:E.out,fill:'backwards'})})}
+ const parts=()=>({team:document.querySelector('main .team'),mcol:document.querySelector('main .mcol'),wn:document.querySelector('.ipad>.wn'),main:document.querySelector('.ipad>main'),hdr:document.querySelector('.ipad>header')});
+ const setTop=()=>{const m=document.querySelector('.ipad>main');if(m)ov.style.setProperty('--tmx-top',m.offsetTop+'px')};
+ let row=null;
+ // While open, the dashboard underneath is covered by the opaque view: take it out of the tab order and the accessibility tree
+ // (attributes only: toggling an inherited style such as visibility on an ancestor of animated elements can leave a stale style in Chrome)
+ function shelve(on){const {main,wn}=parts();[main,wn].forEach(el=>{if(!el)return;if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');
+   el.querySelectorAll(on?'[tabindex],button,a[href],input,textarea,select,.tlr':'[data-tmx-ti]').forEach(f=>{if(on){if(f.hasAttribute('data-tmx-ti'))return;f.setAttribute('data-tmx-ti',f.getAttribute('tabindex')??'');f.setAttribute('tabindex','-1')}else{const v=f.getAttribute('data-tmx-ti');f.removeAttribute('data-tmx-ti');if(v==='')f.removeAttribute('tabindex');else f.setAttribute('tabindex',v)}})})}
+ function open(name,fromRow){const tp=document.querySelector('.team');if(tp)ov.style.setProperty('--tmx-lw',tp.offsetWidth+'px');const tr=document.querySelector('#team .mem');if(tr)ov.style.setProperty('--tmx-rh',tr.offsetHeight+'px');
+  settle();
+  if(state==='open'){swap(name);return}
+  cur=name;row=fromRow||teamList.querySelector(`.mem[data-n="${CSS.escape(name)}"]`);renderCards();renderBody();setCrumb();setTop();
+  ipad.classList.add('tmx-open');state='open';
+  const done=()=>{ipad.classList.add('tmx-on');if(!wide())root.classList.add('tmx-lock');shelve(true)};
+  const nm=body.querySelector('#tmx-name');
+  if(RM()){done();A(ov,[{opacity:0},{opacity:1}],{duration:120,easing:'linear'});nm.focus({preventScroll:true});phase(()=>{});return}
+  const {team,mcol,wn,main,hdr}=parts();
+  if(wide()){
+   const dx=team.offsetLeft-list.offsetLeft;
+   A(mcol,[{transform:'none',opacity:1},{transform:'translateX(-96px)',opacity:0}],{duration:D.slow*.75,easing:E.inn,fill:'forwards'});
+   A(wn,[{transform:'none',opacity:1},{transform:'translateX(-96px)',opacity:0}],{duration:D.slow*.75,delay:D.sm,easing:E.inn,fill:'forwards'});
+   A(team,[{transform:'none',opacity:1},{transform:`translateX(${-dx}px)`,opacity:0}],{duration:D.slow,easing:E.io,fill:'forwards'});
+   A(list,[{transform:`translateX(${dx}px)`,opacity:0},{transform:'none',opacity:1}],{duration:D.slow,easing:E.io,fill:'backwards'});
+   A(pane,[{transform:'translateX(56px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:D.slow*.25,easing:E.out,fill:'backwards'});
+   A(crumb,[{opacity:0},{opacity:1}],{duration:D.base,delay:D.slow*.4,easing:E.out,fill:'backwards'});
+   build(D.slow*.25+D.base);
+  }else{
+   A(ov,[{transform:'translateX(100%)'},{transform:'none'}],{duration:D.slow,easing:E.out,fill:'backwards'});
+   [hdr,main,wn].forEach(el=>A(el,[{transform:'none',opacity:1},{transform:'translateX(-64px)',opacity:0}],{duration:D.slow,easing:E.inn,fill:'forwards'}));
+   build(D.slow*.6);
+  }
+  nm.focus({preventScroll:true});
+  phase(done);
+ }
+ function swap(name){
+  if(state!=='open'||!name||name===cur)return;settle();cur=name;renderCards();setCrumb();
+  const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.tmx-row');
+  if(f){const nf=cards.querySelector(`.tmx-row[data-n="${CSS.escape(name)}"]`);nf&&nf.focus({preventScroll:true})}
+  row=teamList.querySelector(`.mem[data-n="${CSS.escape(name)}"]`);
+  if(RM()){renderBody();A(body,[{opacity:0},{opacity:1}],{duration:120,easing:'linear'});phase(()=>{});return}
+  const out=A(body,[{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-12px)'}],{duration:D.instant,easing:E.inn,fill:'forwards'});
+  const my=tok;
+  out.finished.then(()=>{if(my!==tok)return;live=live.filter(a=>a!==out);renderBody();out.cancel();
+   A(body,[{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'none'}],{duration:D.base,easing:E.out,fill:'backwards'});phase(()=>{})},()=>{});
+  fin=()=>{renderBody()};
+ }
+ function close(){
+  if(state!=='open')return;settle();state='closed';
+  const r=row,after=()=>{ipad.classList.remove('tmx-open','tmx-closing');if(wide()){ipad.scrollLeft=0;ipad.scrollTop=0}crumb.innerHTML='';cur=null;if(r&&document.contains(r))r.focus({preventScroll:true})};
+  ipad.classList.remove('tmx-on');ipad.classList.add('tmx-closing');root.classList.remove('tmx-lock');
+  shelve(false);
+  if(RM()){A(ov,[{opacity:1},{opacity:0}],{duration:120,easing:'linear',fill:'forwards'});phase(after);if(r)r.focus({preventScroll:true});return}
+  const {team,mcol,wn,main,hdr}=parts();
+  A(crumb,[{opacity:1},{opacity:0}],{duration:D.base*.7,easing:E.inn,fill:'forwards'});
+  if(wide()){
+   const dx=team.offsetLeft-list.offsetLeft,W=D.slow*.15;
+   A(pane,[{transform:'none',opacity:1},{transform:'translateX(48px)',opacity:0}],{duration:D.slow*.7,easing:E.inn,fill:'forwards'});
+   A(list,[{transform:'none',opacity:1},{transform:`translateX(${dx}px)`,opacity:0}],{duration:D.slow,delay:W,easing:E.io,fill:'forwards'});
+   A(team,[{transform:`translateX(${-dx}px)`,opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:W,easing:E.io,fill:'backwards'});
+   const t0=W+D.sm*1.5;
+   A(mcol,[{transform:'translateX(-96px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:t0,easing:E.out,fill:'backwards'});
+   const tiles=[...document.querySelectorAll('#grid .tile')],lefts=[...new Set(tiles.map(t=>t.offsetLeft))].sort((a,b)=>a-b),tops=[...new Set(tiles.map(t=>t.offsetTop))].sort((a,b)=>a-b);
+   tiles.forEach(t=>{const i=Math.min(5,lefts.indexOf(t.offsetLeft)+tops.indexOf(t.offsetTop));A(t,[{transform:'translateX(-24px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:t0+D.xs*2+i*D.xs*1.5,easing:E.out,fill:'backwards'})});
+   const wp=[wn.querySelector('.tlh'),...wn.querySelectorAll('.tlr li')].filter(Boolean);
+   wp.forEach((el,i)=>A(el,[{transform:'translateX(-48px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:t0+D.sm+Math.min(i,5)*D.sm*.8,easing:E.out,fill:'backwards'}));
+  }else{
+   A(ov,[{transform:'none'},{transform:'translateX(100%)'}],{duration:D.slow*.7,easing:E.inn,fill:'forwards'});
+   [hdr,main,wn].forEach(el=>A(el,[{transform:'translateX(-64px)',opacity:0},{transform:'none',opacity:1}],{duration:D.slow,delay:D.slow*.15,easing:E.out,fill:'backwards'}));
+  }
+  if(r)r.focus({preventScroll:true});
+  phase(after);
+ }
+ // ---- accordion ----
+ function toggle(i){const its=[...body.querySelectorAll('.tmx-it')];const next=openIdx===i?-1:i;openIdx=next;
+  its.forEach((it,j)=>{const on=j===next;it.classList.toggle('on',on);it.querySelector('.tmx-ab').setAttribute('aria-expanded',String(on))})}
+ // ---- events ----
+ teamList.addEventListener('click',e=>{const m=e.target.closest('.mem');if(m)open(m.dataset.n,m)});
+ teamList.addEventListener('keydown',e=>{const m=e.target.closest('.mem');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(m.dataset.n,m)}});
+ cards.addEventListener('click',e=>{const c=e.target.closest('.tmx-row');if(c)swap(c.dataset.n)});cards.addEventListener('keydown',e=>{const c=e.target.closest('.tmx-row');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();swap(c.dataset.n)}});
+ body.addEventListener('click',e=>{const b=e.target.closest('.tmx-ab');if(b){toggle(+b.closest('.tmx-it').dataset.i);return}});
+ body.addEventListener('input',e=>{const ta=e.target.closest('textarea');if(!ta||!cur)return;const n=NOTES[cur]||(NOTES[cur]={});(n[ta.dataset.i]||(n[ta.dataset.i]={}))[ta.dataset.f]=ta.value});
+ ov.querySelector('.tmx-x').addEventListener('click',close);
+ ov.querySelector('.tmx-back').addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state==='open'){e.preventDefault();close()}});
+ // "Daily Briefing" crumb closes the team view instead of reloading while it is open
+ addEventListener('click',e=>{if(state==='open'&&e.target.closest&&e.target.closest('header .brand')){e.preventDefault();e.stopPropagation();close()}},true);
+ addEventListener('resize',()=>{if(state==='open'){setTop();root.classList.toggle('tmx-lock',!wide()&&ipad.classList.contains('tmx-on'))}});
+ window.teamView={open:n=>open(n),close,swap,get state(){return state},get current(){return cur}};
 })();
 </script></body></html>
