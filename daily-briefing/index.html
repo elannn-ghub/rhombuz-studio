@@ -544,9 +544,9 @@ html.fluid .wn.tl{margin-top:40px!important;margin-bottom:32px!important}
 
 /* === Motion system === (dashboard-motion-system skill; remove this block + the matching script to strip all motion) */
 :root{
-  --dur-instant:90ms;--dur-fast:140ms;--dur-base:220ms;--dur-slow:360ms;--dur-slower:520ms;
-  --ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--ease-spring:cubic-bezier(.34,1.4,.64,1);
-  --stagger-xs:30ms;--stagger-sm:50ms;--stagger-md:80ms;
+  --dur-instant:130ms;--dur-fast:220ms;--dur-base:340ms;--dur-slow:560ms;--dur-slower:820ms;
+  --ease-out:cubic-bezier(.22,.61,.36,1);--ease-in:cubic-bezier(.55,0,.75,.4);--ease-in-out:cubic-bezier(.45,0,.25,1);--ease-spring:cubic-bezier(.34,1.4,.64,1);
+  --stagger-xs:45ms;--stagger-sm:75ms;--stagger-md:120ms;
   --rise-sm:6px;--rise-md:12px;--scale-press:.97;--scale-hover:1.01;
   --elev-0:0 0 0 rgba(0,0,0,0);
   --elev-1:0 1px 2px rgba(20,20,40,.06),0 2px 8px rgba(20,20,40,.05);
@@ -736,7 +736,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261203012759';
+window.BUILD='20261203013424';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -822,7 +822,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
     [].slice.call(document.querySelectorAll('#team .mem')).forEach(function(m,i){m.style.setProperty('--i',Math.min(i,8));
       var b=m.querySelector('.sbox b');if(b&&b.firstChild&&b.firstChild.nodeType===3)tween(b.firstChild,'0',b.firstChild.nodeValue,D.slower,360+Math.min(i,8)*D.sm+60,jobs)});
     [].slice.call(document.querySelectorAll('.tlr li')).forEach(function(li,i){li.style.setProperty('--i',Math.min(i,6))});
-    setTimeout(finish,1500);
+    setTimeout(finish,2400);
   }
 
   // ---- Grid re-renders (place()): never replay the load; hold the open card's entrance on bar re-select ----
