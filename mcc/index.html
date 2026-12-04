@@ -9160,7 +9160,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204202151';
+window.RB_BUILD='20261204203035';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9846,10 +9846,33 @@ window.RB_BUILD='20261204202151';
 })();
 </script>
 <script id="rb-modal-in">
-/* MCC popups (Coach / Kudos, Who's using MCC): the content stacks in after the card rises, 45ms apart, as Daily Briefing's detail views */
-(function(){var h=document.getElementById('mhost');if(!h)return;var was=false;
-new MutationObserver(function(){var on=h.classList.contains('on');if(on&&!was){requestAnimationFrame(function(){var m=h.querySelector('.modal');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var items=[];[].slice.call(m.children).forEach(function(k){if(!k.offsetParent||k.matches('.xb'))return;if(k.matches('.cm-data'))[].slice.call(k.children).forEach(function(c){if(c.offsetParent)items.push(c)});else items.push(k);});
-items.slice(0,16).forEach(function(k,i){k.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:520,delay:200+i*90,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});});});}was=on;}).observe(h,{attributes:true,attributeFilter:['class']});})();
+/* MCC popups (Coach / Kudos, Who's using MCC).
+   Open: the card slides up 48px and fades in (620ms / 420ms, ease-out), then each item stacks in 90ms apart (fade + rise 16px).
+   Close: the card just fades out and slides down (CSS, 380ms). */
+function rbMItems(m){var items=[];[].slice.call(m.children).forEach(function(k){if(!k.offsetParent||k.matches('.xb'))return;if(k.matches('.cm-data'))[].slice.call(k.children).forEach(function(c){if(c.offsetParent)items.push(c)});else items.push(k);});return items.slice(0,16);}
+(function(){var h=document.getElementById('mhost');if(!h)return;var was=false,RM=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches};
+new MutationObserver(function(){var on=h.classList.contains('on');
+ if(on&&!was){var m0=h.querySelector('.modal');if(m0){m0.getAnimations().forEach(function(a){a.cancel()});if(RM())m0.animate([{opacity:0},{opacity:1}],{duration:120});else{m0.animate([{transform:'translateY(48px)'},{transform:'none'}],{duration:620,easing:'cubic-bezier(.22,.61,.36,1)'});m0.animate([{opacity:0},{opacity:1}],{duration:420,easing:'cubic-bezier(.22,.61,.36,1)'});}}
+ requestAnimationFrame(function(){var m=h.querySelector('.modal');if(!m||RM())return;
+  rbMItems(m).forEach(function(k,i){k.getAnimations().forEach(function(a){a.cancel()});k.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:520,delay:200+i*90,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});});});} 
+ was=on;}).observe(h,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script id="rb-modal-resize">
+/* Coach <-> Kudos (and any repaint of the Coach popup): no jump.
+   Type switch: current items fade out (160ms), content swaps, the card resizes smoothly from its centre (up and down, 520ms),
+   and the new items stack in 45ms apart. Metric / store changes: resize + soft fade of the items, no fade-out step. */
+(function(){if(typeof paintCM!=='function')return;var orig=paintCM,lastType=null,busy=false,E='cubic-bezier(.45,0,.25,1)',EO='cubic-bezier(.22,.61,.36,1)';
+function RM(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
+function run(swap){var m=document.querySelector('#mhost.on .modal');if(!m||RM()){orig();return;}
+ var h0=m.offsetHeight;orig();var h1=m.offsetHeight;
+ m.getAnimations().forEach(function(a){if(a.effect&&a.effect.getKeyframes().some(function(k){return 'height' in k}))a.cancel()});
+ if(Math.abs(h1-h0)>1){m.style.overflow='hidden';var a=m.animate([{height:h0+'px'},{height:h1+'px'}],{duration:520,easing:E});a.onfinish=a.oncancel=function(){m.style.overflow=''};}
+ rbMItems(m).forEach(function(k,i){if(!swap&&i<4)return;k.getAnimations().forEach(function(x){x.cancel()});k.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,delay:(swap?60:0)+i*45,easing:EO,fill:'backwards'});});}
+window.paintCM=paintCM=function(){var first=lastType===null,t=(typeof CM!=='undefined'&&CM)?CM.type:null,m=document.querySelector('#mhost.on .modal'),swap=m&&lastType&&t!==lastType;lastType=t;if(first){orig();return;}
+ if(swap&&!RM()&&!busy){busy=true;var its=rbMItems(m).slice(3);var anims=its.map(function(k){k.getAnimations().forEach(function(x){x.cancel()});return k.animate([{opacity:1},{opacity:0}],{duration:160,easing:'cubic-bezier(.55,0,.75,.4)',fill:'forwards'})});
+  setTimeout(function(){busy=false;anims.forEach(function(x){x.cancel()});if(typeof CM!=='undefined'&&CM)run(true);},160);return;}
+ if(busy)return;run(false);};
+new MutationObserver(function(){if(!document.getElementById('mhost').classList.contains('on'))lastType=null;}).observe(document.getElementById('mhost'),{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body></html>
