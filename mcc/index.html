@@ -9150,7 +9150,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204173218';
+window.RB_BUILD='20261204175743';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9649,5 +9649,38 @@ window.RB_BUILD='20261204173218';
 
 /* accordions: softer and slower on an ease-out, 620ms cubic-bezier(.22,.61,.36,1); content fades in 420ms after 120ms, out 240ms
    (Elan, Dec 4: "Apply ease out and reduce the speed make it more soft and smooth") */
+/* game plan step numbers: soft grey tiles instead of solid black (Elan, Dec 4: "Change the color of 1 2 3, the black is standing out") */
+#device#device#device #app #svhost :is([data-sk="k1018"],[data-sk^="k1025_"]){background:#f0eef2!important;color:#3a3742!important;font-weight:500!important}
+
+/* ---------- Store page: Nexus style (as the metric drawer, app menu and side panels) ----------
+   light TeleNeo headline, numbered sections (01/), line-divided stat strips, rows on hairlines with no boxes
+   (Elan, Dec 4: "Apply nexus design style system") */
+#device#device#device #app #svhost .sv-sp .sv-sphdr h1{font-weight:400!important;font-size:34px!important;line-height:38px!important;letter-spacing:-.8px!important}
+#device#device#device #app #svhost .sv-sp .sv-left{counter-reset:spl}
+#device#device#device #app #svhost .sv-sp .sv-right{counter-reset:spr}
+#device#device#device #app #svhost .sv-sp .sv-left > div{counter-increment:spl}
+#device#device#device #app #svhost .sv-sp .sv-right > *{counter-increment:spr}
+#device#device#device #app #svhost .sv-sp :is(.sv-left h2,.sv-right h2,[data-sk="k981"]){font-weight:400!important;font-size:20px!important;line-height:26px!important;letter-spacing:-.3px!important;color:#3a3742!important;display:inline-flex!important;align-items:baseline!important}
+#device#device#device #app #svhost .sv-sp .sv-left h2::before{content:counter(spl,decimal-leading-zero) "/";font:400 12px Inter,sans-serif;color:#a7a4ad;width:34px;flex:none;letter-spacing:0}
+#device#device#device #app #svhost .sv-sp :is(.sv-right h2,[data-sk="k981"])::before{content:counter(spr,decimal-leading-zero) "/";font:400 12px Inter,sans-serif;color:#a7a4ad;width:34px;flex:none;letter-spacing:0}
+/* Snapshot: a line-divided stat strip */
+#device#device#device #app #svhost .sv-sp .sv-snapl{border-top:1px solid #cfcdd6!important;border-bottom:1px solid #cfcdd6!important;padding:18px 0!important}
+#device#device#device #app #svhost .sv-sp .sv-ftiles{gap:0!important}
+#device#device#device #app #svhost .sv-sp .sv-ftile{border-left:1px solid #cfcdd6!important;border-radius:0!important;padding:4px 0 4px 20px!important;background:transparent!important}
+/* People stats: same strip, no boxes */
+#device#device#device #app #svhost .sv-sp :is([data-sk="k890"],[data-sk="k893"],[data-sk="k896"],[data-sk="k902"]){background:transparent!important;border:0!important;border-left:1px solid #cfcdd6!important;border-radius:0!important;padding:4px 16px!important}
+#device#device#device #app #svhost .sv-sp [data-sk="k890"]{border-left:0!important;padding-left:0!important}
+/* rows (people, store metrics): hairlines, no boxes, soft tint on hover */
+#device#device#device #app #svhost .sv-sp :is(button[data-sk^="k916_"],button[data-sk^="k956_"]){background:transparent!important;border:0!important;border-bottom:1px solid #cfcdd6!important;border-radius:0!important;margin:0!important;transition:background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
+@media (hover:hover){#device#device#device #app #svhost .sv-sp :is(button[data-sk^="k916_"],button[data-sk^="k956_"]):hover{background:rgba(214,40,40,.06)!important}}
+#device#device#device #app #svhost .sv-sp :is([data-sk="k886"],[data-sk="k955"]){gap:0!important}
+/* game plan: 01/ index instead of number tiles, steps on hairlines */
+#device#device#device #app #svhost .sv-sp [data-sk="k970"]{counter-reset:gp}
+#device#device#device #app #svhost :is([data-sk="k1018"],[data-sk^="k1025_"]){counter-increment:gp;background:transparent!important;font-size:0!important;width:34px!important;justify-content:flex-start!important;align-self:flex-start!important;margin-top:22px!important}
+#device#device#device #app #svhost :is([data-sk="k1018"],[data-sk^="k1025_"])::before{content:counter(gp,decimal-leading-zero) "/";font:400 12px Inter,sans-serif;color:#a7a4ad}
+#device#device#device #app #svhost .sv-sp :is([data-sk="k1021"],[data-sk^="k1028_"]){font-weight:400!important;color:#3a3742!important}
+/* the Next visit card leads the right column without a number; its sections count from 01/ */
+#device#device#device #app #svhost .sv-sp .sv-right > [data-sk="k970"]{counter-increment:none}
+#device#device#device #app #svhost .sv-sp [data-sk="k981"]::before{content:none!important}
 </style>
 </body></html>
