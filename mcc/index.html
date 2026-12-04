@@ -9130,7 +9130,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204000819';
+window.RB_BUILD='20261204001739';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9184,6 +9184,7 @@ window.RB_BUILD='20261204000819';
 <style id="rb-recog2">/* Badge icons: no ring; Recognize now store names weight 500 */ #device #app .bd-ic:is(*,.z.z.z.z.z){border:0!important} #device #app :is(.rp-row b,.co-who>div>b,.co-strip .v>b,.bd-tt>h4):is(*,.z.z.z.z){font-weight:500!important;font-size:18px!important}</style>
 <style id="rb-tltot">/* Contribution timeline totals: values in TeleNeo, 24px */ #device #app .tl-tot dd b:is(*,.z.z.z.z){font-family:TN,"MCC TeleNeo","TeleNeo Office",TeleNeo,Inter,system-ui,sans-serif!important;font-size:24px!important}</style>
 <style id="rb-tmnm">/* My Team / My Peers row names: TeleNeo 20px, weight 500 */ #device #app .tm-nm b:is(*,.z.z.z.z){font-family:TN,"MCC TeleNeo","TeleNeo Office",TeleNeo,Inter,system-ui,sans-serif!important;font-size:20px!important;font-weight:500!important;line-height:1.2}</style>
+<style id="rb-psec">/* Metric drawer section titles: no 01/ numbering, weight 500 */ #device #app #panel .p-h h6:is(*,.z.z.z.z)::before{content:none!important;display:none!important} #device #app #panel .p-h h6:is(*,.z.z.z.z){font-weight:500!important;font-size:28px!important;letter-spacing:-.3px;line-height:1.15}</style>
 <style id="rb-motion-css">
 /* === Motion system (dashboard-motion-system): fills the gaps only; remove this block and #rb-motion to undo === */
 /* focus ring for controls that had none (low specificity: existing focus styles win) */
@@ -9230,6 +9231,47 @@ window.RB_BUILD='20261204000819';
  function scanCharts(){var list=app.querySelectorAll('#panel.on .p-sec svg, .co-card svg');list.forEach(function(s){if(s.__rbSeen)return;var w=s.getBoundingClientRect().width;if(!w)return; /* hidden: look again once shown */ s.__rbSeen=1;if(w<120)return;if(io)io.observe(s);else drawIn(s)})}
  var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;countUp();scanCharts()})}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  countUp();scanCharts();
+})();
+</script>
+<style id="rb-cmx-css">
+/* Coach next: metric list expands inline inside the card (accordion), instead of a floating menu */
+#device #app .co-mlist{overflow:hidden;flex:1 0 100%;width:100%;order:99}
+#device #app .co-next:has(.co-mlist){flex-wrap:wrap}
+#device #app .co-mlist-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));column-gap:24px;padding:8px 0 4px}
+#device #app .co-mlist button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 4px;border:0;border-top:1px solid #E6E4EA;background:transparent;text-align:left;font:inherit;color:var(--ink,#1f1d24);cursor:pointer;border-radius:0!important}
+#device #app .co-mlist button .mi{display:flex;align-items:center;gap:8px;font-size:15px}
+#device #app .co-mlist button[aria-checked="true"] .mi{color:var(--rb-magenta,#E20074);font-weight:500}
+@media (hover:hover){#device #app .co-mlist button:hover{background:rgba(226,0,116,.04)}}
+#device #app .co-msel svg{transition:transform 440ms cubic-bezier(.32,.72,0,1)}
+#device #app .co-msel[aria-expanded="true"] svg{transform:rotate(180deg)}
+</style>
+<script id="rb-cmx">
+(function(){
+ var app=document.getElementById('app');if(!app)return;
+ var RM=matchMedia('(prefers-reduced-motion: reduce)'),D=440,E='cubic-bezier(.32,.72,0,1)';
+ function panel(){return app.querySelector('#sec-coach .co-mlist')}
+ function build(btn){
+  var ck=typeof coachMetric==='function'?coachMetric():null,fk=(CARDS.find(function(c){return c.focus})||{}).k;
+  var html=CARDS.map(function(c,i){return '<button role="menuitemradio" aria-checked="'+(c.k===ck)+'" data-rbpick="'+c.k+'"><span class="mi">'+COLS[i]+(c.k===fk?'<span class="tag focus">Focus first</span>':'')+'</span><b class="num" style="color:'+status(c.pct)+'">'+fp(c.pct)+'%</b></button>'}).join('');
+  var p=document.createElement('div');p.className='co-mlist';p.id='co-mlist';p.setAttribute('role','menu');p.innerHTML='<div class="co-mlist-in">'+html+'</div>';
+  var card=btn.closest('.co-next')||btn.parentElement;card.appendChild(p);btn.setAttribute('aria-controls','co-mlist');return p}
+ function open(btn){var p=panel()||build(btn);btn.setAttribute('aria-expanded','true');p.hidden=false;var h=p.scrollHeight;
+  if(RM.matches)return;p.animate([{height:'0px'},{height:h+'px'}],{duration:D,easing:E});
+  p.firstChild.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:320,delay:90,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'})}
+ function close(btn,then){var p=panel();btn&&btn.setAttribute('aria-expanded','false');if(!p){then&&then();return}
+  var done=function(){p.remove();then&&then()};if(RM.matches){done();return}
+  var h=p.getBoundingClientRect().height;p.firstChild.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-in',fill:'forwards'});
+  p.animate([{height:h+'px'},{height:'0px'}],{duration:D,easing:E,fill:'forwards'}).onfinish=done}
+ app.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-act="cmetric"]');
+  if(b&&app.contains(b)){e.preventDefault();e.stopImmediatePropagation();if(typeof closeMenu==='function')closeMenu(false);
+   if(panel()&&b.getAttribute('aria-expanded')==='true')close(b);else open(b);return}
+  var it=e.target.closest&&e.target.closest('[data-rbpick]');
+  if(it&&app.contains(it)){e.preventDefault();e.stopImmediatePropagation();var k=it.getAttribute('data-rbpick'),btn=app.querySelector('#sec-coach [data-act="cmetric"]');
+   app.querySelectorAll('.co-mlist [data-rbpick]').forEach(function(x){x.setAttribute('aria-checked',String(x===it))});
+   close(btn,function(){var t=document.createElement('button');t.dataset.act='cpick';t.dataset.k=k;t.hidden=true;app.appendChild(t);try{act(t)}finally{t.remove()}})}
+ },true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel()){var b=app.querySelector('#sec-coach [data-act="cmetric"]');close(b);b&&b.focus()}},true);
 })();
 </script>
 </body></html>
