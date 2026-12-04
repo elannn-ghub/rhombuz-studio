@@ -980,7 +980,7 @@ html:not(.fluid) .ipad:not(.fm) main .team,html.fluid .ipad main .team,html .ipa
 .dbsw-i{counter-increment:dbsw;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:start;min-height:56px;box-sizing:border-box;padding:14px 18px 14px 16px;border:0;border-bottom:var(--hair,1px) solid var(--line,#cfcdd6);margin:0;text-decoration:none;color:inherit;background:transparent;width:100%;text-align:left;font:inherit;cursor:pointer;transition:background-color 320ms var(--ease-out)}
 .dbsw-i::before{content:counter(dbsw,decimal-leading-zero) "/";font:400 12px Inter,sans-serif;color:#a7a4ad;margin-top:5px}
 .dbsw-i .dbsw-tx{display:flex;flex-direction:column;gap:2px;align-self:center;min-width:0}
-.dbsw-i b{font:400 18px/1.2 TN,Inter,sans-serif;letter-spacing:-.3px;color:#3a3742}
+.dbsw-i b{font:400 20px/1.2 TN,Inter,sans-serif;letter-spacing:-.3px;color:#3a3742}
 .dbsw-i small{font:400 12px Inter,sans-serif;color:#6b6875}
 .dbsw-i .dbsw-soon{align-self:center;margin-left:12px;font:600 11px Inter,sans-serif;letter-spacing:.66px;text-transform:uppercase;color:#8b8795}
 @media (hover:hover){.dbsw-i:not(.cur):hover{background:rgba(214,40,40,.06)}}
@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261204004705';
+window.BUILD='20261204074914';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
