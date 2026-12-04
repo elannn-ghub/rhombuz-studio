@@ -9150,7 +9150,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204165932';
+window.RB_BUILD='20261204172403';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9631,5 +9631,15 @@ window.RB_BUILD='20261204165932';
 /* close icons: the X has rounded ends and joins everywhere, on a round disc (Elan, Dec 4: "Change the close icon as rounded edges") */
 #device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]){border-radius:50%!important}
 #device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]) svg :is(path,line,polyline){stroke-linecap:round!important;stroke-linejoin:round!important;stroke-width:2.2px!important}
+/* people avatars are circles, as the profile avatar in the top bar (Elan, Dec 4: "Change the profile as rounded circle") */
+#device#device#device #app #svhost :is([data-sk^="k878_"],[data-sk^="k917_"]){border-radius:50%!important}
+/* Store page accordions (Snapshot, People, Store Metrics): one smooth height move on the house accordion curve.
+   A height:auto!important rule blocked the kit's height tween, so the card jumped open and snapped shut (the flicker).
+   The panel now eases its grid row (440ms cubic-bezier(.32,.72,0,1)); the kit's content fade (in 320ms after 90ms, out 180ms) is kept
+   (Elan, Dec 4: "Check the accordion animation, getting flicker ... reuse the effects which is already built") */
+#device#device#device #app #svhost .sv-sp .sv-left > div > div:nth-child(2){grid-template-rows:minmax(0,0fr)!important;transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),margin-top 440ms cubic-bezier(.32,.72,0,1),opacity 180ms cubic-bezier(.4,0,1,1),visibility 0s linear 440ms!important}
+#device#device#device #app #svhost .sv-sp .sv-left > div:has(>button[aria-expanded="true"]) > div:nth-child(2){grid-template-rows:minmax(0,1fr)!important;transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),margin-top 440ms cubic-bezier(.32,.72,0,1),opacity 320ms cubic-bezier(.22,.61,.36,1) 90ms,visibility 0s!important}
+#device#device#device #app #svhost .sv-sp .sv-left > div{transition:padding 440ms cubic-bezier(.32,.72,0,1),background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app #svhost .sv-sp .sv-left > div > button svg{transition:transform 440ms cubic-bezier(.32,.72,0,1)!important}
 </style>
 </body></html>
