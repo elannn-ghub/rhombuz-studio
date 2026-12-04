@@ -9150,7 +9150,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204172403';
+window.RB_BUILD='20261204172727';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9641,5 +9641,9 @@ window.RB_BUILD='20261204172403';
 #device#device#device #app #svhost .sv-sp .sv-left > div:has(>button[aria-expanded="true"]) > div:nth-child(2){grid-template-rows:minmax(0,1fr)!important;transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),margin-top 440ms cubic-bezier(.32,.72,0,1),opacity 320ms cubic-bezier(.22,.61,.36,1) 90ms,visibility 0s!important}
 #device#device#device #app #svhost .sv-sp .sv-left > div{transition:padding 440ms cubic-bezier(.32,.72,0,1),background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
 #device#device#device #app #svhost .sv-sp .sv-left > div > button svg{transition:transform 440ms cubic-bezier(.32,.72,0,1)!important}
+/* store page: no Back crumb, the round close button is the way out (Elan, Dec 4: "Remove the back button option") */
+#device#device#device #app #svhost .sv-sp .sv-crumb{display:none!important}
+/* store page close: a black rounded square (4px corners, the house corner) instead of the circle (Elan, Dec 4: "rounded edges" / "I dont see any changes here") */
+#device#device#device #app #svhost .sv-sp .sv-sphdr button[aria-label="Close store page"]{border-radius:4px!important}
 </style>
 </body></html>
