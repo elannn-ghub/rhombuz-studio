@@ -1051,7 +1051,7 @@ function tile(m,k){const[v,top]=[m[1],m[2]],ok=v>=100,gap=100-v,on=k===open,foc=
 const SLOTS=[[1,1],[1,2],[1,3],[2,1],[2,3],[3,1],[3,2],[3,3]];
 function place(){const fm=open>=0;document.querySelector('.ipad').classList.toggle('fm',fm);grid.classList.toggle('open',false);grid.innerHTML=M.map(tile).join('');
  document.getElementById('crumb').innerHTML=fm?'/ <b>'+M[open][0]+'</b>':'';
- if(fm){const orow=Math.floor(open/3),ocol=open%3;grid.style.setProperty('--r1',orow===0?'2.2fr':'1fr');grid.style.setProperty('--r2',orow===1?'2.2fr':'1fr');grid.style.setProperty('--r3',orow===2?'2.2fr':'1fr');grid.querySelectorAll('.tile').forEach(t=>{const k=+t.dataset.k,r=Math.floor(k/3)+1,c=k%3;let a,w;if(r-1!==orow){a=c*8+1;w=8}else{const W=[5,5,5];W[ocol]=14;a=1+W.slice(0,c).reduce((x,y)=>x+y,0);w=W[c]}t.style.gridRow=String(r);t.style.gridColumn=a+' / span '+w;})}}
+ if(fm){const orow=Math.floor(open/3),ocol=open%3;grid.style.setProperty('--r1',orow===0?'2.8fr':'1fr');grid.style.setProperty('--r2',orow===1?'2.8fr':'1fr');grid.style.setProperty('--r3',orow===2?'2.8fr':'1fr');grid.querySelectorAll('.tile').forEach(t=>{const k=+t.dataset.k,r=Math.floor(k/3)+1,c=k%3;let a,w;if(r-1!==orow){a=c*8+1;w=8}else{const W=[5,5,5];W[ocol]=14;a=1+W.slice(0,c).reduce((x,y)=>x+y,0);w=W[c]}t.style.gridRow=String(r);t.style.gridColumn=a+' / span '+w;})}}
 function go(k){if(window.goHook&&!window.__inGo){return window.goHook(k,open,kk=>{window.__inGo=1;try{go(kk)}finally{window.__inGo=0}})}const run=()=>{open=k;sel=11;place();const f=grid.querySelector(`[data-k="${k<0?prev:k}"]`);f&&f.focus({preventScroll:true})};const prev=open;
  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(run);else run()}
 grid.addEventListener('click',e=>{const b=e.target.closest('.bc');if(b){sel=+b.dataset.j;place();return}const t=e.target.closest('.tile');if(!t)return;const k=+t.dataset.k;if(k===open){if(e.target.closest('.hd'))go(-1);return}go(k)});
@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261204123621';
+window.BUILD='20261204124515';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1079,7 +1079,7 @@ function open(name){
   const ok=t[1]>=100,pos=t[6][0]==='+',d=t[6].replace('-','−').replace('+','');
   const first=name.split(' ')[0];
   sh.innerHTML=`<div class="sh-body">
-   <div class="sh-hd sk" data-build><div class="sh-av">${ini(name)}</div><div><h3>${name}</h3><p>${t[3]} · ${stat[t[2]]}</p></div><button class="sh-x" aria-label="Close">✕</button></div>
+   <div class="sh-hd sk" data-build><div class="sh-av">${ini(name)}</div><div><h3>${name}</h3><p>${t[3]} · ${stat[t[2]]}</p></div><button class="sh-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
    <div class="sh-card sk" data-build><div class="sh-tile ${ok?'g':'r'}"><div><b>${t[1]}%</b><small>Score</small></div></div>
      <dl class="sh-rows"><dt>Today</dt><dd>${t[4].replace('Break: ','Break ')}</dd><dt>Weakest</dt><dd>${t[5]} <span style="color:${pos?'#2f8a14':'#d62828'}">${pos?'▲':'▼'} ${d}</span></dd><dt>Store goal</dt><dd>Accessory Rev per Phone, 34 pts to go</dd></dl></div>
    <div class="sh-sec sk" data-build>Today’s focus</div>
@@ -1467,5 +1467,9 @@ html body #grid .tile.on .row>.pace{margin:0 auto 0 20px!important;align-self:fl
 @media (max-width:599px){html body #grid .tile.on .row>.pace{order:3!important;flex-basis:100%!important;margin:8px 0 0!important}}
 /* Team title in the What's Next / Store Metrics style: TeleNeo 24/400, 1.1 line, -0.4px (Elan, Dec 4) */
 html body #fit .ipad main .team .th h2,html body #fit .ipad main .team .th h2 span,html body #tmx .tmx-list .tmx-th h2,html body #tmx .tmx-list .tmx-th h2 span{font-family:TN,Inter,sans-serif!important;font-size:24px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:-.4px!important}
+/* Every close button is the round black one (menu, member detail): expanded-tile close and person-sheet close now match (Elan, Dec 4) */
+html body #hx.hx,html body .sh-x{width:36px!important;height:36px!important;border:0!important;border-radius:50%!important;background:#1f1d24!important;color:#fff!important;box-shadow:none!important}
+html body #hx.hx svg{width:14px!important;height:14px!important}
+@media (hover:hover){html body #hx.hx:hover,html body .sh-x:hover{background:#3a3742!important;box-shadow:none!important}}
 </style>
 </body></html>
