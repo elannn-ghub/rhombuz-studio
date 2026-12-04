@@ -1012,7 +1012,7 @@ if(/[?&](updated|refreshed)=1/.test(q)){
 <aside class="dbsw" id="dbsw" role="dialog" aria-modal="true" aria-labelledby="dbsw-t" inert>
  <div class="dbsw-h"><h3 id="dbsw-t">Retail Command Center</h3><button type="button" class="dbsw-x" id="dbswx" aria-label="Close apps"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
  <nav class="dbsw-list" aria-label="Apps">
-  <a class="dbsw-i" href="../mcc/#mcc"><span class="dbsw-tx"><b>MCC</b><small>3 of 9 at target</small></span></a>
+  <a class="dbsw-i" href="../mcc/#mcc"><span class="dbsw-tx"><b>Scorecard</b><small>3 of 9 at target</small></span></a>
   <a class="dbsw-i" href="../mcc/#visits"><span class="dbsw-tx"><b>Store Visits</b><small>Plan and log store visits</small></span></a>
   <a class="dbsw-i cur" aria-current="page" href="./"><span class="dbsw-tx"><b>Daily Briefing</b><small>Store metrics, team and what’s next</small></span></a>
   <button type="button" class="dbsw-i" data-soon="Diagnostics"><span class="dbsw-tx"><b>Diagnostics</b><small>Growth, Revenue, Experience</small></span><span class="dbsw-soon">Soon</span></button>
@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261204204423';
+window.BUILD='20261204215757';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>

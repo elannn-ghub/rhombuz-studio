@@ -3586,8 +3586,8 @@ const APPS=[['MCC','appmcc',0],['Store Visits','appsvg','Plan and log store visi
 /* the client's drawer: header, then the apps (MCC current and tinted, the rest "Soon"), a break, then Bookmarks and Custom Apps */
 function renderSwitcher(){const at=CARDS.filter(c=>c.pct>=100).length, svgCur=curPage==='visits'||curPage==='visit', live={MCC:'mcc','Store Visits':'svg'};
   const row=(n,ic,sub,cur)=>{ if(n==='MCC'||n==='Store Visits') cur=(n==='Store Visits')===svgCur; const go=live[n];
-    if(n==='Daily Briefing') return `<a class="swi" href="${/github\.io$|^localhost$|rhombuz\.com$/.test(location.hostname)?'../daily-briefing/':'https://elannn-ghub.github.io/rhombuz-studio/daily-briefing/'}" data-sw-db="1"><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
-    return `<button class="swi${cur?' cur':''}" ${cur?'aria-current="page" data-sw-cur="1"':go?`data-sw-go="${go}"`:`data-soon="${n}"`}><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span>${cur||go?'':'<span class="soon-tag">Soon</span>'}</button>`; };
+    if(n==='Daily Briefing') return `<a class="swi" href="${/github\.io$|^localhost$|rhombuz\.com$/.test(location.hostname)?'../daily-briefing/':'https://elannn-ghub.github.io/rhombuz-studio/daily-briefing/'}" data-sw-db="1"><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n==='MCC'?'Scorecard':n}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
+    return `<button class="swi${cur?' cur':''}" ${cur?'aria-current="page" data-sw-cur="1"':go?`data-sw-go="${go}"`:`data-soon="${n}"`}><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n==='MCC'?'Scorecard':n}</b>${sub?`<small>${sub}</small>`:''}</span>${cur||go?'':'<span class="soon-tag">Soon</span>'}</button>`; };
   $('#switcher').innerHTML=`<div class="sw-h"><h3 id="sw-t">Retail Command Center</h3><button class="xb" id="swclose" aria-label="Close apps">${I(IC.x,16)}</button></div>
   <div class="sw-list">${APPS.map(([n,ic,sub],i)=>row(n,IC[ic],i?sub:`${at} of ${CARDS.length} at target`,!i)).join('')}</div>`;}
 const appEl=$('#app'), sw=$('#switcher'), appbtn=$('#appbtn');
@@ -9160,7 +9160,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204204423';
+window.RB_BUILD='20261204215757';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9873,6 +9873,33 @@ window.RB_BUILD='20261204204423';
 #device#device#device #app#app.dr-float #sec-drill .dr-head > .ctx > div > b{display:inline!important;font-size:13px!important;line-height:18px!important;font-family:var(--hs-ui)!important;color:#6b6875!important;white-space:nowrap!important}
 #device#device#device #app#app.dr-float #sec-drill .dr-head > .ctx > div + hr + div::before{content:" · ";color:#8b8795}
 }
+/* the slimming header must not trigger scroll anchoring: on tall headers (portrait, phones) the browser pulled the page back
+   above the stick point, the bar expanded again and the details never stayed visible (Elan, Dec 4: "Still I can't see the detail on the floating header") */
+#device#device#device #app.dr-page #scroll{overflow-anchor:none!important}
+
+/* ---------- progress bars are square everywhere, as in Daily Briefing (Elan, Dec 4: "Remove the rounded edge" on the Store Visits stores table) ---------- */
+#device#device#device #app :is(.pb-tr,.pb-tr i,.pbar,.pbar i,.pr-bar,.pr-bar *,.bd-p,.bd-p *,[data-sk="k681"],[data-sk^="k681_"],[data-sk^="k724_"],[data-sk^="k724_"] *,[data-sk^="k725_"]){border-radius:0!important}
+
+/* ---------- Visit guide document: Nexus style, no accordion (Elan, Dec 4: "Apply Nexus styles here, no accordion, but apply the styling")
+   numbered sections (01/ … matching the left nav), light TeleNeo titles, sections on hairlines, the two columns as line-divided lists, no grey boxes, no icon discs ---------- */
+#device#device#device #app #vg-doc > p:first-child{font-size:16px!important;line-height:24px!important;color:#5a5867!important;max-width:720px;margin-bottom:8px!important}
+#device#device#device #app #vg-doc > div:first-of-type{counter-reset:vgd;gap:0!important;display:block!important}
+#device#device#device #app #vg-doc > div > section{counter-increment:vgd;padding:28px 0 32px!important;margin:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+#device#device#device #app #vg-doc > div > section > div:first-child:has(> h2){display:flex!important;align-items:baseline!important;gap:0!important}
+#device#device#device #app #vg-doc > div > section > div:first-child > span{display:none!important}
+#device#device#device #app#app #vg-doc > div > section h2{font-family:var(--hs-tn)!important;font-size:24px!important;line-height:30px!important;font-weight:400!important;letter-spacing:-.4px!important;color:#1f1d24!important;display:flex!important;align-items:baseline!important;margin:0!important}
+#device#device#device #app #vg-doc > div > section h2::before{content:counter(vgd,decimal-leading-zero) "/";font:400 12px Inter,sans-serif;color:#a7a4ad;width:44px;flex:none;letter-spacing:0}
+#device#device#device #app #vg-doc > div > section > p{font-size:15px!important;line-height:23px!important;color:#3a3742!important;margin:10px 0 0 44px!important;max-width:760px}
+#device#device#device #app #vg-doc > div > section > div:last-child:not(:first-child){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:0 40px!important;margin:20px 0 0 44px!important}
+#device#device#device #app #vg-doc > div > section > div:last-child:not(:first-child) > div{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+/* eyebrow */
+#device#device#device #app #vg-doc > div > section > div:last-child > div > :first-child:not(ul):not(ol){font-family:var(--hs-ui)!important;font-size:11px!important;line-height:16px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#8b8795!important;padding-bottom:10px!important;margin:0!important;border-bottom:1px solid #1f1d24}
+/* list items as hairline rows, no bullets */
+#device#device#device #app #vg-doc > div > section > div:last-child > div :is(ul,ol){list-style:none!important;padding:0!important;margin:0!important}
+#device#device#device #app #vg-doc > div > section > div:last-child > div li{padding:12px 0!important;margin:0!important;border-bottom:1px solid #e3e1e7;font-size:15px!important;line-height:22px!important;color:#1f1d24!important}
+#device#device#device #app #vg-doc > div > section > div:last-child > div li::marker{content:none}
+/* square progress bars: stronger than the Store Visits 4px radius rule (still rounded on Elan's screen, Dec 4) */
+#device#device#device #app#app#app :is(.pb-tr,.pb-tr i,.pbar,.pbar i,.pr-bar,.pr-bar *,.bd-p,.bd-p *,[data-sk="k681"],[data-sk^="k681_"],[data-sk^="k724_"],[data-sk^="k724_"] *,[data-sk^="k725_"]){border-radius:0!important}
 </style>
 <script id="rb-wave">
 /* Hover text wave (from executive-dashboard-ui: waveHover): when the pointer enters a KPI card, the big number's
@@ -9902,6 +9929,24 @@ window.RB_BUILD='20261204204423';
       wave(c.querySelector(PAIRS[i][1])); return;
     }
   },true);
+})();
+</script>
+<script id="rb-pb-anim">
+/* metric tile bars (Elan, Dec 4: "Animate the values and bar sliding from left to right").
+   When a tile's bar first comes into view, after its card has landed: the fill grows from the left (900ms ease-out), the 100% and
+   District markers slide in from the left edge to their place with the fill, and the district value counts up. Runs once per bar. */
+(function(){if(!('IntersectionObserver' in window))return;var E='cubic-bezier(.22,.61,.36,1)',RM=matchMedia('(prefers-reduced-motion: reduce)');
+var born=new WeakMap();
+function cardDelay(pb){var c=pb.closest('.mc,.stk');if(!c)return 0;var d=parseFloat(getComputedStyle(c).animationDelay)||0;return d*(/ms/.test(getComputedStyle(c).animationDelay)?1:1000);}
+function run(pb){if(pb.__rbpb)return;pb.__rbpb=1;if(RM.matches)return;var t0=born.get(pb)||performance.now(),wait=Math.max(0,cardDelay(pb)-(performance.now()-t0))+380,D=900;
+ var fill=pb.querySelector('.pb-tr i');if(fill){fill.style.animation='none';fill.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:D,delay:wait,easing:E,fill:'backwards'});}
+ pb.querySelectorAll('.pb-t,.pb-m').forEach(function(m){var x=m.offsetLeft;m.animate([{transform:'translateX('+(-x)+'px)',opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:D,delay:wait,easing:E,fill:'backwards'});
+  var b=m.querySelector('em b');if(b){var txt=b.textContent,mm=txt.match(/^(-?\d+(?:\.\d+)?)(.*)$/);if(mm){var v=parseFloat(mm[1]),dec=(mm[1].split('.')[1]||'').length,suf=mm[2];b.textContent=(0).toFixed(dec)+suf;
+   setTimeout(function(){var s0=performance.now();(function f(n){var k=Math.min(1,(n-s0)/D),e=1-Math.pow(1-k,3);b.textContent=(v*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f);else b.textContent=txt;})(s0);},wait);}}});}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);run(e.target);}});},{threshold:.4});
+function add(n){if(n.nodeType!==1)return;if(n.matches&&n.matches('.pb')){born.set(n,performance.now());io.observe(n);}else if(n.querySelectorAll){var l=n.getElementsByClassName('pb');for(var i=0;i<l.length;i++){born.set(l[i],performance.now());io.observe(l[i]);}}}
+add(document.getElementById('app')||document.body);
+new MutationObserver(function(rs){rs.forEach(function(r){r.addedNodes.forEach(add);});}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
 })();
 </script>
 <script id="rb-modal-in">
