@@ -8597,6 +8597,12 @@ document.addEventListener('click',function(e){
 }
 
 </style>
+<script id="rb-drill-float">
+/* store / peer page: once the header scrolls under the top bar it stays as a slim floating bar with the minimum (name, actions, close) */
+(function(){var sc=document.getElementById('scroll'),app=document.getElementById('app');if(!sc||!app)return;var on=false,q=false;
+function upd(){q=false;var d=document.getElementById('sec-drill');var v=!!(d&&d.classList.contains('on')&&sc.scrollTop>90);if(v!==on){on=v;app.classList.toggle('dr-float',v);}}
+sc.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd);}},{passive:true});})();
+</script>
 <script id="rb-kit-js">
 /* === Rhombuz kit === motion + role tagging (Daily Briefing Dec 2026). Remove this block to undo. */
 /* Rhombuz iPad style kit: motion helpers (WAAPI). Needs tokens.css.
@@ -9150,7 +9156,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204192253';
+window.RB_BUILD='20261204192904';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9712,5 +9718,16 @@ window.RB_BUILD='20261204192253';
 #device#device#device #app #sec-drill .dr-head > .dr-x{grid-column:4!important;grid-row:1 / span 2!important}
 }
 @container app (min-width:1100px) and (max-width:1250px){#device#device#device #app #sec-drill .dr-head{column-gap:16px!important}}
+/* store / peer page: the header floats as a slim bar while scrolling (review: "Keep the minimal information as floating information while scrolling").
+   It sticks under the top bar, drops the role line and the Store · District · Data through details, and shrinks the name; actions and close stay. */
+#device#device#device #app #sec-drill .dr-head{position:sticky!important;top:0!important;z-index:5;transition:padding 320ms cubic-bezier(.22,.61,.36,1),background-color 320ms cubic-bezier(.22,.61,.36,1),box-shadow 320ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app.dr-float #sec-drill .dr-head{background:rgba(255,255,255,.96)!important;box-shadow:0 1px 0 #cfcdd6,0 6px 16px rgba(31,29,36,.06)!important;padding-top:10px!important;padding-bottom:10px!important;margin-left:-8px!important;margin-right:-8px!important;padding-left:24px!important;padding-right:24px!important}
+#device#device#device #app #sec-drill .dr-head > div:first-child > #h-drill{transition:font-size 320ms cubic-bezier(.22,.61,.36,1),line-height 320ms cubic-bezier(.22,.61,.36,1)}
+#device#device#device #app.dr-float #sec-drill .dr-head > div:first-child > #h-drill{font-size:20px!important;line-height:26px!important}
+#device#device#device #app #sec-drill .dr-head :is(.dr-sub,.ctx){transition:opacity 220ms ease}
+#device#device#device #app.dr-float #sec-drill .dr-head :is(.dr-sub,.ctx){display:none!important}
+#device#device#device #app.dr-float #sec-drill .dr-head > .dr-x{position:static!important}
+#device#device#device #app.dr-float #sec-drill .dr-head > div:first-child{padding-right:0!important}
+@container app (max-width:1099px){#device#device#device #app.dr-float #sec-drill .dr-head{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}#device#device#device #app.dr-float #sec-drill .dr-head > div:first-child{display:flex!important;align-items:center!important;justify-content:space-between!important;flex:1 1 auto!important;gap:12px}}
 </style>
 </body></html>
