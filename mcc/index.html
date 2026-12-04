@@ -9159,7 +9159,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204194112';
+window.RB_BUILD='20261204194531';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9757,6 +9757,13 @@ window.RB_BUILD='20261204194112';
 #device#device#device #app .dr-acts.dr-icons > .btn::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,4px);padding:6px 10px;border-radius:4px;background:#1f1d24;color:#fff;font:500 12px/16px Inter,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 180ms cubic-bezier(.22,.61,.36,1),transform 180ms cubic-bezier(.22,.61,.36,1);z-index:20}
 @media (hover:hover){#device#device#device #app .dr-acts.dr-icons > .btn:hover::after{opacity:1;transform:translate(-50%,0);transition-delay:300ms}}
 #device#device#device #app .dr-acts.dr-icons > .btn:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+/* floating header: the role line and Store · District · Data through fade and fold away instead of vanishing
+   (review: "While scrolling some of the contents are disappearing, please add smooth fade out effects") */
+#device#device#device #app #sec-drill .dr-head > div:first-child > .dr-sub{max-height:44px;overflow:hidden;transition:opacity 260ms cubic-bezier(.22,.61,.36,1),max-height 360ms cubic-bezier(.22,.61,.36,1),margin 360ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app #sec-drill .dr-head > .ctx{max-width:760px;max-height:80px;overflow:hidden;transition:opacity 260ms cubic-bezier(.22,.61,.36,1),max-width 360ms cubic-bezier(.22,.61,.36,1),max-height 360ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app.dr-float #sec-drill .dr-head :is(.dr-sub,.ctx){display:block!important;opacity:0!important;pointer-events:none}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx{display:flex!important;max-width:0!important;max-height:0!important}
+#device#device#device #app.dr-float #sec-drill .dr-head > div:first-child > .dr-sub{max-height:0!important;margin:0!important}
 </style>
 <script id="rb-wave">
 /* Hover text wave (from executive-dashboard-ui: waveHover): when the pointer enters a KPI card, the big number's
