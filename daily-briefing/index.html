@@ -1039,14 +1039,14 @@ function spark(k,foc){const v0=M[k][1],s=days.map((d,j)=>v0+(Math.sin(j*.7+k*1.9
  return `<div class="spw"><svg class="sp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${Y(t)}" y2="${Y(t)}" stroke="${foc?'rgba(255,255,255,.55)':'#cfcdd4'}" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><polyline fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${s.map((v,j)=>X(j)+','+Y(v)).join(' ')}"/></svg><span class="spd" style="top:${Y(last)}%;background:${dot}"></span><span class="spl" style="top:${Y(t)}%">Goal</span></div>`}
 function tile(m,k){const[v,top]=[m[1],m[2]],ok=v>=100,gap=100-v,on=k===open,foc=m[5];
  const st=ok?"On target":gap+" pts to go";
- let det="";if(on){const s=series[k],mx=Math.max(...s,m[3]*top/100)*1.15,y=x=>(x/mx*100).toFixed(1)+"%",dv=s[sel],dt=m[3],need=dt*1.06,rr=s.slice(-7).reduce((a,b)=>a+b,0)/7,dif=dv-dt;
-  det=`<div class="det"><div class="pace"><div>Run rate<b>${fmt(rr,m[4])} / day</b></div><div>Needed<b>${fmt(need,m[4])} / day</b></div><div>Top 25%<b>${fmt(dt*top/100,m[4])} / day</b></div></div>
-  <div class="ch"><div class="ln t25" style="bottom:calc(${y(dt*top/100)} * .84 + 20px)"><span>Top 25%</span></div><div class="ln tg" style="bottom:calc(${y(dt)} * .84 + 20px)"><span>Target</span></div>
+ let det="",pace="";if(on){const s=series[k],mx=Math.max(...s,m[3]*top/100)*1.15,y=x=>(x/mx*100).toFixed(1)+"%",dv=s[sel],dt=m[3],need=dt*1.06,rr=s.slice(-7).reduce((a,b)=>a+b,0)/7,dif=dv-dt;
+  pace=`<div class="pace"><div>Run rate<b>${fmt(rr,m[4])} / day</b></div><div>Needed<b>${fmt(need,m[4])} / day</b></div><div>Top 25%<b>${fmt(dt*top/100,m[4])} / day</b></div></div>`;
+  det=`<div class="det"><div class="ch"><div class="ln t25" style="bottom:calc(${y(dt*top/100)} * .84 + 20px)"><span>Top 25%</span></div><div class="ln tg" style="bottom:calc(${y(dt)} * .84 + 20px)"><span>Target</span></div>
   <div class="bars">${s.map((x,j)=>`<button class="bc${j===sel?' sel':''} ${x>=dt?'hit':'miss'}" data-j="${j}" aria-label="Nov ${days[j]}: ${fmt(x,m[4])}" aria-pressed="${j===sel}"><span class="b" style="height:calc(${y(x)} * .84)"></span><span class="dd">${days[j]}</span></button>`).join('')}</div></div>
   <div class="day"><div>${dn[(days[sel]+5)%7]}, Nov ${days[sel]}<b>Selected</b></div><div>Actual<b>${fmt(dv,m[4])}</b></div><div>Day's target<b>${fmt(dt,m[4])}</b></div><div>Delta<b class="${dif>=0?'gg':'rr'}">${dif>=0?'Hit':fmt(-dif,m[4])+' to go'}</b></div></div></div>`}
  return `<div class="tile${foc?' focus':''}${on?' on':''}" role="button" tabindex="0" aria-expanded="${on}" data-k="${k}" style="view-transition-name:t${k}">
  ${foc?'<div class="ey" '+(true?'style="view-transition-name:e'+k+'"':'')+'><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="#fff" stroke-width="1.3"/><circle cx="6" cy="6" r="2.4" stroke="#fff" stroke-width="1.3"/><circle cx="6" cy="6" r=".8" fill="#fff"/></svg>Focus first</div>':''}<div class="hd"><span class="lbl" ${true?'style="view-transition-name:l'+k+'"':''}>${m[0]}</span>${chev(on)}</div>${spark(k,foc)}
- <div class="row"><div class="val" ${true?'style="view-transition-name:v'+k+'"':''}>${v}<span>%</span></div><div class="st" ${true?'style="view-transition-name:s'+k+'"':''}>${ok?'<i class="d g"></i>':`<span class="flag" aria-hidden="true"><svg width="9" height="10" viewBox="0 0 9 10"><path d="M1 0v10M1 1h6l-1.5 2.2L7 5.5H1" fill="${foc?'#d92e2e':'#fff'}" stroke="${foc?'#d92e2e':'#fff'}" stroke-width="1.2" stroke-linejoin="round"/></svg></span>`}${st}</div></div>
+ <div class="row"><div class="val" ${true?'style="view-transition-name:v'+k+'"':''}>${v}<span>%</span></div>${pace}<div class="st" ${true?'style="view-transition-name:s'+k+'"':''}>${ok?'<i class="d g"></i>':`<span class="flag" aria-hidden="true"><svg width="9" height="10" viewBox="0 0 9 10"><path d="M1 0v10M1 1h6l-1.5 2.2L7 5.5H1" fill="${foc?'#d92e2e':'#fff'}" stroke="${foc?'#d92e2e':'#fff'}" stroke-width="1.2" stroke-linejoin="round"/></svg></span>`}${st}</div></div>
  <div class="bar" ${true?'style="view-transition-name:b'+k+'"':''}><b class="${ok?'g':'r'}" style="width:${(Math.min(v,120)/1.2).toFixed(1)}%"></b><span class="tg" style="left:83.3%"></span><span class="t25" style="left:${(top/1.2).toFixed(1)}%"></span></div>${det}</div>`}
 const SLOTS=[[1,1],[1,2],[1,3],[2,1],[2,3],[3,1],[3,2],[3,3]];
 function place(){const fm=open>=0;document.querySelector('.ipad').classList.toggle('fm',fm);grid.classList.toggle('open',false);grid.innerHTML=M.map(tile).join('');
@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261204122719';
+window.BUILD='20261204123621';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1460,6 +1460,12 @@ html body #fit .wn.tl{padding-top:20px!important;padding-bottom:20px!important}
 /* Note field labels (Performance metric, Behavior commitment, End of shift checkout): 14px (Elan, Dec 4) */
 html body #tmx .tmx-f label{font-size:14px!important;line-height:20px!important}
 /* Team header: shorter, title level with "Store Metrics" and its line level with the top of the metric tiles (Elan, Dec 4: "reduce the height") */
-html body #fit .ipad main .team .th,html body #tmx .tmx-list .tmx-th{padding-top:24px!important;padding-bottom:13px!important}
+html body #fit .ipad main .team .th,html body #tmx .tmx-list .tmx-th{padding-top:24px!important;padding-bottom:15px!important}
+/* Expanded tile: Run rate / Needed / Top 25% sit next to the big value, status stays on the right (Elan, Dec 4) */
+html body #grid .tile.on .row{flex-wrap:wrap!important}
+html body #grid .tile.on .row>.pace{margin:0 auto 0 20px!important;align-self:flex-end!important;align-self:last baseline!important}
+@media (max-width:599px){html body #grid .tile.on .row>.pace{order:3!important;flex-basis:100%!important;margin:8px 0 0!important}}
+/* Team title in the What's Next / Store Metrics style: TeleNeo 24/400, 1.1 line, -0.4px (Elan, Dec 4) */
+html body #fit .ipad main .team .th h2,html body #fit .ipad main .team .th h2 span,html body #tmx .tmx-list .tmx-th h2,html body #tmx .tmx-list .tmx-th h2 span{font-family:TN,Inter,sans-serif!important;font-size:24px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:-.4px!important}
 </style>
 </body></html>
