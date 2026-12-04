@@ -3586,7 +3586,7 @@ const APPS=[['MCC','appmcc',0],['Store Visits','appsvg','Plan and log store visi
 /* the client's drawer: header, then the apps (MCC current and tinted, the rest "Soon"), a break, then Bookmarks and Custom Apps */
 function renderSwitcher(){const at=CARDS.filter(c=>c.pct>=100).length, svgCur=curPage==='visits'||curPage==='visit', live={MCC:'mcc','Store Visits':'svg'};
   const row=(n,ic,sub,cur)=>{ if(n==='MCC'||n==='Store Visits') cur=(n==='Store Visits')===svgCur; const go=live[n];
-    if(n==='Daily Briefing') return `<a class="swi" href="${/github\.io$|^localhost$/.test(location.hostname)?'../daily-briefing/':'https://elannn-ghub.github.io/rhombuz-studio/daily-briefing/'}" data-sw-db="1"><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
+    if(n==='Daily Briefing') return `<a class="swi" href="${/github\.io$|^localhost$|rhombuz\.com$/.test(location.hostname)?'../daily-briefing/':'https://elannn-ghub.github.io/rhombuz-studio/daily-briefing/'}" data-sw-db="1"><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span></a>`;
     return `<button class="swi${cur?' cur':''}" ${cur?'aria-current="page" data-sw-cur="1"':go?`data-sw-go="${go}"`:`data-soon="${n}"`}><span class="ai">${I(ic,22)}</span><span class="tx"><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span>${cur||go?'':'<span class="soon-tag">Soon</span>'}</button>`; };
   $('#switcher').innerHTML=`<div class="sw-h"><h3 id="sw-t">Retail Command Center</h3><button class="xb" id="swclose" aria-label="Close apps">${I(IC.x,16)}</button></div>
   <div class="sw-list">${APPS.map(([n,ic,sub],i)=>row(n,IC[ic],i?sub:`${at} of ${CARDS.length} at target`,!i)).join('')}</div>`;}
@@ -3794,8 +3794,8 @@ function drillPage(id){ const s=ST.find(x=>x.id===id); if(!s) return ''; const s
   const nba=F?`<div class="ins"><span class="ic f">${I(IC.tgt,24)}</span><div><span class="nba-l">Focus first</span><span class="nba-t">${F.name}</span><p>At <b>${fp(F.pct)}%</b> of target. ${talk(s,F.k,F.pct)}</p></div></div>`
     :`<div class="ins"><span class="ic f">${I(IC.check,24)}</span><div><span class="nba-l">All at target</span><span class="nba-t">Everything is at target.</span></div></div>`;
   return `<div class="dr-crumb"><span>${CTX.dist}</span><span aria-hidden="true">›</span><b>${s.n}</b></div>
-    <div class="greet dr-head"><div><h2 id="h-drill">${s.mgr}</h2><p class="dr-sub">Store Manager · ${s.n} · ${s.code}</p>
-      <div class="dr-acts"><button class="btn btn-mag" data-act="coach" data-id="${s.id}">${I(IC.msg,16)}Coach</button><button class="btn" data-act="kudos" data-id="${s.id}">${I(IC.heart,16)}Kudos</button><button class="btn" data-act="visit">${I(IC.cal,16)}Plan visit</button></div></div>
+    <div class="greet dr-head"><div><h2 id="h-drill"><button class="dr-back" data-act="drill-back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>${s.mgr}</h2><p class="dr-sub">Store Manager · ${s.n} · ${s.code}</p>
+      <div class="dr-acts dr-icons"><button class="btn btn-mag" data-act="coach" data-id="${s.id}" aria-label="Coach" data-tip="Coach">${I(IC.msg,18)}<span class="dr-lbl">Coach</span></button><button class="btn" data-act="kudos" data-id="${s.id}" aria-label="Kudos" data-tip="Kudos">${I(IC.heart,18)}<span class="dr-lbl">Kudos</span></button><button class="btn" data-act="visit" aria-label="Plan visit" data-tip="Plan visit">${I(IC.cal,18)}<span class="dr-lbl">Plan visit</span></button></div></div>
       <div class="ctx"><div><span>Store</span><b>${s.n}</b></div><hr><div><span>District</span><b>${CTX.dist}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div><button class="xb dr-x" data-act="drill-back" aria-label="Close store page"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
     <div class="grp grp-o"><div class="heroes">${cnHTML(sc)}<div class="glass hc hc-nba"><div class="hl">${I(IC.sparkles,20)}Next best action</div>${nba}</div></div></div>
     <div class="tiles">${grp('New','New')}${grp('Expand','Expand')}${grp('Delight','Delight')}</div>`; }
@@ -3882,7 +3882,7 @@ function visitPage(){ const D=vgData(), {s,M,pri,rec,coach,shift,F,bd,lead,cel,j
       <li><div class="vg-li"><b>Share the ${PRI_Q} priorities one-pager with the team</b><small>You</small></div><span class="vg-st done">Done</span></li></ul></section>`;
   const tp=`<section class="glass vg-card" aria-labelledby="vg-tp-h"><div class="vg-h"><h3 id="vg-tp-h">Talking points</h3></div><ol class="vg-tp">${tps.map(t=>`<li>${t}</li>`).join('')}</ol></section>`;
   return `<div class="dr-crumb"><span>${VFROM==='hub'?'Store visits':BASE.dist}</span><span aria-hidden="true">›</span><span>${s.n}</span><span aria-hidden="true">›</span><b>Visit guide</b></div>
-    <div class="greet dr-head"><div><h2 id="h-visit">Visit guide · ${s.n}</h2><p class="dr-sub">Store Manager ${s.mgr} · ${s.code} · week of Oct 12</p></div>
+    <div class="greet dr-head"><div><h2 id="h-visit"><button class="dr-back" data-act="visit-back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>Visit guide · ${s.n}</h2><p class="dr-sub">Store Manager ${s.mgr} · ${s.code} · week of Oct 12</p></div>
       <div class="ctx"><div><span>Store</span><b>${s.n}</b></div><hr><div><span>District</span><b>${BASE.dist}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div><button class="xb dr-x" data-act="visit-back" aria-label="Close visit guide"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
     ${plan}
     <div class="sub-h"><h3>${PRI_Q} priorities</h3><span class="cap">Set by the company each quarter · the same for every store</span></div>
@@ -4171,7 +4171,7 @@ function openPeer(id){ const d=DS.find(x=>x.id===id), S=$('#sec-drill'); if(!d||
     :`<div class="ins"><span class="ic f">${I(IC.check,24)}</span><div><span class="nba-l">All at target</span><span class="nba-t">Everything is at target.</span></div></div>`;
   DRILL=id; PEERV=id;
   S.innerHTML=`<div class="dr-crumb"><b>${d.n}</b><span class="tag">Peer · view only</span></div>
-    <div class="greet dr-head"><div><h2 id="h-drill">${d.mgr}</h2><p class="dr-sub">Sr Manager · ${d.n}</p></div>
+    <div class="greet dr-head"><div><h2 id="h-drill"><button class="dr-back" data-act="drill-back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>${d.mgr}</h2><p class="dr-sub">Sr Manager · ${d.n}</p></div>
       <div class="ctx"><div><span>District</span><b>${d.n}</b></div><hr><div><span>Market</span><b>${CTX.market}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div><button class="xb dr-x" data-act="drill-back" aria-label="Close store page"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
     <div class="grp grp-o"><div class="heroes">${cnHTML(sc)}<div class="glass hc hc-nba"><div class="hl">${I(IC.sparkles,20)}Next best action</div>${nba}</div></div></div>
     <div class="tiles">${grp('New','New')}${grp('Expand','Expand')}${grp('Delight','Delight')}</div>`;
@@ -8601,7 +8601,10 @@ document.addEventListener('click',function(e){
 /* store / peer page: once the header scrolls under the top bar it stays as a slim floating bar with the minimum (name, actions, close) */
 (function(){var sc=document.getElementById('scroll'),app=document.getElementById('app');if(!sc||!app)return;var on=false,q=false;
 function upd(){q=false;var d=document.getElementById('sec-drill');var v=!!(d&&d.classList.contains('on')&&sc.scrollTop>90);if(v!==on){on=v;app.classList.toggle('dr-float',v);}}
-sc.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd);}},{passive:true});})();
+sc.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd);}},{passive:true});
+/* details pages (store, peer, visit guide): no app top bar, the page header carries the person, context and actions */
+function page(){var d=document.getElementById('sec-drill'),v=document.getElementById('sec-visit');app.classList.toggle('dr-page',!!((d&&d.classList.contains('on'))||(v&&v.classList.contains('on'))));upd();}
+['sec-drill','sec-visit'].forEach(function(id){var e=document.getElementById(id);if(e)new MutationObserver(page).observe(e,{attributes:true,attributeFilter:['class']});});page();})();
 </script>
 <script id="rb-kit-js">
 /* === Rhombuz kit === motion + role tagging (Daily Briefing Dec 2026). Remove this block to undo. */
@@ -9156,7 +9159,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204192904';
+window.RB_BUILD='20261204194112';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9729,5 +9732,60 @@ window.RB_BUILD='20261204192904';
 #device#device#device #app.dr-float #sec-drill .dr-head > .dr-x{position:static!important}
 #device#device#device #app.dr-float #sec-drill .dr-head > div:first-child{padding-right:0!important}
 @container app (max-width:1099px){#device#device#device #app.dr-float #sec-drill .dr-head{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:12px!important}#device#device#device #app.dr-float #sec-drill .dr-head > div:first-child{display:flex!important;align-items:center!important;justify-content:space-between!important;flex:1 1 auto!important;gap:12px}}
+/* details pages (store, peer, visit guide): no app top bar or tabs; the page header leads and floats while scrolling
+   (review: "On the details page do we need the top nav ... instead we can have the information about store manager, other details and CTAs") */
+#device#device#device #app.dr-page #topbar,#device#device#device #app.dr-page :is(.secbar-w,.svbar-w){display:none!important}
+#device#device#device #app.dr-page #scroll{padding-top:8px!important}
+#device#device#device #app.dr-page #sec-drill .dr-head{top:-8px!important}
+/* details pages: a white page header (crumb + name, context, actions, close) with a back arrow before the title
+   (review: "Treat them like page header with white background, and add the back arrow before the title") */
+#device#device#device #app :is(#sec-drill,#sec-visit) .dr-crumb{background:#fff!important;margin:0 -8px!important;padding:12px 24px 0!important}
+#device#device#device #app :is(#sec-drill,#sec-visit) .dr-head{background:#fff!important;margin-left:-8px!important;margin-right:-8px!important;padding:12px 24px 16px!important;box-shadow:0 1px 0 #e9e9ec!important;margin-bottom:8px!important}
+#device#device#device #app :is(#sec-drill,#sec-visit) :is(#h-drill,#h-visit){display:flex!important;align-items:center!important;gap:8px!important;outline:0!important}
+#device#device#device #app :is(#sec-drill,#sec-visit) .dr-back{flex:none;width:36px;height:36px;display:grid;place-items:center;margin-left:-8px;padding:0;border:0;border-radius:4px;background:transparent;color:#1f1d24;cursor:pointer;transition:background-color 220ms cubic-bezier(.22,.61,.36,1)}
+@media (hover:hover){#device#device#device #app :is(#sec-drill,#sec-visit) .dr-back:hover{background:#f0eef2}}
+#device#device#device #app :is(#sec-drill,#sec-visit) .dr-back:focus-visible{outline:2px solid #e20074;outline-offset:2px}
+#device#device#device #app :is(#sec-drill,#sec-visit) .dr-sub{padding-left:36px!important}
+#device#device#device #app.dr-float #sec-drill .dr-head{margin-left:-8px!important;margin-right:-8px!important;padding:10px 24px!important}
+#device#device#device #app.dr-page #scroll{padding-top:0!important}
+#device#device#device #app.dr-page :is(#sec-drill,#sec-visit) .dr-crumb{padding-top:16px!important}
+#device#device#device #app.dr-page #sec-drill .dr-head{top:0!important}
+/* details header actions: icon-only 36px buttons with a tooltip on hover/focus (review: "Just keep the icon alone" + "On hover add tooltip to the cta") */
+#device#device#device #app .dr-acts.dr-icons{gap:8px!important}
+#device#device#device #app .dr-acts.dr-icons > .btn{position:relative;width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;gap:0!important;justify-content:center!important;border-radius:4px!important}
+#device#device#device #app .dr-acts.dr-icons > .btn .dr-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#device#device#device #app .dr-acts.dr-icons > .btn::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,4px);padding:6px 10px;border-radius:4px;background:#1f1d24;color:#fff;font:500 12px/16px Inter,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 180ms cubic-bezier(.22,.61,.36,1),transform 180ms cubic-bezier(.22,.61,.36,1);z-index:20}
+@media (hover:hover){#device#device#device #app .dr-acts.dr-icons > .btn:hover::after{opacity:1;transform:translate(-50%,0);transition-delay:300ms}}
+#device#device#device #app .dr-acts.dr-icons > .btn:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 </style>
+<script id="rb-wave">
+/* Hover text wave (from executive-dashboard-ui: waveHover): when the pointer enters a KPI card, the big number's
+   characters lift 6px one after another (400ms ease-out, 40ms apart). The text node is swapped for per-character
+   spans only while the wave runs, then the original node goes back, so the page's own rendering is untouched. */
+(function(){
+  var PAIRS=[['#grid .tile','.val'],['.mc','.n'],['.sv-ftile','[data-sk^="k827_"]'],
+    ['[data-sk="k673"],[data-sk="k682"],[data-sk="k688"],[data-sk="k694"]','[data-sk="k676"],[data-sk="k685"],[data-sk="k691"],[data-sk="k697"]']];
+  var hover=matchMedia('(hover:hover) and (pointer:fine)'), rm=matchMedia('(prefers-reduced-motion: reduce)');
+  function wave(v){
+    if(!v||v.__rbWave) return;
+    var t=null; for(var n=v.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.nodeValue.trim()){t=n;break;} }
+    if(!t) return;
+    var txt=t.nodeValue, frag=document.createDocumentFragment(), spans=[];
+    for(var i=0;i<txt.length;i++){ var s=document.createElement('span'); s.textContent=txt[i]; s.style.display='inline-block'; s.style.whiteSpace='pre'; frag.appendChild(s); spans.push(s); }
+    v.__rbWave=true; t.parentNode.replaceChild(frag,t);
+    var last=null;
+    spans.forEach(function(s,i){ last=s.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)',offset:.4},{transform:'translateY(0)'}],{duration:400,delay:i*40,easing:'ease-out'}); });
+    function restore(){ if(!spans[0].parentNode){v.__rbWave=false;return;} spans[0].parentNode.insertBefore(t,spans[0]); spans.forEach(function(s){s.remove();}); v.__rbWave=false; }
+    if(last) last.onfinish=restore; else restore();
+  }
+  document.addEventListener('pointerover',function(e){
+    if(!hover.matches||rm.matches||e.pointerType==='touch') return;
+    for(var i=0;i<PAIRS.length;i++){
+      var c=e.target.closest&&e.target.closest(PAIRS[i][0]); if(!c) continue;
+      if(e.relatedTarget&&c.contains(e.relatedTarget)) return;
+      wave(c.querySelector(PAIRS[i][1])); return;
+    }
+  },true);
+})();
+</script>
 </body></html>

@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261204192904';
+window.BUILD='20261204194112';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1475,4 +1475,34 @@ html body #hx.hx svg{width:14px!important;height:14px!important}
 html body :is(#hx.hx,.sh-x,.dbsw-x,.tmx-x){border-radius:4px!important}
 html body :is(#hx.hx,.sh-x,.dbsw-x,.tmx-x) svg :is(path,line){stroke-linecap:round!important;stroke-linejoin:round!important}
 </style>
+<script id="rb-wave">
+/* Hover text wave (from executive-dashboard-ui: waveHover): when the pointer enters a KPI card, the big number's
+   characters lift 6px one after another (400ms ease-out, 40ms apart). The text node is swapped for per-character
+   spans only while the wave runs, then the original node goes back, so the page's own rendering is untouched. */
+(function(){
+  var PAIRS=[['#grid .tile','.val'],['.mc','.n'],['.sv-ftile','[data-sk^="k827_"]'],
+    ['[data-sk="k673"],[data-sk="k682"],[data-sk="k688"],[data-sk="k694"]','[data-sk="k676"],[data-sk="k685"],[data-sk="k691"],[data-sk="k697"]']];
+  var hover=matchMedia('(hover:hover) and (pointer:fine)'), rm=matchMedia('(prefers-reduced-motion: reduce)');
+  function wave(v){
+    if(!v||v.__rbWave) return;
+    var t=null; for(var n=v.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.nodeValue.trim()){t=n;break;} }
+    if(!t) return;
+    var txt=t.nodeValue, frag=document.createDocumentFragment(), spans=[];
+    for(var i=0;i<txt.length;i++){ var s=document.createElement('span'); s.textContent=txt[i]; s.style.display='inline-block'; s.style.whiteSpace='pre'; frag.appendChild(s); spans.push(s); }
+    v.__rbWave=true; t.parentNode.replaceChild(frag,t);
+    var last=null;
+    spans.forEach(function(s,i){ last=s.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)',offset:.4},{transform:'translateY(0)'}],{duration:400,delay:i*40,easing:'ease-out'}); });
+    function restore(){ if(!spans[0].parentNode){v.__rbWave=false;return;} spans[0].parentNode.insertBefore(t,spans[0]); spans.forEach(function(s){s.remove();}); v.__rbWave=false; }
+    if(last) last.onfinish=restore; else restore();
+  }
+  document.addEventListener('pointerover',function(e){
+    if(!hover.matches||rm.matches||e.pointerType==='touch') return;
+    for(var i=0;i<PAIRS.length;i++){
+      var c=e.target.closest&&e.target.closest(PAIRS[i][0]); if(!c) continue;
+      if(e.relatedTarget&&c.contains(e.relatedTarget)) return;
+      wave(c.querySelector(PAIRS[i][1])); return;
+    }
+  },true);
+})();
+</script>
 </body></html>
