@@ -8573,9 +8573,9 @@ document.addEventListener('click',function(e){
 /* ---------- 10. Motion: one tempo ---------- */
 /* page load / page change: sections and cards rise in (the app's own stack() drives the order) */
 @keyframes rbRise{from{opacity:0;transform:translateY(var(--rise-md))}}
-#device #app .stk{animation:rbRise var(--dur-slow) var(--ease-out) backwards!important}
+#device #app .stk{animation-name:rbRise!important;animation-duration:var(--dur-slow)!important;animation-timing-function:var(--ease-out)!important;animation-fill-mode:backwards!important}
 #device #app #svhost main.sv-main>*{animation:none}
-#device #app #svhost main.sv-main>*.stk{animation:rbRise var(--dur-slow) var(--ease-out) backwards!important}
+#device #app #svhost main.sv-main>*.stk{animation-name:rbRise!important;animation-duration:var(--dur-slow)!important;animation-timing-function:var(--ease-out)!important;animation-fill-mode:backwards!important}
 /* detail drawer content stacks in from the right; outgoing content leaves to the left */
 @keyframes rbDetailIn{from{opacity:0;transform:translateX(32px)}}
 @keyframes rbDetailOut{to{opacity:0;transform:translateX(-12px)}}
@@ -8865,11 +8865,14 @@ document.addEventListener('click',function(e){
 /* Deep link: ../mcc/#mcc opens on Contributions (used by Daily Briefing's app menu) */
 /* app routing from the menu: #mcc opens MCC Contributions, #visits opens Store Visits (on load, on hash change, after the user picker, and when returning from Daily Briefing) */
 let RB_INTENT=/^#(mcc|visits)$/.test(location.hash)?location.hash:'#mcc'; /* default: MCC, also after the user picker */
-function rbRoute(h){ try{ if(h==='#mcc'){ closeSwitcher(); try{ if(SV&&SV.logic.state.whoOn) SV.logic.setState({whoOn:false}); }catch(_){} goPage('contrib'); } else if(h==='#visits'){ closeSwitcher(); if(SVMODE==='stores') SVMODE=SVLASTMODE; openVisits(); } }catch(e){console.warn(e)} if(/^#(mcc|visits)$/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }
+function rbRoute(h){ try{ if(h==='#mcc'){ closeSwitcher(); try{ if(SV&&SV.logic.state.whoOn) SV.logic.setState({whoOn:false}); }catch(_){} if(curPage==='contrib'){ scroller.scrollTop=0; rbReveal('contrib'); } else { goPage('contrib'); window.rbCount&&rbCount(true); } } else if(h==='#visits'){ closeSwitcher(); if(SVMODE==='stores') SVMODE=SVLASTMODE; if(curPage==='visits') rbReveal('visits'); else openVisits(); } }catch(e){console.warn(e)} if(/^#(mcc|visits)$/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); }
 window.__rbRoute=rbRoute;
+/* card stack (load choreography) replays whenever the screen is first shown to the person: after the picker, or when the app comes back from Daily Briefing */
+function rbReveal(id){ if(RMQ.matches) return; requestAnimationFrame(()=>{ stack(id,60); if(id==='contrib'&&window.rbCount) rbCount(true); }); }
+window.rbReveal=rbReveal;
 addEventListener('hashchange',()=>{ if(/^#(mcc|visits)$/.test(location.hash)) rbRoute(location.hash); });
-addEventListener('load',()=>{ if(RB_INTENT){ const h=RB_INTENT; setTimeout(()=>rbRoute(h),900); } });
-{ const _pick=pickUser; pickUser=function(){ const r=_pick.apply(this,arguments); if(RB_INTENT){ const h=RB_INTENT; RB_INTENT=null; setTimeout(()=>rbRoute(h),60); } return r; }; }
+addEventListener('load',()=>{ if(RB_INTENT){ const h=RB_INTENT; setTimeout(()=>{ if((h==='#mcc'&&curPage!=='contrib')||(h==='#visits'&&curPage!=='visits')) rbRoute(h); else if(/^#(mcc|visits)$/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); },900); } }); /* already on the right screen: keep the first card stack, don't replay it */
+{ const _pick=pickUser; pickUser=function(){ const r=_pick.apply(this,arguments); if(RB_INTENT){ const h=RB_INTENT; RB_INTENT=null; setTimeout(()=>rbRoute(h),60); } else setTimeout(()=>rbReveal(curPage),60); return r; }; }
 </script>
 <style id="rb-flat">
 /* === Rhombuz kit: flat layout (Daily Briefing structure) ===
@@ -9130,7 +9133,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204004213';
+window.RB_BUILD='20261204004705';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9192,6 +9195,7 @@ window.RB_BUILD='20261204004213';
 <style id="rb-h1">/* Page title (H1): the greeting in MCC and Store Visits, 28px */ #device #app :is(#greet,.sv-greet h1):is(*,.z.z.z.z){font-size:28px!important;line-height:34px!important}</style>
 <style id="rb-kpiw">/* Metric card numbers: weight 300 */ #device #app .mc .n:is(*,.z.z.z.z){font-weight:300!important}</style>
 <style id="rb-nbadock">/* Keep "Your next best action" visible when a metric drawer is open (iPad) */ #device #app:is(.docked,.sw) .heroes .hc-nba:is(*,.z.z.z.z){display:flex!important}</style>
+<style id="rb-pace">/* Metric drawer Pace values: 24px */ #device #app #panel .p-pace>div>b:is(*,.z.z.z.z){font-size:24px!important;line-height:30px}</style>
 <style id="rb-motion-css">
 /* === Motion system (dashboard-motion-system): fills the gaps only; remove this block and #rb-motion to undo === */
 /* focus ring for controls that had none (low specificity: existing focus styles win) */
@@ -9220,9 +9224,10 @@ window.RB_BUILD='20261204004213';
 
  /* 2. KPI count-up: the metric numbers count up once, the first time Contributions is shown; they always end on the exact value */
  var counted=false;
+ window.rbCount=function(force){if(force)counted=false;countUp()};
  function countUp(){if(counted)return;var S=document.getElementById('sec-contrib');if(!S||!S.classList.contains('on'))return;counted=true;if(RM.matches)return;
   var dur=T('--dur-slower',820);S.querySelectorAll('.mc .n[data-rb="kpi"]').forEach(function(n,i){var to=n.textContent.trim();if(!/^\d+$/.test(to))return;var end=+to,t0=null,delay=380+Math.min(i,8)*45;
-   n.textContent='0';var step=function(ts){if(t0===null)t0=ts+delay;var k=Math.min(1,Math.max(0,(ts-t0)/dur));k=1-Math.pow(1-k,3);
+   n.textContent='0';var card=n.closest('.mc'),w0=null;var step=function(ts){if(t0===null){if(w0===null)w0=ts;if(card&&+getComputedStyle(card).opacity<.35&&ts-w0<2500){requestAnimationFrame(step);return} t0=ts+120;} /* starts as its card rises into view */var k=Math.min(1,Math.max(0,(ts-t0)/dur));k=1-Math.pow(1-k,3);
     if(!n.isConnected)return;n.textContent=k>=1?to:String(Math.round(end*k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
  /* 3. Chart lines draw from left to right; dots and the dashed target line fade in once the line has landed */
  function drawIn(svg){if(!svg||svg.__rbDrawn)return;svg.__rbDrawn=1;if(RM.matches)return;var dur=T('--dur-slower',820),lines=[];
