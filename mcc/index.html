@@ -9130,7 +9130,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204001909';
+window.RB_BUILD='20261204002736';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9184,7 +9184,7 @@ window.RB_BUILD='20261204001909';
 <style id="rb-recog2">/* Badge icons: no ring; Recognize now store names weight 500 */ #device #app .bd-ic:is(*,.z.z.z.z.z){border:0!important} #device #app :is(.rp-row b,.co-who>div>b,.co-strip .v>b,.bd-tt>h4):is(*,.z.z.z.z){font-weight:500!important;font-size:18px!important}</style>
 <style id="rb-tltot">/* Contribution timeline totals: values in TeleNeo, 24px */ #device #app .tl-tot dd b:is(*,.z.z.z.z){font-family:TN,"MCC TeleNeo","TeleNeo Office",TeleNeo,Inter,system-ui,sans-serif!important;font-size:24px!important}</style>
 <style id="rb-tmnm">/* My Team / My Peers row names: TeleNeo 20px, weight 500 */ #device #app .tm-nm b:is(*,.z.z.z.z){font-family:TN,"MCC TeleNeo","TeleNeo Office",TeleNeo,Inter,system-ui,sans-serif!important;font-size:20px!important;font-weight:500!important;line-height:1.2}</style>
-<style id="rb-psec">/* Metric drawer section titles: no 01/ numbering, weight 500 */ #device #app #panel .p-h h6:is(*,.z.z.z.z)::before{content:none!important;display:none!important} #device #app #panel .p-h h6:is(*,.z.z.z.z){font-weight:500!important;font-size:28px!important;letter-spacing:-.3px;line-height:1.15}</style>
+<style id="rb-psec">/* Metric drawer section titles: no 01/ numbering, weight 500 */ #device #app #panel .p-h h6:is(*,.z.z.z.z)::before{content:none!important;display:none!important} #device #app #panel .p-h h6:is(*,.z.z.z.z){font-weight:500!important;font-size:22px!important;letter-spacing:-.2px;line-height:28px} #device #app #panel :is(.p-hero,.p-sec):is(*,.z.z.z.z.z){border-top:0!important;border-bottom:0!important}</style>
 <style id="rb-nbat">/* Next best action titles: h3 style (same as My Team: 22px, 500) */ #device #app .nba-t:is(*,.z.z.z.z){font-size:22px!important;font-weight:500!important;line-height:28px!important;letter-spacing:-.2px}</style>
 <style id="rb-motion-css">
 /* === Motion system (dashboard-motion-system): fills the gaps only; remove this block and #rb-motion to undo === */
@@ -9273,6 +9273,22 @@ window.RB_BUILD='20261204001909';
    close(btn,function(){var t=document.createElement('button');t.dataset.act='cpick';t.dataset.k=k;t.hidden=true;app.appendChild(t);try{act(t)}finally{t.remove()}})}
  },true);
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel()){var b=app.querySelector('#sec-coach [data-act="cmetric"]');close(b);b&&b.focus()}},true);
+})();
+</script>
+<style id="rb-ff-css">
+/* "Focus first" everywhere uses the card flag badge style (red gradient, white flag, 4px corners) */
+#device #app .rb-ff:is(*,.z.z.z.z.z.z.z){display:inline-flex!important;align-items:center;gap:4px;width:fit-content;flex:none;padding:3px 8px 3px 6px!important;border:0!important;border-radius:4px!important;
+ background:linear-gradient(110deg,#C81E3C 0%,#E5372F 30%,#FF6A4D 50%,#E5372F 70%,#C81E3C 100%)!important;background-size:250% 100%!important;animation:fbFlow 2.2s ease-in-out infinite alternate;
+ color:#fff!important;font:600 10px/12px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;font-style:normal!important;box-shadow:none!important;white-space:nowrap}
+#device #app .rb-ff svg{flex:none}
+@media (prefers-reduced-motion:reduce){#device #app .rb-ff{animation:none!important}}
+</style>
+<script id="rb-ff">
+(function(){var app=document.getElementById('app');if(!app)return;
+ var FLAG='<svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3"/><path d="M5 4h12l-2.5 4.5L17 13H5z"/></svg>';
+ function paint(){app.querySelectorAll('.tag.focus:not(.rb-ff),.nba-l:not(.rb-ff),em:not(.rb-ff)').forEach(function(e){if(!/^\s*Focus first\s*$/i.test(e.textContent))return;e.classList.add('rb-ff');e.innerHTML=FLAG+'Focus first'})}
+ var busy=false;new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;paint()})}).observe(app,{childList:true,subtree:true});paint();
+ /* the floating metric menu lives outside the sections but inside #app too */
 })();
 </script>
 </body></html>
