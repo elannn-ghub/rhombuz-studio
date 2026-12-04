@@ -3793,10 +3793,10 @@ let DRILL=null;
 function drillPage(id){ const s=ST.find(x=>x.id===id); if(!s) return ''; const sc=storeCards(s), F=sc.filter(c=>c.pct<100).sort((a,b)=>a.pct-b.pct)[0], grp=(cat,h)=>{ const g=sc.filter(c=>c.cat===cat); return g.length?`<div class="grp"><div class="grp-h"><h3 class="sec-lbl">${h}</h3></div><div class="grid">${g.map(tile).join('')}</div></div>`:''; };
   const nba=F?`<div class="ins"><span class="ic f">${I(IC.tgt,24)}</span><div><span class="nba-l">Focus first</span><span class="nba-t">${F.name}</span><p>At <b>${fp(F.pct)}%</b> of target. ${talk(s,F.k,F.pct)}</p></div></div>`
     :`<div class="ins"><span class="ic f">${I(IC.check,24)}</span><div><span class="nba-l">All at target</span><span class="nba-t">Everything is at target.</span></div></div>`;
-  return `<div class="dr-crumb"><button class="btn sm" data-act="drill-back">${I('<path d="m15 18-6-6 6-6"/>',16)}Back</button><span>${CTX.dist}</span><span aria-hidden="true">›</span><b>${s.n}</b></div>
+  return `<div class="dr-crumb"><span>${CTX.dist}</span><span aria-hidden="true">›</span><b>${s.n}</b></div>
     <div class="greet dr-head"><div><h2 id="h-drill">${s.mgr}</h2><p class="dr-sub">Store Manager · ${s.n} · ${s.code}</p>
       <div class="dr-acts"><button class="btn btn-mag" data-act="coach" data-id="${s.id}">${I(IC.msg,16)}Coach</button><button class="btn" data-act="kudos" data-id="${s.id}">${I(IC.heart,16)}Kudos</button><button class="btn" data-act="visit">${I(IC.cal,16)}Plan visit</button></div></div>
-      <div class="ctx"><div><span>Store</span><b>${s.n}</b></div><hr><div><span>District</span><b>${CTX.dist}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div></div>
+      <div class="ctx"><div><span>Store</span><b>${s.n}</b></div><hr><div><span>District</span><b>${CTX.dist}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div><button class="xb dr-x" data-act="drill-back" aria-label="Close store page"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
     <div class="grp grp-o"><div class="heroes">${cnHTML(sc)}<div class="glass hc hc-nba"><div class="hl">${I(IC.sparkles,20)}Next best action</div>${nba}</div></div></div>
     <div class="tiles">${grp('New','New')}${grp('Expand','Expand')}${grp('Delight','Delight')}</div>`; }
 /* ---------- a Store Manager's own view (client v4): the same page as yours, scoped to one store ----------
@@ -3881,9 +3881,9 @@ function visitPage(){ const D=vgData(), {s,M,pri,rec,coach,shift,F,bd,lead,cel,j
       <li><div class="vg-li"><b>Offer Visa at every upgrade</b><small>${(c1||{m:M[0]}).m.n}</small></div><span class="vg-st open">In progress</span></li>
       <li><div class="vg-li"><b>Share the ${PRI_Q} priorities one-pager with the team</b><small>You</small></div><span class="vg-st done">Done</span></li></ul></section>`;
   const tp=`<section class="glass vg-card" aria-labelledby="vg-tp-h"><div class="vg-h"><h3 id="vg-tp-h">Talking points</h3></div><ol class="vg-tp">${tps.map(t=>`<li>${t}</li>`).join('')}</ol></section>`;
-  return `<div class="dr-crumb"><button class="btn sm" data-act="visit-back">${I('<path d="m15 18-6-6 6-6"/>',16)}Back</button><span>${VFROM==='hub'?'Store visits':BASE.dist}</span><span aria-hidden="true">›</span><span>${s.n}</span><span aria-hidden="true">›</span><b>Visit guide</b></div>
+  return `<div class="dr-crumb"><span>${VFROM==='hub'?'Store visits':BASE.dist}</span><span aria-hidden="true">›</span><span>${s.n}</span><span aria-hidden="true">›</span><b>Visit guide</b></div>
     <div class="greet dr-head"><div><h2 id="h-visit">Visit guide · ${s.n}</h2><p class="dr-sub">Store Manager ${s.mgr} · ${s.code} · week of Oct 12</p></div>
-      <div class="ctx"><div><span>Store</span><b>${s.n}</b></div><hr><div><span>District</span><b>${BASE.dist}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div></div>
+      <div class="ctx"><div><span>Store</span><b>${s.n}</b></div><hr><div><span>District</span><b>${BASE.dist}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div><button class="xb dr-x" data-act="visit-back" aria-label="Close visit guide"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
     ${plan}
     <div class="sub-h"><h3>${PRI_Q} priorities</h3><span class="cap">Set by the company each quarter · the same for every store</span></div>
     <div class="vg-pri">${priC}</div>
@@ -4170,9 +4170,9 @@ function openPeer(id){ const d=DS.find(x=>x.id===id), S=$('#sec-drill'); if(!d||
   const nba=F?`<div class="ins"><span class="ic f">${I(IC.tgt,24)}</span><div><span class="nba-l">Focus first</span><span class="nba-t">${F.name}</span><p>At <b style="color:${status(F.pct)}">${fp(F.pct)}%</b> of target (${gap(F.k,F.act,F.tgt).txt}).</p></div></div>`
     :`<div class="ins"><span class="ic f">${I(IC.check,24)}</span><div><span class="nba-l">All at target</span><span class="nba-t">Everything is at target.</span></div></div>`;
   DRILL=id; PEERV=id;
-  S.innerHTML=`<div class="dr-crumb"><button class="btn sm" data-act="drill-back">${I('<path d="m15 18-6-6 6-6"/>',16)}Back</button><b>${d.n}</b><span class="tag">Peer · view only</span></div>
+  S.innerHTML=`<div class="dr-crumb"><b>${d.n}</b><span class="tag">Peer · view only</span></div>
     <div class="greet dr-head"><div><h2 id="h-drill">${d.mgr}</h2><p class="dr-sub">Sr Manager · ${d.n}</p></div>
-      <div class="ctx"><div><span>District</span><b>${d.n}</b></div><hr><div><span>Market</span><b>${CTX.market}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div></div>
+      <div class="ctx"><div><span>District</span><b>${d.n}</b></div><hr><div><span>Market</span><b>${CTX.market}</b></div><hr><div><span>Data through</span><b>${CTX.thru}</b></div></div><button class="xb dr-x" data-act="drill-back" aria-label="Close store page"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
     <div class="grp grp-o"><div class="heroes">${cnHTML(sc)}<div class="glass hc hc-nba"><div class="hl">${I(IC.sparkles,20)}Next best action</div>${nba}</div></div></div>
     <div class="tiles">${grp('New','New')}${grp('Expand','Expand')}${grp('Delight','Delight')}</div>`;
   goPage('drill'); setTimeout(()=>{ const h=$('#h-drill'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } },60); }
@@ -9150,7 +9150,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204175743';
+window.RB_BUILD='20261204192253';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9682,5 +9682,35 @@ window.RB_BUILD='20261204175743';
 /* the Next visit card leads the right column without a number; its sections count from 01/ */
 #device#device#device #app #svhost .sv-sp .sv-right > [data-sk="k970"]{counter-increment:none}
 #device#device#device #app #svhost .sv-sp [data-sk="k981"]::before{content:none!important}
+/* store drill-down header: name, actions and context on one row (review comment: "Bring all 3 in the same row") */
+#device#device#device #app #sec-drill .dr-head{flex-wrap:nowrap!important;align-items:center!important;gap:24px!important}
+#device#device#device #app #sec-drill .dr-head > div:first-child{flex:1 1 auto!important;min-width:0!important;display:grid!important;grid-template-columns:minmax(0,max-content) auto!important;column-gap:24px!important;align-items:center!important}
+#device#device#device #app #sec-drill .dr-head > div:first-child > :is(#h-drill,.dr-sub){grid-column:1!important}
+#device#device#device #app #sec-drill .dr-head > div:first-child > .dr-acts{grid-column:2!important;grid-row:1 / span 2!important;margin:0!important;flex-wrap:nowrap!important}
+#device#device#device #app #sec-drill .dr-head > .ctx{flex:none!important}
+@container app (max-width:1099px){#device#device#device #app #sec-drill .dr-head{flex-wrap:wrap!important}}
+/* drill-down and visit guide pages: no Back button; the close button sits at the right end of the header row
+   (review comment: "Remove the back button, and keep the close icon on the right") */
+#device#device#device #app :is(#sec-drill,#sec-visit) .dr-head > .dr-x{flex:none!important;align-self:center!important;width:36px!important;height:36px!important;display:grid!important;place-items:center!important;padding:0!important;border:0!important;border-radius:4px!important;background:#1f1d24!important;color:#fff!important;cursor:pointer}
+@media (hover:hover){#device#device#device #app :is(#sec-drill,#sec-visit) .dr-head > .dr-x:hover{background:#3a3742!important}}
+@container app (max-width:1099px){#device#device#device #app :is(#sec-drill,#sec-visit) .dr-head{position:relative}#device#device#device #app :is(#sec-drill,#sec-visit) .dr-head > .dr-x{position:absolute!important;top:0;right:0}}
+#device#device#device #app :is(#sec-drill,#sec-visit) .dr-crumb{padding-left:16px!important}
+@container app (max-width:1099px){#device#device#device #app :is(#sec-drill,#sec-visit) .dr-head > .dr-x{right:16px!important}}
+/* drill header: Coach / Kudos / Plan visit move to the right, next to the context and close (review: "Move this to the right side") */
+#device#device#device #app #sec-drill .dr-head > div:first-child{grid-template-columns:minmax(0,1fr) auto!important}
+#device#device#device #app #sec-drill .dr-head > div:first-child > .dr-acts{justify-self:end!important}
+@container app (max-width:1099px){#device#device#device #app :is(#sec-drill,#sec-visit) .dr-head > div:first-child{padding-right:52px!important;box-sizing:border-box}}
+@container app (max-width:1250px){#device#device#device #app #sec-drill .dr-head{gap:16px!important}#device#device#device #app #sec-drill .dr-head > div:first-child{column-gap:16px!important}}
+/* drill header order: name | Store · District · Data through | Coach · Kudos · Plan visit | close (review: "Move this before the CTAs") */
+@container app (min-width:1100px){
+#device#device#device #app #sec-drill .dr-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto!important;column-gap:24px!important;row-gap:0!important;align-items:center!important}
+#device#device#device #app #sec-drill .dr-head > div:first-child{display:contents!important}
+#device#device#device #app #sec-drill .dr-head > div:first-child > #h-drill{grid-column:1!important;grid-row:1!important}
+#device#device#device #app #sec-drill .dr-head > div:first-child > .dr-sub{grid-column:1!important;grid-row:2!important}
+#device#device#device #app #sec-drill .dr-head > .ctx{grid-column:2!important;grid-row:1 / span 2!important}
+#device#device#device #app #sec-drill.sec .dr-head > div:first-child > .dr-acts{grid-column:3!important;grid-row:1 / span 2!important;justify-self:end!important}
+#device#device#device #app #sec-drill .dr-head > .dr-x{grid-column:4!important;grid-row:1 / span 2!important}
+}
+@container app (min-width:1100px) and (max-width:1250px){#device#device#device #app #sec-drill .dr-head{column-gap:16px!important}}
 </style>
 </body></html>
