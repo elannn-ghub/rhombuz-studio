@@ -8600,7 +8600,7 @@ document.addEventListener('click',function(e){
 <script id="rb-drill-float">
 /* store / peer page: once the header scrolls under the top bar it stays as a slim floating bar with the minimum (name, actions, close) */
 (function(){var sc=document.getElementById('scroll'),app=document.getElementById('app');if(!sc||!app)return;var on=false,q=false;
-function upd(){q=false;var d=document.getElementById('sec-drill');var v=!!(d&&d.classList.contains('on')&&sc.scrollTop>90);if(v!==on){on=v;app.classList.toggle('dr-float',v);}}
+function upd(){q=false;var d=document.getElementById('sec-drill');var hd=d&&d.querySelector('.dr-head');var live=!!(d&&d.classList.contains('on')&&hd);var v=live&&(on?sc.scrollTop>2:(sc.scrollTop>0&&hd.getBoundingClientRect().top-sc.getBoundingClientRect().top<=1));/* hysteresis: slims when the header sticks, returns to full only back at the top, so the collapse never flickers *//* slim the moment the header sticks: name, actions, close only (Elan, Dec 4) */if(v!==on){on=v;app.classList.toggle('dr-float',v);}}
 sc.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(upd);}},{passive:true});
 /* details pages (store, peer, visit guide): no app top bar, the page header carries the person, context and actions */
 function page(){var d=document.getElementById('sec-drill'),v=document.getElementById('sec-visit');app.classList.toggle('dr-page',!!((d&&d.classList.contains('on'))||(v&&v.classList.contains('on'))));upd();}
@@ -9160,7 +9160,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204203035';
+window.RB_BUILD='20261204204423';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9814,6 +9814,65 @@ window.RB_BUILD='20261204203035';
 #device#device#device #app .mhost:not(.on) .modal > *{animation:none!important}
 #device#device#device #app .toast{transition:transform 460ms cubic-bezier(.55,0,.75,.4),opacity 300ms cubic-bezier(.55,0,.75,.4),visibility 0s linear 460ms!important;opacity:0}
 #device#device#device #app .toast.on{opacity:1;transition:transform 650ms cubic-bezier(.22,.61,.36,1),opacity 320ms cubic-bezier(.22,.61,.36,1),visibility 0s!important}
+
+/* ---------- floating store header keeps the details (Elan, Dec 4: "On floating header keep just the name, remove the title" + "I dont see the details on the floating header")
+   slim bar = person name | Store · District · Data through values (labels fade away) | actions | close. The role line stays hidden. ---------- */
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx{opacity:1!important;transform:none!important;max-width:none!important;max-height:none!important;pointer-events:auto}
+#device#device#device #app #sec-drill .dr-head > .ctx > div > span{display:block;max-height:20px;opacity:1;overflow:hidden;transition:opacity 380ms cubic-bezier(.22,.61,.36,1) 120ms,max-height 360ms cubic-bezier(.22,.61,.36,1)}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx > div > span{max-height:0!important;opacity:0!important;margin:0!important;transition:opacity 200ms cubic-bezier(.4,0,1,1),max-height 360ms cubic-bezier(.22,.61,.36,1)}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx > div > b{font-size:15px!important;line-height:20px!important}
+/* portrait: same order as landscape — name | details | actions | close, name on one line */
+@container app (max-width:1099px){
+#device#device#device #app.dr-float #sec-drill .dr-head > div:first-child{display:contents!important}
+#device#device#device #app.dr-float #sec-drill .dr-head #h-drill{order:0;flex:1 1 auto!important;min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx{order:1;flex:0 0 auto!important}
+#device#device#device #app.dr-float #sec-drill .dr-head .dr-acts{order:2;flex:0 0 auto!important}
+#device#device#device #app.dr-float #sec-drill .dr-head > .dr-x{order:3}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx > div > b{white-space:nowrap}
+}
+/* the floating bar is solid so content doesn't read through it */
+#device#device#device #app.dr-float #sec-drill .dr-head{background:#fff!important}
+/* labels give back their width too, and the name keeps priority over the details */
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx > div{min-width:0!important;width:auto!important;flex:0 1 auto!important}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx > div > span{position:absolute!important;pointer-events:none}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx > div > b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container app (max-width:1099px){
+#device#device#device #app.dr-float #sec-drill .dr-head #h-drill{flex:0 0 auto!important;overflow:visible}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx{flex:0 1 auto!important;min-width:0!important;margin-left:auto!important}
+#device#device#device #app.dr-float #sec-drill .dr-head > .ctx > div{padding-left:12px!important;padding-right:12px!important}
+}
+@container app (max-width:1099px){#device#device#device #app.dr-float #sec-drill .dr-head .dr-sub{position:absolute!important;width:0!important;padding:0!important;overflow:hidden!important}}
+
+/* ---------- store page header on phones (Elan, Dec 4: "how about in mobile") ----------
+   top:   ← name ............ ✕
+            role line
+          Store | District | Data through   (3 columns, values may wrap)
+          [Coach] [Kudos] [Plan visit]
+   float: ← name ........ [icons] ✕
+            Cedar Ridge & 5th · Neighborhood Harbor Central · Oct 11   (one line, ellipsis) */
+@container app (max-width:600px){
+#device#device#device #app#app #sec-drill .dr-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"name x" "sub sub" "ctx ctx" "acts acts";column-gap:12px!important;row-gap:12px!important;align-items:center!important;padding-left:16px!important;padding-right:16px!important}
+#device#device#device #app#app #sec-drill .dr-head > div:first-child{display:contents!important}
+#device#device#device #app#app #sec-drill .dr-head > div:first-child > #h-drill{grid-area:name!important;min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:26px!important;line-height:32px!important;display:flex!important;align-items:center;gap:8px}
+#device#device#device #app#app #sec-drill .dr-head > div:first-child > .dr-sub{grid-area:sub!important;padding-left:36px!important;margin:-6px 0 0!important}
+#device#device#device #app#app #sec-drill .dr-head > div:first-child > .dr-acts{grid-area:acts!important;justify-self:start!important;margin-left:0!important;justify-content:flex-start!important;padding-left:36px}
+#device#device#device #app#app #sec-drill .dr-head > .ctx{grid-area:ctx!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;column-gap:0;padding-left:36px;margin:0!important;max-width:none!important}
+#device#device#device #app#app #sec-drill .dr-head > .ctx > div{min-width:0!important;padding:0 12px!important;text-align:left!important;align-items:flex-start!important}
+#device#device#device #app#app #sec-drill .dr-head > .ctx > div:first-of-type{padding-left:0!important}
+#device#device#device #app#app #sec-drill .dr-head > .ctx > hr{display:none!important}
+#device#device#device #app#app #sec-drill .dr-head > .ctx > div + hr + div{border-left:1px solid #cfcdd6}
+#device#device#device #app#app #sec-drill .dr-head > .ctx > div > b{font-size:15px!important;line-height:20px!important;white-space:normal!important}
+#device#device#device #app#app #sec-drill .dr-head > .dr-x{grid-area:x!important;position:static!important;align-self:center}
+/* floating */
+#device#device#device #app#app.dr-float #sec-drill .dr-head{display:grid!important;margin-left:-8px!important;margin-right:-8px!important;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:"name acts x" "ctx ctx ctx";row-gap:2px!important;padding-top:8px!important;padding-bottom:8px!important}
+#device#device#device #app#app.dr-float #sec-drill .dr-head > div:first-child > #h-drill{font-size:18px!important;line-height:24px!important}
+#device#device#device #app#app.dr-float #sec-drill .dr-head > div:first-child > .dr-acts{padding-left:0;grid-area:acts!important}
+#device#device#device #app#app.dr-float #sec-drill .dr-head > div:first-child > .dr-sub{position:absolute!important;width:0!important;padding:0!important;overflow:hidden!important}
+#device#device#device #app#app.dr-float #sec-drill .dr-head > .ctx{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:36px;font-size:13px;line-height:18px;color:#6b6875}
+#device#device#device #app#app.dr-float #sec-drill .dr-head > .ctx > div{display:inline!important;padding:0!important;border:0!important}
+#device#device#device #app#app.dr-float #sec-drill .dr-head > .ctx > div > b{display:inline!important;font-size:13px!important;line-height:18px!important;font-family:var(--hs-ui)!important;color:#6b6875!important;white-space:nowrap!important}
+#device#device#device #app#app.dr-float #sec-drill .dr-head > .ctx > div + hr + div::before{content:" · ";color:#8b8795}
+}
 </style>
 <script id="rb-wave">
 /* Hover text wave (from executive-dashboard-ui: waveHover): when the pointer enters a KPI card, the big number's
