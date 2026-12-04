@@ -4481,7 +4481,7 @@ function svTab(w){ closeSheet(); if(SV){ const go={cal:'goPlan',stores:'goStores
 let lock=0;
 const SHOW_HOME=false;   /* Home is hidden for now (review): the app opens on Contributions and the Home tab is not shown */
 const GROUP=['contrib','coach','recog'];   /* one page, as the client: the three sections stack in one scroll */
-function secTop(id){ const S=$('#sec-'+id); return Math.max(0,S.offsetTop-(parseFloat(getComputedStyle(scroller).paddingTop)||0)); }
+function secTop(id){ const S=$('#sec-'+id); const base=Math.max(0,S.offsetTop-(parseFloat(getComputedStyle(scroller).paddingTop)||0)); if(id==='contrib') return base; const h=S.querySelector('.sec-h>h2'); return h?Math.max(0,base+(h.getBoundingClientRect().top-S.getBoundingClientRect().top)-16):base; } /* rb-system: land every page title 16px under the top bar */
 function scrollToY(y,done){ const from=scroller.scrollTop; y=Math.max(0,Math.min(y,scroller.scrollHeight-scroller.clientHeight)); if(Math.abs(y-from)<2){ if(done) done(); return; }
   if(RMQ.matches){ scroller.scrollTop=y; if(done) done(); return; }
   const t0=performance.now(),D=700,ease=t=>1-Math.pow(2,-10*t);
@@ -4496,7 +4496,7 @@ let scrollAnim=0;
 /* pages: show one page, fade it in, start at the top; Home hides the MCC top bar */
 let curPage='home';
 /* card stacking: the page's cards rise in one after another (same motion as the original Contributions load) */
-const STACK={home:'.hm-ctx,.hero,.ap',visits:'#sec-visits .sv-greet,#sec-visits .sv-crumb,#sec-visits .sv-sphdr,#sec-visits .sv3-cal,#sec-visits .sv-aside>div,#sec-visits .sv-m-stores>div:first-child,#sec-visits .sv-m-stores>div:nth-child(2)>div,#sec-visits .sv-stbl,#sec-visits .sv-pvhd,#sec-visits .sv-pvtbl,#sec-visits .sv-vgnav,#sec-visits #vg-doc,#sec-visits .sv-left>div,#sec-visits .sv-right>*',visit:'.dr-crumb,.dr-head,#sec-visit .glass,#sec-visit .sub-h',drill:'.dr-crumb,.dr-head,.heroes > .glass,.tiles .mc',contrib:'.greet,.grp-h,.heroes > .glass,.tiles .mc',peers:'.tp-head,.tp-card',coach:'.sec-h,.tp-card,.co-strip,.co-next,.co-card,.co-more,.co-empty,.co-team',recog:'.sec-h,.rc-card,.sub-h,.rc-wall,.rc-wall-e,.bd-card,.tl-chart,.tl-tot'}; let stkT=0;
+const STACK={home:'.hm-ctx,.hero,.ap',visits:'#sec-visits .sv-greet,#sec-visits .sv-crumb,#sec-visits .sv-sphdr,#sec-visits .sv3-cal,#sec-visits .sv-aside>div,#sec-visits .sv-m-stores>div:first-child,#sec-visits .sv-m-stores>div:nth-child(2)>div,#sec-visits .sv-stbl,#sec-visits .sv-pvhd,#sec-visits .sv-pvtbl,#sec-visits .sv-vghd,#sec-visits .sv-vgnav,#sec-visits #vg-doc,#sec-visits .sv-left>div,#sec-visits .sv-right>*',visit:'.dr-crumb,.dr-head,#sec-visit .glass,#sec-visit .sub-h',drill:'.dr-crumb,.dr-head,.heroes > .glass,.tiles .mc',contrib:'.greet,.grp-h,.heroes > .glass,.tiles .mc',peers:'.tp-head,.tp-card',coach:'.sec-h,.tp-card,.co-strip,.co-next,.co-card,.co-more,.co-empty,.co-team',recog:'.sec-h,.rc-card,.sub-h,.rc-wall,.rc-wall-e,.bd-card,.tl-chart,.tl-tot'}; let stkT=0;
 function stack(id,d0){ if(RMQ.matches) return; const S=$('#sec-'+id); if(!S) return; clearTimeout(stkT);
   appEl.querySelectorAll('.stk').forEach(e=>{e.classList.remove('stk'); e.style.animationDelay='';}); void S.offsetWidth;
   const els=[...S.querySelectorAll(STACK[id])]; els.forEach((e,i)=>{e.style.animationDelay=(d0+Math.min(i,14)*60)+'ms'; e.classList.add('stk');});
@@ -5143,23 +5143,19 @@ ${v.hdStripOn?`<div data-sk="k42"${A("class",v.hdStripCls)} role="group" aria-la
 
   
   ${v.isGuide?`
-  <main data-sk="k448" class="sv-main sv-m-guide" style="flex: 1 1 auto; min-height: 0; display: flex; gap: 20px; padding: 16px var(--fx) 96px var(--fx); animation: viewIn 360ms cubic-bezier(.22,.8,.24,1)">
+  <main data-sk="k448" class="sv-main sv-m-guide" style="flex: 1 1 auto; min-height: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 20px; padding: 16px var(--fx) 96px var(--fx); animation: viewIn 360ms cubic-bezier(.22,.8,.24,1)">
+    <div data-sk="k448h" class="sv-vghd" style="flex: 1 0 100%; display: flex; align-items: flex-end; gap: 16px; min-width: 0"><div data-sk="k448i" style="flex: 1 1 auto; min-width: 0"><h1 data-sk="k448j" style="margin: 0; font-family: var(--f-head); font-size: 28px; font-weight: 500; letter-spacing: -0.01em">Store visit guidelines</h1><div data-sk="k448k" style="font-size: 14px; color: var(--svf5C5866,#6B6875); margin-top: 4px">5 areas · 8 survey questions · about 2 hours on site</div></div></div>
     <nav data-sk="k449" class="sv-vgnav" aria-label="Guide sections" style="flex: 0 0 260px; align-self: flex-start; padding: 18px 12px; border-radius: 24px; background: var(--svbFFFFFF,#FFFFFF); box-shadow: 0 5px 10px rgba(31,29,36,0.05); box-sizing: border-box">
       <div data-sk="k450" style="font-family: var(--f-ui); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--svf5C5866,#5C5866); padding: 0 12px 8px 12px">ON THIS PAGE</div>
       <button data-sk="k451"${H("click",v.vgGo1)}${S(v.vgS?.['1'])}><span data-sk="k452" style="width: 22px; height: 22px; border-radius: 50%; background: var(--svbF0F0F2,#F0F0F2); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">1</span>America's Best Talent</button><button data-sk="k453"${H("click",v.vgGo2)}${S(v.vgS?.['2'])}><span data-sk="k454" style="width: 22px; height: 22px; border-radius: 50%; background: var(--svbF0F0F2,#F0F0F2); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">2</span>Tailored Experience</button><button data-sk="k455"${H("click",v.vgGo3)}${S(v.vgS?.['3'])}><span data-sk="k456" style="width: 22px; height: 22px; border-radius: 50%; background: var(--svbF0F0F2,#F0F0F2); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">3</span>Products You Love</button><button data-sk="k457"${H("click",v.vgGo4)}${S(v.vgS?.['4'])}><span data-sk="k458" style="width: 22px; height: 22px; border-radius: 50%; background: var(--svbF0F0F2,#F0F0F2); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">4</span>Unrivaled Service</button><button data-sk="k459"${H("click",v.vgGo5)}${S(v.vgS?.['5'])}><span data-sk="k460" style="width: 22px; height: 22px; border-radius: 50%; background: var(--svbF0F0F2,#F0F0F2); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">5</span>Connection Beyond</button><button data-sk="k461"${H("click",v.vgGoFlow)}${S(v.vgS?.flow)}><span data-sk="k462" style="width: 22px; height: 22px; border-radius: 50%; background: var(--svbF0F0F2,#F0F0F2); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">✓</span>Running the visit</button>
     </nav>
-    <article data-sk="k463" id="vg-doc" class="no-scrollbar"${H("scroll",v.vgScroll)} style="flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 34px 44px 40px 44px; border-radius: 30px; background: var(--svbFFFFFF,#FFFFFF); box-shadow: 0 5px 10px rgba(31,29,36,0.05); box-sizing: border-box; scroll-behavior: smooth">
-      <div data-sk="k464" id="vg-hdr" style="position: sticky; top: -34px; z-index: 3; margin: -34px -44px 0 -44px; padding: 30px 44px 14px 44px; background: var(--svbFFFFFFa96,rgba(255,255,255,0.96)); backdrop-filter: blur(8px); border-radius: 30px 30px 0 0; border-bottom: 1px solid var(--svlF0F0F2,#F0F0F2)">
-      <div data-sk="k465" style="font-family: var(--f-ui); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--svfE20074,#E20074)">VISIT GUIDE</div>
-      <h1 data-sk="k466" style="margin: 6px 0 0 0; font-family: var(--f-head); font-family: var(--f-head); font-size: 32px; font-weight: 500; letter-spacing: -0.01em">Store visit guidelines</h1>
-      </div>
+    <article data-sk="k463" id="vg-doc" class="no-scrollbar"${H("scroll",v.vgScroll)} style="flex: 1 1 0%; min-width: 0; overflow-y: auto; padding: 34px 44px 40px 44px; border-radius: 30px; background: var(--svbFFFFFF,#FFFFFF); box-shadow: 0 5px 10px rgba(31,29,36,0.05); box-sizing: border-box; scroll-behavior: smooth">
       <p data-sk="k467" style="margin: 12px 0 0 0; max-width: 760px; font-size: 16px; line-height: 26px; color: var(--svf1F1D24,#1F1D24)">A reference for every store visit. Each visit covers the same five areas of the Neighborhood KPI Focus survey — use this guide to know what each question means and what good looks like.</p>
-      <div data-sk="k468" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px"><span data-sk="k469" style="height: 30px; padding: 0 12px; border-radius: 999px; background: var(--svbF0F0F2,#F0F0F2); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">5 areas</span><span data-sk="k470" style="height: 30px; padding: 0 12px; border-radius: 999px; background: var(--svbF0F0F2,#F0F0F2); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">8 survey questions</span><span data-sk="k471" style="height: 30px; padding: 0 12px; border-radius: 999px; background: var(--svbF0F0F2,#F0F0F2); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">About 2 hours on site</span></div>
       <div data-sk="k472" style="margin-top: 28px">
         <section data-sk="k473" id="vg-1" style="padding: 26px 0; border-top: 1px solid var(--svlECE9EF,#D8D8D8); scroll-margin-top: 12px">
           <div data-sk="k474" style="display: flex; align-items: center; gap: 14px">
             <span data-sk="k475" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--svlE20074,#E20074); color: var(--svfE20074,#E20074); display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box"><svg data-sk="k476" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8a3 3 0 1 0 0-.01M3.5 20a5.5 5.5 0 0 1 11 0M16 5a3 3 0 0 1 0 6M17.5 14a5 5 0 0 1 3.5 6"></path></svg></span>
-            <h2 data-sk="k478" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">1. America's Best Talent</h2>
+            <h2 data-sk="k478" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">America's Best Talent</h2>
           </div>
           <p data-sk="k479" style="margin: 12px 0 0 0; font-size: 15px; line-height: 24px; color: var(--svf1F1D24,#1F1D24)">Observations are the habit that moves every other number. Every expert should have a logged observation every week.</p>
           <div data-sk="k480" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px">
@@ -5170,7 +5166,7 @@ ${v.hdStripOn?`<div data-sk="k42"${A("class",v.hdStripCls)} role="group" aria-la
         <section data-sk="k491" id="vg-2" style="padding: 26px 0; border-top: 1px solid var(--svlECE9EF,#D8D8D8); scroll-margin-top: 12px">
           <div data-sk="k492" style="display: flex; align-items: center; gap: 14px">
             <span data-sk="k493" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--svlE20074,#E20074); color: var(--svfE20074,#E20074); display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box"><svg data-sk="k494" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8a3 3 0 1 0 0-.01M4.5 20a5.5 5.5 0 0 1 9-4.2M15 16l2 2 4-4"></path></svg></span>
-            <h2 data-sk="k496" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">2. Tailored Experience</h2>
+            <h2 data-sk="k496" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">Tailored Experience</h2>
           </div>
           <p data-sk="k497" style="margin: 12px 0 0 0; font-size: 15px; line-height: 24px; color: var(--svf1F1D24,#1F1D24)">Each expert works on one named behavior, and the team explains the value of the full offer, not just the phone.</p>
           <div data-sk="k498" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px">
@@ -5181,7 +5177,7 @@ ${v.hdStripOn?`<div data-sk="k42"${A("class",v.hdStripCls)} role="group" aria-la
         <section data-sk="k510" id="vg-3" style="padding: 26px 0; border-top: 1px solid var(--svlECE9EF,#D8D8D8); scroll-margin-top: 12px">
           <div data-sk="k511" style="display: flex; align-items: center; gap: 14px">
             <span data-sk="k512" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--svlE20074,#E20074); color: var(--svfE20074,#E20074); display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box"><svg data-sk="k513" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></span>
-            <h2 data-sk="k515" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">3. Products You Love</h2>
+            <h2 data-sk="k515" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">Products You Love</h2>
           </div>
           <p data-sk="k516" style="margin: 12px 0 0 0; font-size: 15px; line-height: 24px; color: var(--svf1F1D24,#1F1D24)">Customers buy what they can touch. The store should be at 90% MVP or better, with every demo powered and working.</p>
           <div data-sk="k517" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px">
@@ -5192,7 +5188,7 @@ ${v.hdStripOn?`<div data-sk="k42"${A("class",v.hdStripCls)} role="group" aria-la
         <section data-sk="k528" id="vg-4" style="padding: 26px 0; border-top: 1px solid var(--svlECE9EF,#D8D8D8); scroll-margin-top: 12px">
           <div data-sk="k529" style="display: flex; align-items: center; gap: 14px">
             <span data-sk="k530" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--svlE20074,#E20074); color: var(--svfE20074,#E20074); display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box"><svg data-sk="k531" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"></path></svg></span>
-            <h2 data-sk="k533" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">4. Unrivaled Service</h2>
+            <h2 data-sk="k533" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">Unrivaled Service</h2>
           </div>
           <p data-sk="k534" style="margin: 12px 0 0 0; font-size: 15px; line-height: 24px; color: var(--svf1F1D24,#1F1D24)">Customer love is earned in the moment. The team hits the three customer love metrics, and great service gets recognized while it happens.</p>
           <div data-sk="k535" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px">
@@ -5203,7 +5199,7 @@ ${v.hdStripOn?`<div data-sk="k42"${A("class",v.hdStripCls)} role="group" aria-la
         <section data-sk="k548" id="vg-5" style="padding: 26px 0; border-top: 1px solid var(--svlECE9EF,#D8D8D8); scroll-margin-top: 12px">
           <div data-sk="k549" style="display: flex; align-items: center; gap: 14px">
             <span data-sk="k550" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--svlE20074,#E20074); color: var(--svfE20074,#E20074); display: flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box"><svg data-sk="k551" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg></span>
-            <h2 data-sk="k553" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">5. Connection Beyond</h2>
+            <h2 data-sk="k553" style="margin: 0; font-family: var(--f-head); font-size: 20px; font-weight: 500">Connection Beyond</h2>
           </div>
           <p data-sk="k554" style="margin: 12px 0 0 0; font-size: 15px; line-height: 24px; color: var(--svf1F1D24,#1F1D24)">Every new customer should leave ready to use T-Life, set up with the expert before they walk out.</p>
           <div data-sk="k555" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px">
@@ -9133,7 +9129,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204074914';
+window.RB_BUILD='20261204121618';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9347,4 +9343,142 @@ window.RB_BUILD='20261204074914';
  /* the floating metric menu lives outside the sections but inside #app too */
 })();
 </script>
+<style id="rb-system">/* === Rhombuz house system v1 · 2026-12-04 · rhombuz-design-qa agent ===
+   One layer that maps every MCC and Store Visits element to its role in the house spec
+   (skill references/house-spec.md). Daily Briefing is the reference and is not restyled here.
+   Prefix #device#device#device #app outranks every earlier override layer. */
+#device#device#device #app{--hs-ink:#1f1d24;--hs-muted:#6b6875;--hs-muted2:#8b8795;--hs-faint:#9a97a3;--hs-line:#cfcdd6;--hs-note:#f4f3f6;--hs-mag:#e20074;--hs-tn:TN,"MCC TeleNeo",Inter,system-ui,sans-serif;--hs-ui:Inter,system-ui,sans-serif;--hs-shadow:0 1px 2px rgba(31,29,36,.05),0 2px 6px rgba(31,29,36,.04)}
+
+/* ---------- Page header: one pattern on every page ---------- */
+#device#device#device #app :is(#greet,.sv-greet h1,.sec-h>h2,#h-drill,.sv-m-stores>div:first-child h1,.sv-pvhd h1,.sv-vghd h1){font-family:var(--hs-tn)!important;font-size:28px!important;line-height:34px!important;font-weight:500!important;letter-spacing:-.01em!important;color:var(--hs-ink)!important;margin:0!important}
+#device#device#device #app .sec-h{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:4px!important}
+#device#device#device #app :is(.sec-h>p,p.dr-sub,.sv-m-stores>div:first-child h1+div,.sv-pvhd h1+div,.sv-vghd h1+div){font-family:var(--hs-ui)!important;font-size:14px!important;line-height:20px!important;font-weight:400!important;letter-spacing:0!important;color:var(--hs-muted)!important;margin:4px 0 0!important}
+#device#device#device #app .sv-vghd{padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
+
+/* ---------- Section titles (h3 22/500) ---------- */
+#device#device#device #app :is(.sub-h>h3,#sec-visits h2[data-sk="k21"],#sec-visits [data-sk="k338"],#sec-visits [data-sk="k383"],#sec-visits [data-sk="k427"],#sec-visits [data-sk="k1486"],#sec-visits [data-sk="k209"],#pp-doc>h1[data-sk="k1425"],#vg-doc section>div>h2,#vg-doc section>h2){font-family:var(--hs-tn)!important;font-size:22px!important;line-height:28px!important;font-weight:500!important;letter-spacing:-.01em!important;color:var(--hs-ink)!important}
+#device#device#device #app #sec-visits :is([data-sk="k338"],[data-sk="k383"],[data-sk="k427"]){white-space:nowrap!important}
+
+/* ---------- Item titles (h4 18/500): list, table and row names ---------- */
+#device#device#device #app :is(.tm-nm>b,.co-msel,.p-peers>span,#sec-visits [data-sk^="k354_"],#sec-visits [data-sk="k258"]:not(button *),#sec-visits [data-sk^="k1452_"],#pp-doc [data-sk^="k1478_"]){font-family:var(--hs-tn)!important;font-size:18px!important;line-height:24px!important;font-weight:500!important;letter-spacing:-.005em!important}
+#device#device#device #app .p-peers>span>b{font-weight:500!important}
+
+/* ---------- Group labels NEW / EXPAND / DELIGHT: TeleNeo has no bold ---------- */
+#device#device#device #app .grp-h .sec-lbl{font-family:var(--hs-tn)!important;font-weight:500!important;font-size:16px!important}
+
+/* ---------- Numbers ---------- */
+#device#device#device #app #sec-visits :is([data-sk="k676"],[data-sk="k685"],[data-sk="k691"],[data-sk="k697"]){font-family:var(--hs-ui)!important;font-size:36px!important;line-height:36px!important;font-weight:300!important;letter-spacing:-1px!important}
+#device#device#device #app #sec-visits [data-sk="k677"]{font-family:var(--hs-ui)!important;font-size:13px!important;font-weight:400!important;color:#5c5866!important;letter-spacing:0!important}
+#device#device#device #app #sec-visits :is([data-sk="k674"],[data-sk="k683"],[data-sk="k689"],[data-sk="k695"]){font-family:var(--hs-ui)!important;font-size:14px!important;font-weight:500!important;color:#5a5867!important}
+#device#device#device #app dd b.num>small{font-family:var(--hs-ui)!important;font-size:13px!important;font-weight:400!important;color:var(--hs-muted2)!important}
+
+/* ---------- Body and meta: whole pixels on the ramp ---------- */
+#device#device#device #app .glass.hc>div>div>p{font-family:var(--hs-ui)!important;font-size:14px!important;line-height:20px!important;font-weight:400!important}
+#device#device#device #app .glass.hc>div>div>p b{font-family:var(--hs-ui)!important;font-weight:600!important}
+#device#device#device #app .cn-r .wins li>span{font-size:14px!important}
+#device#device#device #app .cn-r .wins li>b.num{font-size:14px!important;font-weight:600!important}
+#device#device#device #app .cn-r .wins li small{font-size:12px!important}
+#device#device#device #app .cn-note{font-size:14px!important;line-height:20px!important}
+#device#device#device #app .cn-note b.hand{font-size:14px!important;font-weight:600!important}
+#device#device#device #app .mc .ar .avt.num,#device#device#device #app .mc .ar .avt.num>*{font-size:12px!important}
+#device#device#device #app #monthlbl{font-size:13px!important;font-weight:500!important}
+#device#device#device #app .tm-hd .th button.srt{font-size:11px!important}
+#device#device#device #app .tm-row .tm-w{font-size:10px!important;font-weight:600!important}
+#device#device#device #app .tl-bar .v small{font-size:10px!important}
+#device#device#device #app :is(.rp-b small,.bd-c b,.tm-o.tm-open){font-size:12px!important}
+#device#device#device #app em.you-tag{font-family:var(--hs-ui)!important;font-size:10px!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.04em!important;font-style:normal!important}
+#device#device#device #app .p-h h6 .tag.focus{font-family:var(--hs-ui)!important;font-size:10px!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+#device#device#device #app .pnl .p-sec svg text{font-size:11px!important}
+#device#device#device #app :is(#svbell .nb,.sb-t>span){font-weight:600!important}
+#device#device#device #app #sec-visits [data-sk^="k191_"]{font-size:11px!important}
+#device#device#device #app #sec-visits .sv-hd-rng>button{font-size:12px!important;font-weight:600!important}
+#device#device#device #app #sec-visits [data-sk="k229"]{font-weight:600!important}
+#device#device#device #app #sec-visits [data-sk^="k198_"]{font-family:var(--hs-ui)!important;font-size:14px!important;line-height:19px!important;font-weight:600!important}
+#device#device#device #app #sec-visits aside.sv-today button{font-size:14px!important}
+#device#device#device #app #sec-visits [data-sk^="k723_"]{font-size:14px!important;font-weight:600!important}
+#device#device#device #app #sec-visits .sv-pvrow:not(.sv-pvth) .pv-c-kud{font-size:14px!important;font-weight:600!important}
+#device#device#device #app #sec-visits [data-sk="k1416"]{font-size:10px!important;font-weight:600!important}
+
+/* ---------- Surfaces: no outlines on boxes ---------- */
+#device#device#device #app #sec-visits aside.sv-today>div{border:0!important}
+#device#device#device #app #sec-visits .sv-dayg .sv-on-lead{border:0!important}
+#device#device#device #app #pp-doc section[id^="pp-s-"]{border:0!important;box-shadow:none!important;background:transparent!important;padding-left:0!important;padding-right:0!important;border-radius:0!important}
+#device#device#device #app #sec-visits [data-sk="k1483"]{border:0!important;background:var(--hs-note)!important;border-radius:4px!important;box-shadow:none!important}
+
+/* ---------- Visit guide: header on the canvas, card + document like the other pages ---------- */
+#device#device#device #app #vg-doc{padding:24px!important;border-radius:4px!important;border:0!important;box-shadow:var(--hs-shadow)!important;background:#fff!important}
+#device#device#device #app #vg-doc>p:first-child{margin:0!important;font-size:16px!important;line-height:24px!important;color:var(--hs-ink)!important}
+#device#device#device #app #vg-doc>p:first-child+div{margin-top:8px!important}
+#device#device#device #app #vg-doc section[id^="vg-"]{border-top:0!important;padding:32px 0 0!important}
+#device#device#device #app #vg-doc section[id^="vg-"]>p{font-size:14px!important;line-height:22px!important;margin-top:8px!important}
+#device#device#device #app #vg-doc section[id^="vg-"]>div[style*="display: flex; align-items: center"]{gap:12px!important}
+#device#device#device #app #vg-doc section[id^="vg-"]>div>span:first-child{width:40px!important;height:40px!important;border:0!important;background:#fce6f0!important;border-radius:50%!important}
+#device#device#device #app #vg-doc section [style*="grid-template-columns"]>div{border:0!important;border-radius:4px!important;background:var(--hs-note)!important;padding:16px!important;box-shadow:none!important}
+#device#device#device #app #vg-doc section [style*="grid-template-columns"]>div>div:first-child{font-family:var(--hs-ui)!important;font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;color:var(--hs-muted2)!important;text-transform:uppercase!important}
+#device#device#device #app #vg-doc section [style*="grid-template-columns"] :is(ul,p){font-size:14px!important;line-height:21px!important}
+
+/* Visit guide contents list: Daily Briefing list pattern (0N/ index, TeleNeo label, hairline rows, selected = magenta label + magenta line) */
+@container sv (min-width:1100px){
+#device#device#device #app .sv-m-guide>.sv-vgnav{counter-reset:vg;padding:8px 0!important;border:0!important;border-radius:4px!important;background:#fff!important;box-shadow:var(--hs-shadow)!important;align-self:flex-start!important;flex:0 0 280px!important;position:sticky!important;top:8px!important;height:auto!important}
+#device#device#device #app .sv-m-guide>.sv-vgnav>div{padding:16px 20px 8px!important;font-family:var(--hs-ui)!important;font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;color:var(--hs-muted2)!important}
+#device#device#device #app .sv-m-guide>.sv-vgnav>button{counter-increment:vg;display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:52px!important;margin:0!important;padding:0 20px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:inset 0 -1px 0 var(--hs-line)!important;font-family:var(--hs-tn)!important;font-size:18px!important;line-height:24px!important;font-weight:500!important;letter-spacing:-.005em!important;color:var(--hs-ink)!important;text-align:left!important;transition:color .22s cubic-bezier(.22,.61,.36,1),box-shadow .22s cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app .sv-m-guide>.sv-vgnav>button:last-child{box-shadow:none!important}
+#device#device#device #app .sv-m-guide>.sv-vgnav>button>span:first-child{width:28px!important;height:auto!important;flex:none!important;border-radius:0!important;background:transparent!important;font-size:0!important;justify-content:flex-start!important}
+#device#device#device #app .sv-m-guide>.sv-vgnav>button>span:first-child::before{content:counter(vg,decimal-leading-zero) "/";font-family:var(--hs-ui);font-size:12px;font-weight:400;color:var(--hs-faint);letter-spacing:0}
+#device#device#device #app .sv-m-guide>.sv-vgnav>button[data-rb~="sel"],#device#device#device #app .sv-m-guide>.sv-vgnav>button[aria-current="true"]{color:var(--hs-mag)!important;box-shadow:inset 0 -3px 0 var(--hs-mag)!important;background:transparent!important}
+@media (hover:hover){#device#device#device #app .sv-m-guide>.sv-vgnav>button:hover{background:rgba(31,29,36,.035)!important}}
+#device#device#device #app .sv-m-guide{gap:8px!important}
+}
+/* narrow: the list becomes a chip row; same type, square 4px chips */
+@container sv (max-width:1099px){
+#device#device#device #app .sv-m-guide>.sv-vgnav{counter-reset:vg;border-radius:4px!important;background:#fff!important;box-shadow:var(--hs-shadow)!important;border:0!important}
+#device#device#device #app .sv-m-guide>.sv-vgnav>button{counter-increment:vg;border-radius:4px!important;font-family:var(--hs-ui)!important;font-size:13px!important;font-weight:600!important}
+#device#device#device #app .sv-m-guide>.sv-vgnav>button>span:first-child{font-size:0!important;width:auto!important;background:transparent!important}
+#device#device#device #app .sv-m-guide>.sv-vgnav>button>span:first-child::before{content:counter(vg,decimal-leading-zero) "/";font-size:11px;font-weight:400;color:var(--hs-faint)}
+#device#device#device #app .sv-m-guide{gap:8px!important}
+}
+
+/* ---------- Page header position: title 16px under the top bar, 16px in from the edge, on every page ---------- */
+#device#device#device #app :is(.greet,.sv-greet){align-items:flex-start!important;padding-top:16px!important}
+#device#device#device #app .sv-vghd{padding:8px 8px 0!important}
+#device#device#device #app .sv-m-guide>#vg-doc{flex:1 1 0%!important;min-width:0!important;width:auto!important}
+
+/* ---------- No clipped text: let names and chips wrap ---------- */
+#device#device#device #app #sec-visits [data-sk^="k354_"]{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important}
+#device#device#device #app #sec-visits [data-sk^="k365_"]{white-space:normal!important;height:auto!important;min-height:32px!important;padding:6px 12px!important;line-height:16px!important}
+
+/* ---------- Close buttons: the Daily Briefing round black close everywhere ---------- */
+#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb){width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#1f1d24!important;color:#fff!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb) svg{stroke:#fff!important;color:#fff!important}
+@media (hover:hover){#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):hover{background:#3a3742!important}}
+
+/* ---------- Round 2: remaining off-ramp sizes and weights ---------- */
+#device#device#device #app #sec-visits [data-sk^="k613_"]{font-weight:600!important}
+#device#device#device #app :is(.bd-tt small,.bd-c){font-size:12px!important}
+#device#device#device #app .cn-f span{font-size:12px!important}
+#device#device#device #app #sec-visits :is([data-sk^="k643"],[data-sk="k661"]){font-weight:600!important}
+#device#device#device #app #pp-doc p{font-size:14px!important;line-height:22px!important}
+#device#device#device #app #sec-visits .pv-stat b{font-family:var(--hs-ui)!important;font-size:14px!important;font-weight:500!important;letter-spacing:0!important}
+#device#device#device #app #sec-visits aside.sv-pvdet{border:0!important}
+#device#device#device #app #sec-visits .sv-m-visits>[data-sk="k598"]{gap:8px!important}
+@container sv (max-width:1099px){#device#device#device #app .sv-m-guide{flex-wrap:nowrap!important}}
+
+/* ---------- Round 3 ---------- */
+#device#device#device #app .tl-tot dd small{font-size:12px!important}
+#device#device#device #app #sec-visits [data-sk^="k646"]{font-weight:600!important}
+#device#device#device #app #pp-doc li{font-size:14px!important;line-height:22px!important}
+#device#device#device #app #sec-visits .pv-item [data-sk^="k657_"]{font-family:var(--hs-ui)!important;font-size:14px!important;font-weight:500!important;letter-spacing:0!important}
+#device#device#device #app #sec-visits [data-sk^="k721_"]{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#device#device#device #app .co-strip dt{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* ---------- Round 4 ---------- */
+#device#device#device #app #sec-visits [style*="font-weight: 700"]{font-weight:600!important}
+@container sv (max-width:600px){#device#device#device #app .sv-pvhd{align-items:stretch!important}}
+#device#device#device #app .cn-r .wins li>b.num[style*="30B204" i],#device#device#device #app .cn-r .wins li>b.num.ok,#device#device#device #app .cn-r .wins li>b.num{color:#2f8a14!important}
+#device#device#device #app .tm-hd .th button.srt{min-height:24px!important;display:inline-flex!important;align-items:center!important}
+
+/* ---------- Selected row line: 3px magenta in all three apps (Elan, Dec 4: increased, then reduced) ---------- */
+#device#device#device #app{--rb-select-line:inset 0 -3px 0 var(--rb-magenta,#e20074)}
+#device#device#device #app :is(.rb-row.is-selected,.sv-pvrow[aria-pressed="true"]){box-shadow:inset 0 -3px 0 #e20074!important}
+</style>
 </body></html>
