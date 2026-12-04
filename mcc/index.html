@@ -9130,7 +9130,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204003220';
+window.RB_BUILD='20261204004213';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9177,7 +9177,7 @@ window.RB_BUILD='20261204003220';
 #device #app :is(.tiles .grid>*,.tiles>.grp>.grid>*,.co-grid>*,.heroes>*,.rc-plan>*,.bd-grid>*,.tp-card,.co-strip,.co-next,.tl-chart,.tl-tot,.rc-wall-e,#sec-visits .sv3-cal,#sec-visits .sv-aside>.sv-on-lead,#sec-visits .sv-m-guide>.sv-vgnav,#sec-visits .sv-m-guide>article,#sec-visits .sv-m-stores>*,#sec-visits .sv-m-visits>.sv-pvhd,#sec-visits .sv-pvtbl):is(*,.z.z.z.z.z.z.z.z.z){box-shadow:0 1px 2px rgba(31,29,36,.05),0 2px 6px rgba(31,29,36,.04)!important}
 #device #app .mc.sel:is(*,.z.z.z.z.z.z.z.z.z.z){box-shadow:inset 0 0 0 2px var(--rb-magenta,#e20074),0 1px 2px rgba(31,29,36,.05),0 2px 6px rgba(31,29,36,.04)!important}
 </style>
-<style id="rb-greet">/* Greeting rows (MCC and Store Visits): no line under */ #device #app :is(.greet,.sv-greet):is(*,.z.z.z.z.z){border-bottom:0!important}</style>
+<style id="rb-greet">/* Greeting rows (MCC and Store Visits): no line under */ #device #app :is(.greet,.sv-greet):is(*,.z.z.z.z.z){border-bottom:0!important;background:transparent!important;box-shadow:none!important}</style>
 <style id="rb-comore">/* "Show all … below target": sits on the page background, no white band or line */ #device #app .co-more:is(*,.z.z.z.z.z){background:transparent!important;border:0!important;box-shadow:none!important}</style>
 <style id="rb-tphead">/* My Team / My Peers header: title 22px medium; the big counts (4 of 7, 31 of 63) in TeleNeo */ #device #app .tp-card>div:first-child h3:is(*,.z.z.z.z){font-size:22px!important;font-weight:500!important} #device #app .tp-card>div:first-child b:is(*,.z.z.z.z){font-family:TN,"MCC TeleNeo","TeleNeo Office",TeleNeo,Inter,system-ui,sans-serif!important}</style>
 <style id="rb-subh">/* Sub-section headers (Kudos, Badges, Contribution timeline): no line under, titles weight 500 */ #device #app .sub-h:is(*,.z.z.z.z){border-bottom:0!important} #device #app .rc-note:is(*,.z.z.z.z){border-bottom:0!important} #device #app .sub-h h3:is(*,.z.z.z.z){font-weight:500!important}</style>
@@ -9187,6 +9187,11 @@ window.RB_BUILD='20261204003220';
 <style id="rb-psec">/* Metric drawer section titles: no 01/ numbering, weight 500 */ #device #app #panel .p-h h6:is(*,.z.z.z.z)::before{content:none!important;display:none!important} #device #app #panel .p-h h6:is(*,.z.z.z.z){font-weight:500!important;font-size:22px!important;letter-spacing:-.2px;line-height:28px} #device #app #panel :is(.p-hero,.p-sec):is(*,.z.z.z.z.z){border-top:0!important;border-bottom:0!important}</style>
 <style id="rb-nbat">/* Next best action titles: h3 style (same as My Team: 22px, 500) */ #device #app .nba-t:is(*,.z.z.z.z){font-size:18px!important;font-weight:500!important;line-height:24px!important}</style>
 <style id="rb-modspace">/* More room between modules so each one stands out: 56px above Coaching / Recognition, 32px above Kudos, Badges, Contribution timeline */ #device #app .sec-h:is(*,.z.z.z.z){padding-top:56px!important} #device #app .sub-h:is(*,.z.z.z.z){padding-top:32px!important}</style>
+<style id="rb-navsame">/* App menu identical to Daily Briefing: flush to the left edge, full height, line on its right, header 18/16/14 with a line under it */ #device #app #switcher:is(*,.z.z.z.z.z){top:0!important;left:0!important;bottom:0!important;height:auto!important;margin:0!important;width:320px!important;border-radius:0!important;border:0!important;border-right:1px solid #cfcdd6!important;box-shadow:none!important} #device #app #switcher .sw-h:is(*,.z.z.z.z){padding:18px 16px 14px!important;border-bottom:1px solid #cfcdd6!important;margin:0!important;align-items:center!important} #device #app #switcher .swi small:is(*,.z.z.z.z){margin-top:0!important}</style>
+<style id="rb-pnotes">/* Metric drawer: no line on the left edge; notes and coach tips in a light grey 4px box, no left indent */ #device #app #panel:is(*,.z.z.z.z){border-left:0!important} #device #app #panel :is(.p-ai,.p-tip):is(*,.z.z.z.z.z.z){background:#F4F3F6!important;border:0!important;border-radius:4px!important;padding:16px!important;margin-top:16px!important}</style>
+<style id="rb-h1">/* Page title (H1): the greeting in MCC and Store Visits, 28px */ #device #app :is(#greet,.sv-greet h1):is(*,.z.z.z.z){font-size:28px!important;line-height:34px!important}</style>
+<style id="rb-kpiw">/* Metric card numbers: weight 300 */ #device #app .mc .n:is(*,.z.z.z.z){font-weight:300!important}</style>
+<style id="rb-nbadock">/* Keep "Your next best action" visible when a metric drawer is open (iPad) */ #device #app:is(.docked,.sw) .heroes .hc-nba:is(*,.z.z.z.z){display:flex!important}</style>
 <style id="rb-motion-css">
 /* === Motion system (dashboard-motion-system): fills the gaps only; remove this block and #rb-motion to undo === */
 /* focus ring for controls that had none (low specificity: existing focus styles win) */
