@@ -9102,10 +9102,11 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
    so the address never leaves the app and iPadOS never shows its browser bar. */
 (function(){
   var APPS=/\/(mcc|daily-briefing)\/?(index\.html)?$/;
-  function appOf(u){var m=u.pathname.match(APPS);return m?m[1]:null}
+  function appOf(u){var p=u.pathname,m=p.match(APPS);if(m)return m[1];if(/\/mcc\.html$/.test(p))return 'mcc';if(/\/(index\.html)?$/.test(p))return 'daily-briefing';return null}
   var here=appOf(location);
   var inFrame=window.frameElement&&window.frameElement.id==='rb-appframe';
-  var standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||/[?&]app=1/.test(location.search);
+  var homeApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||/[?&]app=1/.test(location.search);
+  var standalone=true; /* all three apps switch inside this one prototype screen, in the browser, the artifact viewer and the Home Screen app */
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented)return;
     var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
@@ -9122,7 +9123,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
     f.style.opacity=instant?'1':'0';var U=new URL(href,location.href);U.searchParams.set('t',Date.now());f.src=U.href; /* always load the newest version, never a cached copy */
   }
   /* Home Screen app opened on MCC or Store Visits: start on Daily Briefing, the default view */
-  if(!inFrame&&standalone&&here==='mcc'&&!location.hash){var go=function(){openApp(new URL('../daily-briefing/',location.href).href,true)};document.body?go():addEventListener('DOMContentLoaded',go);}
+  if(!inFrame&&homeApp&&here==='mcc'&&!location.hash){var go=function(){openApp(new URL('../daily-briefing/',location.href).href,true)};document.body?go():addEventListener('DOMContentLoaded',go);}
   if(!inFrame){window.__rbHere=here;window.__rbClose=function(hash){var f=document.querySelector('iframe#rb-appframe');if(!f)return;f.style.opacity='0';setTimeout(function(){f.remove()},230);
     if(window.__rbRoute)window.__rbRoute(hash);else if(hash&&hash!==location.hash)location.hash=hash;};}
 })();
@@ -9159,7 +9160,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204194531';
+window.RB_BUILD='20261204201400';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9764,6 +9765,45 @@ window.RB_BUILD='20261204194531';
 #device#device#device #app.dr-float #sec-drill .dr-head :is(.dr-sub,.ctx){display:block!important;opacity:0!important;pointer-events:none}
 #device#device#device #app.dr-float #sec-drill .dr-head > .ctx{display:flex!important;max-width:0!important;max-height:0!important}
 #device#device#device #app.dr-float #sec-drill .dr-head > div:first-child > .dr-sub{max-height:0!important;margin:0!important}
+/* back at the top: the role line and the details fade in with a small rise, just after the header opens (380ms, 120ms delay);
+   going into the slim bar they still fade out fast (200ms) (Elan, Dec 4: "Add fade in effect for the header content") */
+#device#device#device #app #sec-drill .dr-head > div:first-child > .dr-sub,#device#device#device #app #sec-drill .dr-head > .ctx{opacity:1;transform:none;transition:opacity 380ms cubic-bezier(.22,.61,.36,1) 120ms,transform 380ms cubic-bezier(.22,.61,.36,1) 120ms,max-height 360ms cubic-bezier(.22,.61,.36,1),max-width 360ms cubic-bezier(.22,.61,.36,1),margin 360ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app.dr-float #sec-drill .dr-head > div:first-child > .dr-sub,#device#device#device #app.dr-float #sec-drill .dr-head > .ctx{transform:translateY(6px);transition:opacity 200ms cubic-bezier(.4,0,1,1),transform 200ms cubic-bezier(.4,0,1,1),max-height 360ms cubic-bezier(.22,.61,.36,1),max-width 360ms cubic-bezier(.22,.61,.36,1),margin 360ms cubic-bezier(.22,.61,.36,1)!important}
+
+/* ---------- one close component, fill included: black 36px rounded square, white X (every popup, sheet, drawer) ---------- */
+#device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]){width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border:0!important;background:#1f1d24!important;color:#fff!important;box-shadow:none!important;display:grid!important;place-items:center!important}
+#device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]) svg{stroke:#fff!important;color:#fff!important}
+@media (hover:hover){#device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]):hover{background:#3a3742!important}}
+
+/* ---------- Coach / Kudos popup on the house system (Elan, Dec 4: "Why the styles are not applied ... font style not applied") ---------- */
+#device#device#device #app #mhost .modal{border-radius:4px!important;padding:28px!important}
+#device#device#device #app #mhost .modal h2{font-family:var(--hs-tn)!important;font-size:28px!important;line-height:34px!important;font-weight:400!important;letter-spacing:-.5px!important;color:var(--hs-ink)!important}
+#device#device#device #app #mhost .modal .cm-sub{font-family:var(--hs-ui)!important;font-size:14px!important;line-height:20px!important;color:#6b6875!important;margin-top:4px!important}
+#device#device#device #app #mhost .modal .fld > span:first-child,#device#device#device #app #mhost .modal .fld.inl > span{font-family:var(--hs-ui)!important;font-size:13px!important;line-height:18px!important;font-weight:500!important;color:#5a5867!important}
+#device#device#device #app #mhost .modal :is(select,input,textarea){border-radius:4px!important;border:1px solid #cfcdd6!important;font-family:var(--hs-ui)!important;font-size:14px!important;color:var(--hs-ink)!important}
+#device#device#device #app #mhost .modal :is(select,input,textarea):focus-visible{outline:2px solid #e20074!important;outline-offset:1px}
+/* KPI strip: Daily Briefing tile anatomy on hairlines (no boxes) */
+#device#device#device #app #mhost .cm-kpis{gap:0!important;border-top:1px solid #cfcdd6;border-bottom:1px solid #cfcdd6;padding:16px 0}
+#device#device#device #app #mhost .cm-k{border:0!important;border-left:1px solid #cfcdd6!important;border-radius:0!important;background:transparent!important;padding:2px 16px!important}
+#device#device#device #app #mhost .cm-k:first-child{border-left:0!important;padding-left:0!important}
+#device#device#device #app #mhost :is(.cm-k,.cm-n) small{font-family:var(--hs-ui)!important;font-size:11px!important;line-height:16px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#8b8795!important}
+#device#device#device #app #mhost :is(.cm-k,.cm-n) b.num{font-family:var(--hs-ui)!important;font-size:30px!important;line-height:36px!important;font-weight:300!important;letter-spacing:-.8px!important;display:block;margin:4px 0 2px}
+#device#device#device #app #mhost .cm-n b.num{color:var(--hs-ink)!important}
+#device#device#device #app #mhost :is(.cm-k,.cm-n) > span{font-family:var(--hs-ui)!important;font-size:13px!important;line-height:18px!important;color:#6b6875!important}
+#device#device#device #app #mhost .cm-n{border:0!important;border-radius:4px!important;background:#f4f3f6!important;padding:14px 16px!important}
+#device#device#device #app #mhost .cm-n.key{background:#fce6f0!important}
+/* table: eyebrow header, hairlines, no box */
+#device#device#device #app #mhost .cm-tw{border:0!important;border-top:1px solid #cfcdd6!important;border-radius:0!important}
+#device#device#device #app #mhost .cm-tbl th{font-family:var(--hs-ui)!important;font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#8b8795!important}
+#device#device#device #app #mhost .cm-tbl td{font-family:var(--hs-ui)!important;font-size:14px!important}
+#device#device#device #app #mhost .cm-tbl td:first-child{font-family:var(--hs-tn)!important;font-size:16px!important;font-weight:400!important;color:var(--hs-ink)!important}
+#device#device#device #app #mhost .cm-tbl :is(tr,td,th){border-color:#e9e9ec!important}
+#device#device#device #app #mhost .cm-tbl tbody th{font-family:var(--hs-tn)!important;font-size:16px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:var(--hs-ink)!important}
+/* Coach popup: fewer lines (Elan, Dec 4; table keeps its lines) — spacing separates the groups, not dividers */
+#device#device#device #app #mhost .cm-kpis{border:0!important;padding:8px 0 4px!important;gap:24px!important}
+#device#device#device #app #mhost .cm-k,#device#device#device #app #mhost .cm-k:first-child{border:0!important;padding:0!important}
+#device#device#device #app #mhost .cm-tbl :is(td,th){padding-top:8px!important;padding-bottom:8px!important}
+#device#device#device #app #mhost .modal :is(hr,.cm-data,.cm-top,.cm-acts,#cm-prior){border-top:0!important;border-bottom:0!important}
 </style>
 <script id="rb-wave">
 /* Hover text wave (from executive-dashboard-ui: waveHover): when the pointer enters a KPI card, the big number's
@@ -9778,7 +9818,7 @@ window.RB_BUILD='20261204194531';
     var t=null; for(var n=v.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.nodeValue.trim()){t=n;break;} }
     if(!t) return;
     var txt=t.nodeValue, frag=document.createDocumentFragment(), spans=[];
-    for(var i=0;i<txt.length;i++){ var s=document.createElement('span'); s.textContent=txt[i]; s.style.display='inline-block'; s.style.whiteSpace='pre'; frag.appendChild(s); spans.push(s); }
+    for(var i=0;i<txt.length;i++){ var s=document.createElement('rb-ch'); s.textContent=txt[i]; s.style.display='inline-block'; s.style.whiteSpace='pre'; /* not a span: page rules such as .val span (the grey % unit) must not restyle the digits */ frag.appendChild(s); spans.push(s); }
     v.__rbWave=true; t.parentNode.replaceChild(frag,t);
     var last=null;
     spans.forEach(function(s,i){ last=s.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)',offset:.4},{transform:'translateY(0)'}],{duration:400,delay:i*40,easing:'ease-out'}); });
@@ -9794,5 +9834,11 @@ window.RB_BUILD='20261204194531';
     }
   },true);
 })();
+</script>
+<script id="rb-modal-in">
+/* MCC popups (Coach / Kudos, Who's using MCC): the content stacks in after the card rises, 45ms apart, as Daily Briefing's detail views */
+(function(){var h=document.getElementById('mhost');if(!h)return;var was=false;
+new MutationObserver(function(){var on=h.classList.contains('on');if(on&&!was){requestAnimationFrame(function(){var m=h.querySelector('.modal');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+[].slice.call(m.children).filter(function(k){return k.offsetParent&&!k.matches('.xb')}).slice(0,14).forEach(function(k,i){k.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:140+i*45,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});});});}was=on;}).observe(h,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body></html>

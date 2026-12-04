@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261204194531';
+window.BUILD='20261204201400';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1411,10 +1411,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
    so the address never leaves the app and iPadOS never shows its browser bar. */
 (function(){
   var APPS=/\/(mcc|daily-briefing)\/?(index\.html)?$/;
-  function appOf(u){var m=u.pathname.match(APPS);return m?m[1]:null}
+  function appOf(u){var p=u.pathname,m=p.match(APPS);if(m)return m[1];if(/\/mcc\.html$/.test(p))return 'mcc';if(/\/(index\.html)?$/.test(p))return 'daily-briefing';return null}
   var here=appOf(location);
   var inFrame=window.frameElement&&window.frameElement.id==='rb-appframe';
-  var standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||/[?&]app=1/.test(location.search);
+  var homeApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||/[?&]app=1/.test(location.search);
+  var standalone=true; /* all three apps switch inside this one prototype screen, in the browser, the artifact viewer and the Home Screen app */
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented)return;
     var u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
@@ -1431,7 +1432,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ipad.classList.contains('she
     f.style.opacity=instant?'1':'0';var U=new URL(href,location.href);U.searchParams.set('t',Date.now());f.src=U.href; /* always load the newest version, never a cached copy */
   }
   /* Home Screen app opened on MCC or Store Visits: start on Daily Briefing, the default view */
-  if(!inFrame&&standalone&&here==='mcc'&&!location.hash){var go=function(){openApp(new URL('../daily-briefing/',location.href).href,true)};document.body?go():addEventListener('DOMContentLoaded',go);}
+  if(!inFrame&&homeApp&&here==='mcc'&&!location.hash){var go=function(){openApp(new URL('../daily-briefing/',location.href).href,true)};document.body?go():addEventListener('DOMContentLoaded',go);}
   if(!inFrame){window.__rbHere=here;window.__rbClose=function(hash){var f=document.querySelector('iframe#rb-appframe');if(!f)return;f.style.opacity='0';setTimeout(function(){f.remove()},230);
     if(window.__rbRoute)window.__rbRoute(hash);else if(hash&&hash!==location.hash)location.hash=hash;};}
 })();
@@ -1474,6 +1475,12 @@ html body #hx.hx svg{width:14px!important;height:14px!important}
 /* one close component everywhere (DB, MCC, Store Visits): black 36px rounded square, 4px corners, white rounded X */
 html body :is(#hx.hx,.sh-x,.dbsw-x,.tmx-x){border-radius:4px!important}
 html body :is(#hx.hx,.sh-x,.dbsw-x,.tmx-x) svg :is(path,line){stroke-linecap:round!important;stroke-linejoin:round!important}
+/* Team list: no 01/02/03 index; names take the h3 style (TeleNeo 24/400, -0.4px, as "Connect about") (Elan, Dec 4) */
+html body :is(#team,.tmx-list) .num{display:none!important}
+html body :is(#team,.tmx-list) .nm{font-family:TN,Inter,sans-serif!important;font-size:24px!important;line-height:26.4px!important;font-weight:400!important;letter-spacing:-.4px!important;color:#1f1d24!important}
+html body :is(#team,.tmx-list) .mem:has(> .num){grid-template-columns:minmax(0,1fr) 76px 8px!important}
+/* top bar: no "Daily Briefing" app name, the menu button stays (Elan, Dec 4: "Remove this text") */
+html body header .brand > .bt{display:none!important}
 </style>
 <script id="rb-wave">
 /* Hover text wave (from executive-dashboard-ui: waveHover): when the pointer enters a KPI card, the big number's
@@ -1488,7 +1495,7 @@ html body :is(#hx.hx,.sh-x,.dbsw-x,.tmx-x) svg :is(path,line){stroke-linecap:rou
     var t=null; for(var n=v.firstChild;n;n=n.nextSibling){ if(n.nodeType===3&&n.nodeValue.trim()){t=n;break;} }
     if(!t) return;
     var txt=t.nodeValue, frag=document.createDocumentFragment(), spans=[];
-    for(var i=0;i<txt.length;i++){ var s=document.createElement('span'); s.textContent=txt[i]; s.style.display='inline-block'; s.style.whiteSpace='pre'; frag.appendChild(s); spans.push(s); }
+    for(var i=0;i<txt.length;i++){ var s=document.createElement('rb-ch'); s.textContent=txt[i]; s.style.display='inline-block'; s.style.whiteSpace='pre'; /* not a span: page rules such as .val span (the grey % unit) must not restyle the digits */ frag.appendChild(s); spans.push(s); }
     v.__rbWave=true; t.parentNode.replaceChild(frag,t);
     var last=null;
     spans.forEach(function(s,i){ last=s.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)',offset:.4},{transform:'translateY(0)'}],{duration:400,delay:i*40,easing:'ease-out'}); });
