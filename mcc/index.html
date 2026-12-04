@@ -4380,7 +4380,7 @@ async function copyCM(){ if(!cmValid()) return; const ok=await copyText(cmText(c
   toast(ok?(CM.type==='kudos'?'Copied. Paste it into Appreciation Zone.':'Copied. Paste it into Workday.'):'Copy was blocked by the browser. Use Email draft instead.'); }
 function closeCM(){ const host=$('#mhost'); if(!CM) return; const inv=CM.inv; CM=null; host.classList.remove('on'); appEl.classList.remove('modal-open');
   if(!$('#sheet').classList.contains('on')) $('#oscrim').classList.remove('on'); $('#oscrim').classList.remove('modal-on');
-  setTimeout(()=>{ if(!CM) host.innerHTML=''; },320); if(inv&&document.contains(inv)) inv.focus({preventScroll:true}); }
+  setTimeout(()=>{ if(!CM) host.innerHTML=''; },400); if(inv&&document.contains(inv)) inv.focus({preventScroll:true}); }
 
 /* ---------- side sheets: Help & glossary, Coaching log ---------- */
 let SH=null;
@@ -8194,7 +8194,7 @@ function openWho(closable){ const host=$('#mhost'); let last='me'; try{ last=loc
   q.addEventListener('input',draw); q.addEventListener('keydown',e=>{ if(e.key==='Enter'){ const f=L.querySelector('.person'); if(f) f.click(); } });
   setTimeout(()=>q.focus({preventScroll:true}),60); }
 function closeWho(){ if(!WHO) return; const host=$('#mhost'), inv=WHO.inv; WHO=null; host.classList.remove('on'); appEl.classList.remove('modal-open'); $('#oscrim').classList.remove('on','modal-on');
-  setTimeout(()=>{ if(!WHO&&!CM) host.innerHTML=''; },320); if(inv&&document.contains(inv)) inv.focus({preventScroll:true}); }
+  setTimeout(()=>{ if(!WHO&&!CM) host.innerHTML=''; },400); if(inv&&document.contains(inv)) inv.focus({preventScroll:true}); }
 function paintUser(){ document.querySelectorAll('.user').forEach(u=>{ const a=u.querySelector('.av'), b=u.querySelector('b'), m=u.querySelector('small'); if(a) a.textContent=CTX.ini; if(b) b.textContent=CTX.name; if(m) m.textContent=CTX.role; }); }
 function pickUser(id){ if(SCOPE) leaveScope(); const x=PEOPLE.find(y=>y.id===id)||ME; try{ localStorage.setItem(WHO_KEY,x.id); }catch(e){}
   CTX.name=x.name; CTX.user=x.name.split(' ')[0]; CTX.ini=initials(x.name); CTX.role=x.title; CTX.dist=x.kind==='store'?ME.org:x.org;
@@ -9160,7 +9160,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204201400';
+window.RB_BUILD='20261204202151';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9804,6 +9804,16 @@ window.RB_BUILD='20261204201400';
 #device#device#device #app #mhost .cm-k,#device#device#device #app #mhost .cm-k:first-child{border:0!important;padding:0!important}
 #device#device#device #app #mhost .cm-tbl :is(td,th){padding-top:8px!important;padding-bottom:8px!important}
 #device#device#device #app #mhost .modal :is(hr,.cm-data,.cm-top,.cm-acts,#cm-prior){border-top:0!important;border-bottom:0!important}
+
+/* ---------- Every open has a matching close (Elan, Dec 4: "popup opens smoothly but exit no animation") ----------
+   Rule: overlays stay visible until their exit finishes (visibility switches off after the exit, never at once).
+   Exit = ~70% of the entrance, ease-in, and moves back the way it came. */
+#device#device#device #app .mhost{transition:visibility 0s linear 380ms}
+#device#device#device #app .mhost.on{transition:visibility 0s}
+#device#device#device #app .mhost:not(.on) .modal{transform:translateY(40px)!important;transition:opacity 360ms cubic-bezier(.45,0,.55,1),transform 380ms cubic-bezier(.3,0,.6,1)!important}
+#device#device#device #app .mhost:not(.on) .modal > *{animation:none!important}
+#device#device#device #app .toast{transition:transform 460ms cubic-bezier(.55,0,.75,.4),opacity 300ms cubic-bezier(.55,0,.75,.4),visibility 0s linear 460ms!important;opacity:0}
+#device#device#device #app .toast.on{opacity:1;transition:transform 650ms cubic-bezier(.22,.61,.36,1),opacity 320ms cubic-bezier(.22,.61,.36,1),visibility 0s!important}
 </style>
 <script id="rb-wave">
 /* Hover text wave (from executive-dashboard-ui: waveHover): when the pointer enters a KPI card, the big number's
@@ -9839,6 +9849,7 @@ window.RB_BUILD='20261204201400';
 /* MCC popups (Coach / Kudos, Who's using MCC): the content stacks in after the card rises, 45ms apart, as Daily Briefing's detail views */
 (function(){var h=document.getElementById('mhost');if(!h)return;var was=false;
 new MutationObserver(function(){var on=h.classList.contains('on');if(on&&!was){requestAnimationFrame(function(){var m=h.querySelector('.modal');if(!m||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-[].slice.call(m.children).filter(function(k){return k.offsetParent&&!k.matches('.xb')}).slice(0,14).forEach(function(k,i){k.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,delay:140+i*45,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});});});}was=on;}).observe(h,{attributes:true,attributeFilter:['class']});})();
+var items=[];[].slice.call(m.children).forEach(function(k){if(!k.offsetParent||k.matches('.xb'))return;if(k.matches('.cm-data'))[].slice.call(k.children).forEach(function(c){if(c.offsetParent)items.push(c)});else items.push(k);});
+items.slice(0,16).forEach(function(k,i){k.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:520,delay:200+i*90,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});});});}was=on;}).observe(h,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body></html>
