@@ -8102,6 +8102,17 @@ function svDialogs(root){ const open=svOverlays(root).map(o=>o.querySelector('[r
 let SVDH=null; const svDHRO=new ResizeObserver(()=>svDlgHdr());
 function svDlgHdr(){ const h=document.getElementById('svhost'); if(!h) return; const hd=h.querySelector('.sv-ov .sv-dlg.sv3-big>div:first-child,.sv-ov .sv-dlg.vs-dlg>.vs-hd');
   if(hd!==SVDH){ if(SVDH) svDHRO.unobserve(SVDH); if(hd) svDHRO.observe(hd); SVDH=hd; } h.style.setProperty('--svdh',(hd?hd.offsetHeight:0)+'px'); }
+/* segmented toggles (Today / This week / Next 30 days, Calendar / Map, Time of day, Visit type): the white pill glides
+   from the old choice to the new one on the house ease-out, instead of jumping (Elan, Dec 4: "Toggle animation should be smooth and ease") */
+const SVSEG=new Map(), SVSEGSEL=':is(.dy-seg,[role="group"][style*="--svbF0F0F2"])';
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#svhost '+SVSEGSEL+' > button[aria-pressed]'); if(!b) return;
+  const g=b.parentElement, on=g.querySelector(':scope > button[aria-pressed="true"]'), k=g.getAttribute('data-sk'); if(!on||on===b||!k) return;
+  SVSEG.set(k,on.getBoundingClientRect()); },true);
+function svSegGlide(el){ if(!SVSEG.size) return; const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  SVSEG.forEach((o,k)=>{ const g=el.querySelector('[data-sk="'+k+'"]'), on=g&&g.querySelector(':scope > button[aria-pressed="true"]'); if(!on||rm) return;
+    const n=on.getBoundingClientRect(); if(!n.width||!n.height) return; const dx=o.left-n.left, dy=o.top-n.top; if(Math.abs(dx)<1&&Math.abs(dy)<1) return;
+    try{ on.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+(o.width/n.width)+','+(o.height/n.height)+')'},{transform:'none'}],{duration:340,easing:'cubic-bezier(.22,.61,.36,1)',pseudoElement:'::before'}); }catch(err){} });
+  SVSEG.clear(); }
 function svAfter(host){ const v=host.v, el=host.el;
   /* page-level changes: a new tab or the store page starts at the top, like any MCC page; Back returns where you were */
   const tab=v.isPlan?'cal':v.isStores?'stores':v.isVisits?'visits':v.isGuide?'guide':null, sp=!!v.spOn;
@@ -8112,7 +8123,7 @@ function svAfter(host){ const v=host.v, el=host.el;
     else { const back=tab===SVTAB, y=back?SVSPY:0, inv=back?SVSPINV:null; SVSPINV=null; SVSPY=0; requestAnimationFrame(()=>{ scroller.scrollTop=y; if(inv&&!svTopDialog()) svRefocus(inv); }); } }
   SVTAB=tab; SVSP=sp;
   requestAnimationFrame(()=>svTagCards(el));
-  svTopbar(); svbarSync(); svDialogs(el); svDlgHdr();
+  svTopbar(); svbarSync(); svDialogs(el); svDlgHdr(); svSegGlide(el);
   const pvd=el.querySelector('.sv-pvdet'), full=!!(pvd&&svCS(pvd).position==='fixed');
   appEl.classList.toggle('sv-dlg-on',SVDLGS.length>0||full);
 }
@@ -8681,7 +8692,9 @@ document.addEventListener('click',function(e){
     return c.r>150&&c.g<60&&c.b>70;}        /* magenta family */
   function ownText(el){var t='';for(var n=el.firstChild;n;n=n.nextSibling) if(n.nodeType===3) t+=n.nodeValue;return t.trim();}
   function bgContext(el){for(var p=el.parentElement,i=0;p&&i<6;p=p.parentElement,i++){var c=rgba(getComputedStyle(p).backgroundColor);if(painted(c))return c;}return null;}
-  function setRb(el,list){var v=list.join(' ');if((el.getAttribute('data-rb')||'')!==v){if(v)el.setAttribute('data-rb',v);else el.removeAttribute('data-rb');}}
+  function setRbNow(el,list){var v=list.join(' ');if((el.getAttribute('data-rb')||'')!==v){if(v)el.setAttribute('data-rb',v);else el.removeAttribute('data-rb');}}
+  /* writes wait until every element has been read, so a pass never forces style and layout once per element */
+  var W=null; function setRb(el,list,add){if(W)W.push([el,list,add]);else setRbNow(el,list);}
 
   function classify(el){
     if(el.closest('svg')&&el.tagName!=='svg') return;
@@ -8717,7 +8730,7 @@ document.addEventListener('click',function(e){
         var ctx=bgContext(el), col=rgba(cs.color);
         if(!ctx||isWhite(ctx)||ctx.r>=240&&ctx.g>=236&&ctx.b>=245){   /* on white or on the canvas, not on chips/badges/dark cards */
           if(el.closest('.sv-greet')&&el.parentElement&&el.parentElement.children.length<=3){tags.push('ctxl');
-            var v=el.nextElementSibling; if(v){var vt=(v.getAttribute('data-rb')||'').split(' ').filter(Boolean);if(vt.indexOf('ctxv')<0){vt.push('ctxv');v.setAttribute('data-rb',vt.join(' '));}}}
+            var v=el.nextElementSibling; if(v){setRb(v,['ctxv'],true);}}
           else {tags.push('eyebrow'); if(magentaOrGrey(col)) tags.push('mute');}
         }
       }
@@ -8734,18 +8747,26 @@ document.addEventListener('click',function(e){
     if(tags.indexOf('sel')<0){var i=all.indexOf('sel');if(i>=0)all.splice(i,1);}
     setRb(el,all);
   }
-  var queue=new Set(), full=true, sched=false;
-  function flush(){sched=false;
-    var list=full?app.querySelectorAll('*'):null; full=false;
-    if(list){for(var i=0;i<list.length;i++) classify(list[i]);}
-    else queue.forEach(function(root){if(!root.isConnected)return;classify(root);if(root.querySelectorAll){var d=root.querySelectorAll('*');for(var j=0;j<d.length;j++)classify(d[j]);}});
-    queue.clear(); closeWatch(); accInert();}
+  var queue=new Set(), full=true, sched=false, scan=null, scanI=0;
+  /* a full re-check runs in 6ms slices across frames, so it never holds up a running animation (toggles, accordions, glides);
+     changed elements (the queue) are still tagged in the same frame they change */
+  function flush(){sched=false; W=[];
+    if(full){scan=app.querySelectorAll('*');scanI=0;full=false;}
+    queue.forEach(function(root){if(!root.isConnected)return;classify(root);if(root.querySelectorAll){var d=root.querySelectorAll('*');for(var j=0;j<d.length;j++)classify(d[j]);}});
+    if(scan){var t0=performance.now();while(scanI<scan.length&&performance.now()-t0<6){var el=scan[scanI++];if(el.isConnected)classify(el);}if(scanI>=scan.length)scan=null;}
+    var w=W; W=null;
+    w.forEach(function(x){if(!x[2]) setRbNow(x[0],x[1]);});
+    w.forEach(function(x){if(x[2]){var t=(x[0].getAttribute('data-rb')||'').split(' ').filter(Boolean);x[1].forEach(function(k){if(t.indexOf(k)<0)t.push(k);});setRbNow(x[0],t);}});
+    queue.clear(); closeWatch(); accInert(); if(scan) want();}
   function want(){if(!sched){sched=true;requestAnimationFrame(flush);}}
   new MutationObserver(function(ms){ms.forEach(function(m){
       /* the prototype's renderer rewrites attribute sets on re-render: put the role back before paint */
       if(m.attributeName==='data-rb'){if(m.oldValue&&!m.target.getAttribute('data-rb')){m.target.setAttribute('data-rb',m.oldValue.split(' ').filter(function(k){return k!=='acc-run';}).join(' '));queue.add(m.target);}return;}
       if(m.type==='childList'){m.addedNodes.forEach(function(n){if(n.nodeType===1)queue.add(n);});}
-      else if(m.attributeName!=='data-rb'&&m.target.nodeType===1&&m.target!==app){queue.add(m.target);
+      else if(m.attributeName!=='data-rb'&&m.target.nodeType===1&&m.target!==app){
+        /* the renderer rewrites unchanged attributes on every pass: only real changes need a new look */
+        if(m.oldValue===m.target.getAttribute(m.attributeName)) return;
+        queue.add(m.target);
         if(m.attributeName==='aria-expanded'&&m.target.nextElementSibling) queue.add(m.target.nextElementSibling);}
     });want();})
     .observe(app,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['style','class','aria-pressed','aria-expanded','data-rb']});
@@ -9129,7 +9150,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204124515';
+window.RB_BUILD='20261204165932';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9448,9 +9469,9 @@ window.RB_BUILD='20261204124515';
 #device#device#device #app #sec-visits [data-sk^="k365_"]{white-space:normal!important;height:auto!important;min-height:32px!important;padding:6px 12px!important;line-height:16px!important}
 
 /* ---------- Close buttons: the Daily Briefing round black close everywhere ---------- */
-#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb){width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#1f1d24!important;color:#fff!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
-#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb) svg{stroke:#fff!important;color:#fff!important}
-@media (hover:hover){#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):hover{background:#3a3742!important}}
+#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):not([style*="inset: 0"]){width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#1f1d24!important;color:#fff!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):not([style*="inset: 0"]) svg{stroke:#fff!important;color:#fff!important}
+@media (hover:hover){#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):not([style*="inset: 0"]):hover{background:#3a3742!important}}
 
 /* ---------- Round 2: remaining off-ramp sizes and weights ---------- */
 #device#device#device #app #sec-visits [data-sk^="k613_"]{font-weight:600!important}
@@ -9480,5 +9501,135 @@ window.RB_BUILD='20261204124515';
 /* ---------- Selected row line: 3px magenta in all three apps (Elan, Dec 4: increased, then reduced) ---------- */
 #device#device#device #app{--rb-select-line:inset 0 -3px 0 var(--rb-magenta,#e20074)}
 #device#device#device #app :is(.rb-row.is-selected,.sv-pvrow[aria-pressed="true"]){box-shadow:inset 0 -3px 0 #e20074!important}
+
+/* ---------- Store Visits side panels: Follow-through and Recently viewed on the same system as Recommended (Elan, Dec 4) ---------- */
+#device#device#device #app #sec-visits :is([data-sk^="k401_"],[data-sk^="k411_"],[data-sk^="k444_"]){font-family:var(--hs-tn)!important;font-size:18px!important;line-height:24px!important;font-weight:500!important;letter-spacing:-.005em!important;color:var(--hs-ink)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#device#device#device #app #sec-visits :is([data-sk^="k402_"],[data-sk^="k403_"],[data-sk^="k412_"],[data-sk^="k413_"]){font-size:13px!important;line-height:18px!important}
+#device#device#device #app #sec-visits [data-sk^="k445_"]{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#device#device#device #app #sec-visits [data-sk="k392"]{font-family:var(--hs-ui)!important;font-size:36px!important;line-height:36px!important;font-weight:300!important;letter-spacing:-1px!important}
+#device#device#device #app #sec-visits :is([data-sk="k435"],[data-sk="k393"]){font-family:var(--hs-ui)!important;font-size:13px!important;line-height:18px!important;font-weight:400!important;color:#5c5866!important}
+#device#device#device #app #co-mlist .co-mlist-in>button>span.mi{font-size:14px!important;line-height:20px!important}
+#device#device#device #app #co-mlist .co-mlist-in>button>b.num{font-size:14px!important;font-weight:600!important}
+#device#device#device #app #sec-visits .ft-row>button:first-child{min-width:24px!important;min-height:24px!important}
+/* Store Visits side-panel titles (Recommended visits, Follow-through, Recently viewed): 18/500 (Elan, Dec 4) */
+#device#device#device #app #sec-visits aside :is(span[data-sk="k338"],span[data-sk="k383"],span[data-sk="k427"]){font-size:18px!important;line-height:24px!important}
+
+/* ---------- Store Visits side panels: Nexus list style (as the Daily Briefing topic list and the app menu) ----------
+   01/ index instead of the store icon, light TeleNeo titles, hairline separators, no boxes,
+   the open recommended visit is the one solid magenta row (Elan, Dec 4: "Apply nexus style") */
+#device#device#device #app #sec-visits aside div[data-sk="k345"]{gap:0!important;counter-reset:rv!important}
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]{counter-increment:rv;background:transparent!important;border:0!important;border-bottom:1px solid #cfcdd6!important;border-radius:0!important;box-shadow:none!important}
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]:last-child{border-bottom:0!important}
+#device#device#device #app #sec-visits aside button[data-sk^="k347_"]{padding:14px 16px!important;border-radius:0!important;transition:background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app #sec-visits aside div[data-sk="k436"]{gap:0!important;counter-reset:rcv!important}
+#device#device#device #app #sec-visits aside button[data-sk^="k437_"]{counter-increment:rcv;padding:14px 16px!important;min-height:0!important;border-bottom:1px solid #cfcdd6!important;transition:background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app #sec-visits aside button[data-sk^="k437_"]:last-child{border-bottom:0!important}
+#device#device#device #app #sec-visits aside :is(svg[data-sk^="k350_"],svg[data-sk^="k440_"]){display:none!important}
+#device#device#device #app #sec-visits aside :is(span[data-sk^="k349_"],span[data-sk^="k439_"]){gap:12px!important;align-items:baseline!important}
+#device#device#device #app #sec-visits aside span[data-sk^="k349_"]::before{content:counter(rv,decimal-leading-zero) "/";font:400 12px Inter,sans-serif;color:#a7a4ad;width:26px;flex:none}
+#device#device#device #app #sec-visits aside span[data-sk^="k439_"]::before{content:counter(rcv,decimal-leading-zero) "/";font:400 12px Inter,sans-serif;color:#a7a4ad;width:26px;flex:none}
+#device#device#device #app #sec-visits aside :is(span[data-sk^="k354_"],span[data-sk^="k444_"],span[data-sk^="k401_"],span[data-sk^="k411_"]){font-family:TN,Inter,sans-serif!important;font-size:18px!important;line-height:24px!important;font-weight:400!important;letter-spacing:-.3px!important;color:#3a3742!important}
+#device#device#device #app #sec-visits aside :is(span[data-sk^="k355_"],span[data-sk^="k445_"]){padding-left:38px!important;font-size:12px!important;line-height:16px!important;margin-top:2px!important;color:#6b6875!important}
+#device#device#device #app #sec-visits aside :is(span[data-sk^="k402_"],span[data-sk^="k403_"],span[data-sk^="k412_"],span[data-sk^="k413_"]){font-size:12px!important;line-height:16px!important;color:#6b6875!important}
+#device#device#device #app #sec-visits aside div[data-sk^="k363_"]{padding:12px 16px 16px 54px!important}
+@media (hover:hover){
+#device#device#device #app #sec-visits aside button[data-sk^="k347_"][aria-expanded="false"]:hover,#device#device#device #app #sec-visits aside button[data-sk^="k437_"]:hover{background:rgba(214,40,40,.06)!important}
+}
+#device#device#device #app #sec-visits aside button[data-sk^="k347_"][aria-expanded="true"]{background:#e20074!important}
+#device#device#device #app #sec-visits aside button[data-sk^="k347_"][aria-expanded="true"] :is(span[data-sk^="k354_"],span[data-sk^="k355_"]){color:#fff!important}
+#device#device#device #app #sec-visits aside button[data-sk^="k347_"][aria-expanded="true"] span[data-sk^="k349_"]::before{color:rgba(255,255,255,.75)}
+#device#device#device #app #sec-visits aside button[data-sk^="k347_"][aria-expanded="true"] :is(svg,span[data-sk^="k358_"]){color:#fff!important;stroke:#fff!important;background:transparent!important}
+/* Recommended visits: the open visit is one magenta block, its actions included
+   (Elan, Dec 4: "This is part of the main section, why colored differently").
+   Controls switch to their on-magenta form: white primary, dark-tint chip and dismiss (text contrast stays above 4.5:1) */
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]{transition:background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]:has(>button[aria-expanded="true"]){background:#e20074!important}
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]:has(>button[aria-expanded="true"]) span[data-sk^="k365_"]{background:rgba(31,29,36,.16)!important;color:#fff!important}
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]:has(>button[aria-expanded="true"]) button[data-sk^="k366_"]{background:#fff!important;color:#e20074!important;box-shadow:none!important}
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]:has(>button[aria-expanded="true"]) button[data-sk^="k370_"]{background:rgba(31,29,36,.16)!important;color:#fff!important}
+@media (hover:hover){
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]:has(>button[aria-expanded="true"]) button[data-sk^="k366_"]:hover{background:#fbe6f1!important}
+#device#device#device #app #sec-visits aside article[data-sk^="k346_"]:has(>button[aria-expanded="true"]) button[data-sk^="k370_"]:hover{background:rgba(31,29,36,.28)!important}
+}
+
+/* ---------- Store Visits popups: the scrim dims the top bar, as in MCC ----------
+   (Elan, Dec 4: "When the popup appears, why the background getting disappear")
+   The page layer used to rise above the top bar while a popup was open, and its background hid the top bar.
+   The page fade moves from the section to the greeting (the calendar's cards keep their own staggered fade), so the
+   popup layer (z 50) clears the top bar by itself and the page stays under it. A popup's full-screen backdrop
+   button is not a close button (it was drawn as a black dot in the top-left corner). */
+#device#device#device #app #page > #sec-visits.sec.on{animation:none!important}
+#device#device#device #app #svhost > .sv-root > .sv-greet:not(.stk){animation:pgIn 560ms var(--ease) backwards}
+#device#device#device #app.sv-dlg-on #scroll{z-index:auto!important}
+/* phone: the visit summary is a full-screen layer, so it takes the screen width
+   (it kept the 420px side-panel width and ran 30px past the right edge, cutting off its close button) */
+@container app (max-width:600px){#device#device#device #app #svhost .sv-pvdet{width:auto!important;max-width:none!important}#device#device#device #app #svhost .sv-pvdet > div:first-child{min-width:0!important}}
+
+/* ---------- Store Visits toggles: smooth and eased (Elan, Dec 4: "Toggle animation should be smooth and ease") ----------
+   Segmented toggles: the pressed button's white pill is drawn as ::before so it can glide to the new choice (JS: svSegGlide). */
+#device#device#device #app #svhost :is(.dy-seg,[role="group"][style*="--svbF0F0F2"]):has(> button[aria-pressed]){isolation:isolate}
+#device#device#device #app #svhost :is(.dy-seg,[role="group"][style*="--svbF0F0F2"]) > button[aria-pressed]{position:relative;transition:color 340ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app #svhost :is(.dy-seg,[role="group"][style*="--svbF0F0F2"]) > button[aria-pressed="true"]{background:transparent!important;box-shadow:none!important}
+#device#device#device #app #svhost :is(.dy-seg,[role="group"][style*="--svbF0F0F2"]) > button[aria-pressed]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fff;opacity:0;transform-origin:0 0;pointer-events:none}
+#device#device#device #app #svhost :is(.dy-seg,[role="group"][style*="--svbF0F0F2"]) > button[aria-pressed="true"]::before{opacity:1}
+/* Accordions (side panels): the house accordion curve, as the recommended visits and Daily Briefing already use:
+   440ms cubic-bezier(.32,.72,0,1); content fades in 320ms after 90ms and out in 180ms; the chevron turns on the same curve */
+#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div > div:nth-child(2){transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),opacity 180ms cubic-bezier(.4,0,1,1),transform 440ms cubic-bezier(.32,.72,0,1),visibility 0s linear 440ms!important}
+#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div:has(>button[aria-expanded="true"]) > div:nth-child(2){transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),opacity 320ms cubic-bezier(.22,.61,.36,1) 90ms,transform 440ms cubic-bezier(.32,.72,0,1),visibility 0s!important}
+#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div > button svg{transition:transform 440ms cubic-bezier(.32,.72,0,1)!important}
+/* Nexus rows: title, meta and index cross-fade with the magenta fill instead of switching colour at once */
+#device#device#device #app #sec-visits aside :is(span[data-sk^="k354_"],span[data-sk^="k355_"],span[data-sk^="k349_"]){transition:color 320ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app #sec-visits aside span[data-sk^="k349_"]::before{transition:color 320ms cubic-bezier(.22,.61,.36,1)}
+#device#device#device #app #sec-visits aside button[data-sk^="k347_"]{transition:background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
+
+/* ---------- Store page (7K21 · Harborview Mall, and every store): the Daily Briefing system ----------
+   (Elan, Dec 4: "please apply the same design system" as Daily Briefing). Scoped to the store page (.sv-sp). */
+/* frame: crumb and title 16px in, 8px page padding, 8px between cards */
+#device#device#device #app #svhost .sv-sp .sv-crumb{padding:8px 16px 0!important}
+#device#device#device #app #svhost .sv-sp .sv-sphdr{padding:16px!important}
+#device#device#device #app #svhost .sv-sp .sv-sphdr > div:first-child{padding-left:0!important;min-height:0!important}
+#device#device#device #app #svhost .sv-sp .sv-sphdr > div:first-child::before{display:none!important}
+#device#device#device #app #svhost .sv-sp .sv-spbody{padding:0 8px 8px!important;gap:8px!important;box-sizing:border-box!important}
+#device#device#device #app #svhost .sv-sp .sv-spbody > :is(.sv-left,.sv-right){gap:8px!important}
+/* cards: white, 4px corners, the house shadow, no outline */
+#device#device#device #app #svhost .sv-sp .sv-spbody > :is(.sv-left,.sv-right) > *{background:#fff!important;border:0!important;border-radius:4px!important;box-shadow:0 1px 2px rgba(31,29,36,.05),0 2px 6px rgba(31,29,36,.04)!important}
+/* section headers: text only, as Daily Briefing and the calendar's side panels (no tinted icon tiles) */
+#device#device#device #app #svhost .sv-sp :is([data-sk="k776"],[data-sk="k867"],[data-sk="k938"],[data-sk="k1225"],[data-sk="k1254"],[data-sk="k1307"]){display:none!important}
+#device#device#device #app #svhost .sv-sp .sv-left h2{font-family:var(--hs-tn)!important;font-size:22px!important;line-height:28px!important;font-weight:500!important;letter-spacing:-.005em!important;color:var(--hs-ink)!important}
+#device#device#device #app #svhost .sv-sp .sv-right :is(h2,[data-sk="k981"]){font-family:var(--hs-tn)!important;font-size:18px!important;line-height:24px!important;font-weight:500!important;letter-spacing:-.005em!important;color:var(--hs-ink)!important}
+#device#device#device #app #svhost .sv-sp :is(h2,[data-sk="k981"]) + span{font-family:var(--hs-ui)!important;font-size:14px!important;line-height:20px!important;font-weight:400!important;color:#6b6875!important}
+/* page header: title TN 28/500, meta line Inter 14 */
+#device#device#device #app #svhost .sv-sp .sv-sphdr h1{font-family:var(--hs-tn)!important;font-size:28px!important;line-height:34px!important;font-weight:500!important;letter-spacing:-.01em!important;color:var(--hs-ink)!important}
+#device#device#device #app #svhost .sv-sp .sv-sphdr h1 + div > span:not([data-sk="k752"]){font-size:14px!important;line-height:20px!important;font-weight:400!important;color:#6b6875!important}
+/* Snapshot tiles: Daily Briefing tile anatomy (label Inter 14/500, value Inter 36/300 in ink, % 24/300 grey, status 13/500) */
+#device#device#device #app #svhost .sv-sp .sv-ftile [data-sk^="k822_"]{font-family:var(--hs-ui)!important;font-size:14px!important;line-height:20px!important;font-weight:500!important;letter-spacing:0!important;color:#5a5867!important}
+#device#device#device #app #svhost .sv-sp .sv-ftile [data-sk^="k827_"],#device#device#device #app #svhost .sv-sp .sv-ring [data-sk="k801"]{font-family:var(--hs-ui)!important;font-size:36px!important;line-height:40px!important;font-weight:300!important;letter-spacing:-1px!important;color:var(--hs-ink)!important}
+#device#device#device #app #svhost .sv-sp .sv-ftile [data-sk^="k828_"]{font-family:var(--hs-ui)!important;font-size:24px!important;font-weight:300!important;letter-spacing:0!important;color:#8b8795!important}
+#device#device#device #app #svhost .sv-sp .sv-ftile :is([data-sk^="k829_"],[data-sk^="k830_"]){font-size:13px!important;line-height:18px!important;font-weight:500!important}
+#device#device#device #app #svhost .sv-sp .sv-ring :is([data-sk="k800"],[data-sk="k802"]){font-size:13px!important;line-height:18px!important;color:#6b6875!important}
+/* rows: item titles TN 18/500, meta Inter 13 grey, numbers in Inter */
+#device#device#device #app #svhost .sv-sp :is([data-sk^="k958_"],[data-sk^="k919_"],[data-sk="k1021"],[data-sk^="k1028_"]){font-family:var(--hs-tn)!important;font-size:18px!important;line-height:24px!important;font-weight:500!important;letter-spacing:-.005em!important;color:var(--hs-ink)!important}
+#device#device#device #app #svhost .sv-sp :is([data-sk^="k960_"],[data-sk="k1022"],[data-sk^="k1029_"],[data-sk="k879"],[data-sk="k892"],[data-sk="k895"],[data-sk="k901"],[data-sk="k904"]){font-size:13px!important;line-height:18px!important;font-weight:400!important;color:#6b6875!important}
+#device#device#device #app #svhost .sv-sp [data-sk^="k920_"]{font-size:13px!important;line-height:18px!important;font-weight:500!important}
+#device#device#device #app #svhost .sv-sp [data-sk^="k961_"]{font-family:var(--hs-ui)!important;font-size:24px!important;line-height:30px!important;font-weight:300!important;letter-spacing:-.5px!important}
+#device#device#device #app #svhost .sv-sp :is([data-sk^="k950_"],[data-sk="k880"],[data-sk="k881"]){font-weight:600!important}
+#device#device#device #app #svhost .sv-sp [data-sk^="k878_"]{font-size:11px!important;font-weight:600!important}
+#device#device#device #app #svhost .sv-sp [data-sk="k976"]{font-size:18px!important;line-height:22px!important}
+/* nothing is cut off: tasks and notes wrap */
+#device#device#device #app #svhost .sv-sp :is([data-sk="k1264"],[data-sk="k1317"]){white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#device#device#device #app #svhost .sv-sp .sv-sphdr > div:first-child{column-gap:0!important}
+/* no app header on the store page (an earlier request), so the page starts at the top instead of under an empty band */
+#device#device#device #app.sv-on-store #scroll{padding-top:8px!important}
+
+/* ---------- Past visits table: same row system as the Stores table (Elan, Dec 4: "Follow the same style from stores page") ---------- */
+#device#device#device #app #svhost .sv-pvtbl .sv-pvrow.sv-pvth{padding:16px!important}
+#device#device#device #app #svhost .sv-pvtbl .sv-pvrow:not(.sv-pvth){padding:10px 16px!important;min-height:69px!important;box-sizing:border-box!important}
+#device#device#device #app #svhost .sv-pvtbl [data-sk^="k616_"]{font-family:var(--hs-tn)!important;font-size:18px!important;line-height:25px!important;font-weight:500!important;letter-spacing:-.005em!important;color:var(--hs-ink)!important}
+#device#device#device #app #svhost .sv-pvtbl :is([data-sk^="k617_"],[data-sk^="k623_"]){font-size:13px!important;line-height:18px!important;font-weight:400!important;color:#5c5866!important}
+#device#device#device #app #svhost .sv-pvtbl [data-sk^="k612_"]{width:36px!important;height:36px!important;padding:0!important;justify-content:center!important;box-sizing:border-box!important}
+#device#device#device #app #svhost .sv-pvtbl [data-sk^="k614_"]{font-size:16px!important;line-height:18px!important}
+/* close icons: the X has rounded ends and joins everywhere, on a round disc (Elan, Dec 4: "Change the close icon as rounded edges") */
+#device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]){border-radius:50%!important}
+#device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]) svg :is(path,line,polyline){stroke-linecap:round!important;stroke-linejoin:round!important;stroke-width:2.2px!important}
 </style>
 </body></html>
