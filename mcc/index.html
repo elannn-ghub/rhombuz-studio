@@ -8820,10 +8820,10 @@ document.addEventListener('click',function(e){
     addTag(p,'acc-run'); p.removeAttribute('inert');
     var inner=p.firstElementChild;
     p.style.height=''; var to=open?(inner?inner.getBoundingClientRect().height:p.scrollHeight):0;
-    var a=p.animate([{height:from+'px'},{height:to+'px'}],{duration:440,easing:E.acc,fill:'forwards'});
+    var a=p.animate([{height:from+'px'},{height:to+'px'}],{duration:620,easing:E.out,fill:'forwards'});
     p._rb.push(a);
     if(inner) p._rb.push(inner.animate(open?[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0,transform:'translateY(-4px)'}],
-      open?{duration:320,delay:90,easing:E.out,fill:'backwards'}:{duration:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+      open?{duration:420,delay:120,easing:E.out,fill:'backwards'}:{duration:240,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
     a.onfinish=function(){ rmTag(p,'acc-run');                     /* closed content is hidden by its own state first ... */
       requestAnimationFrame(function(){(p._rb||[]).forEach(function(x){x.cancel();});p._rb=[];accInert();}); }; /* ... then the fill is released */
   }
@@ -9150,7 +9150,7 @@ html,body{background:#fff!important;margin:0!important;overflow:hidden!important
 </style>
 <script id="rb-upd">
 /* Auto-update: when a new version is pushed, show a toast and reload into it, keeping MCC or Store Visits */
-window.RB_BUILD='20261204172727';
+window.RB_BUILD='20261204173218';
 (function(){
  var el,tm;
  window.dbToast=function(kind,msg,ms){
@@ -9469,7 +9469,7 @@ window.RB_BUILD='20261204172727';
 #device#device#device #app #sec-visits [data-sk^="k365_"]{white-space:normal!important;height:auto!important;min-height:32px!important;padding:6px 12px!important;line-height:16px!important}
 
 /* ---------- Close buttons: the Daily Briefing round black close everywhere ---------- */
-#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):not([style*="inset: 0"]){width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#1f1d24!important;color:#fff!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):not([style*="inset: 0"]){width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border:0!important;border-radius:4px!important;background:#1f1d24!important;color:#fff!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 #device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):not([style*="inset: 0"]) svg{stroke:#fff!important;color:#fff!important}
 @media (hover:hover){#device#device#device #app #sec-visits button[aria-label^="Close"]:not(.xb):not([style*="inset: 0"]):hover{background:#3a3742!important}}
 
@@ -9574,9 +9574,9 @@ window.RB_BUILD='20261204172727';
 #device#device#device #app #svhost :is(.dy-seg,[role="group"][style*="--svbF0F0F2"]) > button[aria-pressed="true"]::before{opacity:1}
 /* Accordions (side panels): the house accordion curve, as the recommended visits and Daily Briefing already use:
    440ms cubic-bezier(.32,.72,0,1); content fades in 320ms after 90ms and out in 180ms; the chevron turns on the same curve */
-#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div > div:nth-child(2){transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),opacity 180ms cubic-bezier(.4,0,1,1),transform 440ms cubic-bezier(.32,.72,0,1),visibility 0s linear 440ms!important}
-#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div:has(>button[aria-expanded="true"]) > div:nth-child(2){transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),opacity 320ms cubic-bezier(.22,.61,.36,1) 90ms,transform 440ms cubic-bezier(.32,.72,0,1),visibility 0s!important}
-#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div > button svg{transition:transform 440ms cubic-bezier(.32,.72,0,1)!important}
+#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div > div:nth-child(2){transition:grid-template-rows 620ms cubic-bezier(.22,.61,.36,1),opacity 240ms cubic-bezier(.4,0,1,1),transform 620ms cubic-bezier(.22,.61,.36,1),visibility 0s linear 620ms!important}
+#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div:has(>button[aria-expanded="true"]) > div:nth-child(2){transition:grid-template-rows 620ms cubic-bezier(.22,.61,.36,1),opacity 420ms cubic-bezier(.22,.61,.36,1) 120ms,transform 620ms cubic-bezier(.22,.61,.36,1),visibility 0s!important}
+#device#device#device #app #svhost main.sv-m-plan > .sv-aside > div > button svg{transition:transform 620ms cubic-bezier(.22,.61,.36,1)!important}
 /* Nexus rows: title, meta and index cross-fade with the magenta fill instead of switching colour at once */
 #device#device#device #app #sec-visits aside :is(span[data-sk^="k354_"],span[data-sk^="k355_"],span[data-sk^="k349_"]){transition:color 320ms cubic-bezier(.22,.61,.36,1)!important}
 #device#device#device #app #sec-visits aside span[data-sk^="k349_"]::before{transition:color 320ms cubic-bezier(.22,.61,.36,1)}
@@ -9629,7 +9629,8 @@ window.RB_BUILD='20261204172727';
 #device#device#device #app #svhost .sv-pvtbl [data-sk^="k612_"]{width:36px!important;height:36px!important;padding:0!important;justify-content:center!important;box-sizing:border-box!important}
 #device#device#device #app #svhost .sv-pvtbl [data-sk^="k614_"]{font-size:16px!important;line-height:18px!important}
 /* close icons: the X has rounded ends and joins everywhere, on a round disc (Elan, Dec 4: "Change the close icon as rounded edges") */
-#device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]){border-radius:50%!important}
+/* one close component everywhere: black 36px rounded square (4px), white rounded X (Elan, Dec 4: "this should be one single component") */
+#device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]){border-radius:4px!important}
 #device#device#device #app :is(button[aria-label^="Close"],.xb,.pnl-x,[data-rb~="close"]):not([style*="inset: 0"]) svg :is(path,line,polyline){stroke-linecap:round!important;stroke-linejoin:round!important;stroke-width:2.2px!important}
 /* people avatars are circles, as the profile avatar in the top bar (Elan, Dec 4: "Change the profile as rounded circle") */
 #device#device#device #app #svhost :is([data-sk^="k878_"],[data-sk^="k917_"]){border-radius:50%!important}
@@ -9637,13 +9638,16 @@ window.RB_BUILD='20261204172727';
    A height:auto!important rule blocked the kit's height tween, so the card jumped open and snapped shut (the flicker).
    The panel now eases its grid row (440ms cubic-bezier(.32,.72,0,1)); the kit's content fade (in 320ms after 90ms, out 180ms) is kept
    (Elan, Dec 4: "Check the accordion animation, getting flicker ... reuse the effects which is already built") */
-#device#device#device #app #svhost .sv-sp .sv-left > div > div:nth-child(2){grid-template-rows:minmax(0,0fr)!important;transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),margin-top 440ms cubic-bezier(.32,.72,0,1),opacity 180ms cubic-bezier(.4,0,1,1),visibility 0s linear 440ms!important}
-#device#device#device #app #svhost .sv-sp .sv-left > div:has(>button[aria-expanded="true"]) > div:nth-child(2){grid-template-rows:minmax(0,1fr)!important;transition:grid-template-rows 440ms cubic-bezier(.32,.72,0,1),margin-top 440ms cubic-bezier(.32,.72,0,1),opacity 320ms cubic-bezier(.22,.61,.36,1) 90ms,visibility 0s!important}
-#device#device#device #app #svhost .sv-sp .sv-left > div{transition:padding 440ms cubic-bezier(.32,.72,0,1),background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
-#device#device#device #app #svhost .sv-sp .sv-left > div > button svg{transition:transform 440ms cubic-bezier(.32,.72,0,1)!important}
+#device#device#device #app #svhost .sv-sp .sv-left > div > div:nth-child(2){grid-template-rows:minmax(0,0fr)!important;transition:grid-template-rows 620ms cubic-bezier(.22,.61,.36,1),margin-top 620ms cubic-bezier(.22,.61,.36,1),opacity 240ms cubic-bezier(.4,0,1,1),visibility 0s linear 620ms!important}
+#device#device#device #app #svhost .sv-sp .sv-left > div:has(>button[aria-expanded="true"]) > div:nth-child(2){grid-template-rows:minmax(0,1fr)!important;transition:grid-template-rows 620ms cubic-bezier(.22,.61,.36,1),margin-top 620ms cubic-bezier(.22,.61,.36,1),opacity 420ms cubic-bezier(.22,.61,.36,1) 120ms,visibility 0s!important}
+#device#device#device #app #svhost .sv-sp .sv-left > div{transition:padding 620ms cubic-bezier(.22,.61,.36,1),background-color 320ms cubic-bezier(.22,.61,.36,1)!important}
+#device#device#device #app #svhost .sv-sp .sv-left > div > button svg{transition:transform 620ms cubic-bezier(.22,.61,.36,1)!important}
 /* store page: no Back crumb, the round close button is the way out (Elan, Dec 4: "Remove the back button option") */
 #device#device#device #app #svhost .sv-sp .sv-crumb{display:none!important}
 /* store page close: a black rounded square (4px corners, the house corner) instead of the circle (Elan, Dec 4: "rounded edges" / "I dont see any changes here") */
 #device#device#device #app #svhost .sv-sp .sv-sphdr button[aria-label="Close store page"]{border-radius:4px!important}
+
+/* accordions: softer and slower on an ease-out, 620ms cubic-bezier(.22,.61,.36,1); content fades in 420ms after 120ms, out 240ms
+   (Elan, Dec 4: "Apply ease out and reduce the speed make it more soft and smooth") */
 </style>
 </body></html>

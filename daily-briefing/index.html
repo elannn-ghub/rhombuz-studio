@@ -1063,7 +1063,7 @@ const fit=document.getElementById('fit');const CRISP=/[?&]crisp/.test(location.s
 place();
 }</script><script>
 /* Auto-update: checks for a newer version on open, on return to the app, and every 60s */
-window.BUILD='20261204172727';
+window.BUILD='20261204173218';
 (function(){const check=()=>fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD&&!window.__upd){window.__upd=1;window.dbToast&&dbToast('load','Updating to the latest version\u2026');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]+'&updated=1'+(/[?&]crisp/.test(location.search)?'&crisp':'')),1100)}}).catch(()=>{});
 check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);})();
 </script><script>
@@ -1471,5 +1471,8 @@ html body #fit .ipad main .team .th h2,html body #fit .ipad main .team .th h2 sp
 html body #hx.hx,html body .sh-x{width:36px!important;height:36px!important;border:0!important;border-radius:50%!important;background:#1f1d24!important;color:#fff!important;box-shadow:none!important}
 html body #hx.hx svg{width:14px!important;height:14px!important}
 @media (hover:hover){html body #hx.hx:hover,html body .sh-x:hover{background:#3a3742!important;box-shadow:none!important}}
+/* one close component everywhere (DB, MCC, Store Visits): black 36px rounded square, 4px corners, white rounded X */
+html body :is(#hx.hx,.sh-x,.dbsw-x,.tmx-x){border-radius:4px!important}
+html body :is(#hx.hx,.sh-x,.dbsw-x,.tmx-x) svg :is(path,line){stroke-linecap:round!important;stroke-linejoin:round!important}
 </style>
 </body></html>
