@@ -1,6 +1,6 @@
 {
- "name": "MCC",
- "short_name": "MCC",
+ "name": "Scorecard",
+ "short_name": "Scorecard",
  "start_url": "./",
  "scope": "../",
  "display": "standalone",
